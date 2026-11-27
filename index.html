@@ -3,7 +3,7 @@
 <title>Can</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  /* Can — her engel türüne uyum sağlayan aile uygulaması. Çocuk: sade ana ekran + Konuş panosu + Sakinleş + hatırlatma/sınır/mola. Ebeveyn (PIN): Özet · Bildirimler · Sınırlar · Rehber · Ayarlar. */
+  /* Can — her engel türüne uyum sağlayan aile uygulaması. Çocuk: sade ana ekran + Konuş (ARASAAC) + Sakinleş + Ne görüyorum + Sesle söyle + ilaç onayı + tarama erişimi. Ebeveyn (PIN): Özet · Bildirim · Sağlık · Sınırlar · Rehber · Ayarlar. */
   :root{
     --bg1:#E4F5F0; --bg2:#EEF3FB; --bg:#EDF4F5; --surface:#FFFFFF; --surface-2:#F2F8F8; --ink:#10232A; --ink-2:#33505A; --muted:#5D737C;
     --line:#DDE8EB; --primary:#0F766E; --on-primary:#FFFFFF; --primary-2:#14B8A6; --primary-soft:#DCF2EE; --sos:#E23B4E; --ok:#16A34A; --warn:#B76E0E; --warn-soft:#FCF0DC; --mic:#7C5CD6;
@@ -185,7 +185,7 @@
   .cats{display:flex;gap:8px;overflow-x:auto;padding:12px max(14px,env(safe-area-inset-left,0px)) 6px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
   .cats button{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:800 14px var(--fb);white-space:nowrap}
-  .cats button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+  .cats button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
   .agrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start;padding:6px max(14px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px))}
   .acard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:20px;background:var(--surface);border:2px solid var(--line);box-shadow:var(--shadow);min-height:118px;text-align:center;transition:transform .1s}
   .acard:active{transform:scale(.95)}
@@ -274,12 +274,12 @@
   .pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
   .pbar .who{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
   .pbar .who .brandmark{width:40px;height:40px;border-radius:12px;box-shadow:none}
-  .pbar .who b{font-family:var(--fh);font-size:18px;font-weight:900;display:block;line-height:1.1}
+  .pbar .who .pt{font-family:var(--fh);font-size:18px;font-weight:900;display:block;line-height:1.1}
   .pbar .who small{color:var(--muted);font-size:12px;font-weight:600}
   .pbar .lock{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--surface);font-weight:800;font-size:13px}
   .pbar .lock .ico{width:16px;height:16px}
   .pmain{flex:1;display:flex;flex-direction:column;gap:14px;padding:6px 0 calc(96px + env(safe-area-inset-bottom,0px))}
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--muted);font:700 11px var(--fb)}
   .tabbar button .ico{width:23px;height:23px}
   .tabbar button[aria-selected="true"]{color:var(--primary)}
@@ -314,7 +314,8 @@
   .hero-stat .cap{color:var(--muted);font-size:13px;font-weight:600;margin-top:6px}
   .hero-stat .cmp{margin-top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font:800 12px var(--fb);background:var(--ok-soft);color:var(--ok)}
   .hero-stat .cmp.up{background:var(--warn-soft);color:var(--warn)}
-  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:520px){.kpis{grid-template-columns:repeat(4,1fr)}}
   .kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
   .kpi .v{font:900 22px var(--fh);font-variant-numeric:tabular-nums}
   .kpi .l{color:var(--muted);font-size:12px;font-weight:600;line-height:1.25}
@@ -428,7 +429,7 @@
   /* Ortak form/satır */
   .field{display:flex;flex-direction:column;gap:6px}
   .field label{font-weight:700;font-size:12.5px;color:var(--muted)}
-  input[type=text],input[type=tel],input[type=password],input[type=url],input[type=time],input[type=number],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
+  input[type=text],input[type=tel],input[type=password],input[type=url],input[type=time],input[type=number],input[type=datetime-local],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
   textarea{resize:vertical;min-height:72px;line-height:1.45}
   input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
   .row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
@@ -482,6 +483,84 @@
   .emojis{display:flex;gap:7px;flex-wrap:wrap}
   .emojis button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:22px}
   .emojis button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+  /* ================= FAZ B ================= */
+  [hidden]{display:none!important}
+  /* ARASAAC sembolleri */
+  .pic{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}
+  .acard .pic{width:76px;height:76px}
+  .strip .w img.pic{width:36px;height:36px;border-radius:9px;padding:2px}
+  .attrib{padding:2px max(14px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--muted);text-align:center}
+  .attrib a{text-decoration:underline}
+  .agrid{padding-bottom:10px}
+  .arasearch{display:flex;gap:8px}
+  .arares{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+  .arares button{border:2px solid var(--line);border-radius:14px;padding:4px;background:#fff}
+  .arares button[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .arares img{width:100%;aspect-ratio:1;object-fit:contain}
+  .pp-prev .pic{width:100%;height:100%;padding:3px;border-radius:0}
+  /* Tarama (switch) */
+  .scan-hl{outline:5px solid #F59E0B!important;outline-offset:2px;box-shadow:0 0 0 10px rgba(245,158,11,.3)!important}
+  .scan-catch{position:fixed;inset:0;z-index:80;background:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .scanpill{padding:3px 9px;border-radius:999px;background:#F59E0B;color:#1F1300;font:800 11px var(--fb)}
+  /* Ne görüyorum */
+  .qtile.see-t{background:linear-gradient(130deg,#0E7490,#2F6BE4)}
+  .quick2 .qtile.full{grid-column:1/-1}
+  .quick2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick2.col .qtile:not(.full){flex-direction:column;align-items:flex-start;gap:10px}
+  .quick2.col .qtile:not(.full) b{font-size:min(calc(18px*var(--s)),5.6vw)}
+  .see{position:fixed;inset:0;z-index:46;background:#0B1416;color:#fff;display:flex;flex-direction:column}
+  .see .top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+  .see .top h2{font-size:22px;font-weight:900;margin-right:auto}
+  .see .backbtn{color:var(--ink)}
+  .see .cam{position:relative;flex:1;min-height:180px;margin:0 14px;border-radius:22px;overflow:hidden;background:#000;display:grid;place-items:center}
+  .see video{width:100%;height:100%;object-fit:cover}
+  .see .cam img{width:100%;height:100%;object-fit:contain}
+  .see .aim{position:absolute;width:76px;height:76px;border:3px solid rgba(255,255,255,.9);border-radius:18px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2000px rgba(0,0,0,.18)}
+  .see .nocam{padding:24px;text-align:center;color:#c3d6da;font-size:15px}
+  .see .modes{display:flex;gap:8px;padding:12px 14px 0}
+  .see .modes button{flex:1;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.12);font:800 15px var(--fb);color:#fff}
+  .see .modes button[aria-pressed="true"]{background:#fff;color:#10232A}
+  .see .seeres{margin:12px 14px 0;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);min-height:66px;max-height:26vh;overflow:auto}
+  .see .seeres b{font:900 21px var(--fh);display:block;line-height:1.25}
+  .see .seeres p{margin:4px 0 0;color:#c3d6da;font-size:14.5px;white-space:pre-line}
+  .see .acts{display:flex;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+  .see .shoot{flex:1;padding:17px;border-radius:18px;background:#14B8A6;color:#04201C;font:900 19px var(--fh);display:flex;align-items:center;justify-content:center;gap:9px}
+  .see .shoot .ico{width:24px;height:24px}
+  .see .ghostb{padding:0 16px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;font:800 15px var(--fb);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+  .vhint{font-size:13.5px!important;color:#cbbff5!important}
+  .vsApp{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 22px;border-radius:16px;background:#fff;color:#10232A;font:900 18px var(--fh);width:min(100%,300px)}
+  /* İlaç + nöbet */
+  .step .em{overflow:hidden}
+  .step .em img{width:100%;height:100%;object-fit:cover}
+  .step .next.late{background:var(--sos);color:#fff}
+  .ov-seiz{background:linear-gradient(165deg,#2B1F4F,#141026)}
+  .ov-seiz.alarm{background:linear-gradient(165deg,#7a1020,#3a0710)}
+  .timer-big{font:900 68px/1 var(--fh);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .fa{list-style:none;padding:0;margin:0;text-align:left;width:min(100%,360px);display:flex;flex-direction:column;gap:7px}
+  .fa li{background:rgba(255,255,255,.1);border-radius:12px;padding:9px 12px;font-size:14.5px;color:#fff}
+  .callbtn{display:inline-flex;align-items:center;gap:9px;padding:16px 26px;border-radius:16px;background:#fff;color:#7a1020;font:900 19px var(--fh)}
+  .szbig{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(130deg,#5B3FC4,#2F6BE4);color:#fff;box-shadow:var(--shadow);width:100%;text-align:left}
+  .szbig .qi{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto}
+  .szbig .qi .ico{width:26px;height:26px}
+  .szbig b{font:900 17px var(--fh);display:block}
+  .szbig small{opacity:.92;font-size:12.5px;font-weight:600}
+  .t-med .ni{background:var(--ok-soft);color:var(--ok)}
+  .t-medmiss .ni,.t-seizure .ni{background:var(--crit-soft);color:var(--sos)}
+  .nitem.t-medmiss,.nitem.t-seizure{border-color:color-mix(in srgb,var(--sos) 45%,var(--line))}
+  .medweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:2px}
+  .medweek .md{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .medweek .md i{font-style:normal;width:100%;max-width:44px;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font:800 11.5px var(--fb);background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .medweek .md.full i{background:var(--ok);color:var(--on-primary);border-color:var(--ok)}
+  .medweek .md.part i{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+  .medweek .md.none i{background:var(--crit-soft);color:var(--sos);border-color:color-mix(in srgb,var(--sos) 40%,var(--line))}
+  .medweek small{font-size:11px;color:var(--muted);font-weight:700}
+  /* Kullanıcı testi */
+  .trow{display:flex;flex-direction:column;gap:8px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+  .trow b{font-family:var(--fh);font-size:14.5px}
+  .trow .seg2 button{font-size:12.5px;padding:8px 4px}
+  .rate{display:flex;gap:8px}
+  .rate button{flex:1;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:24px}
+  .rate button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px var(--primary)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -493,6 +572,8 @@
 <div id="modalHost"></div>
 <div id="toastHost"></div>
 <div id="flashHost"></div>
+<div id="srLive" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="scanCatch" class="scan-catch" hidden aria-hidden="true"></div>
 
 <script>
 "use strict";
@@ -542,7 +623,14 @@ const P={
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
-  users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
+  users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l7 7"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  scan:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  photo2:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5"/>'
 };
 const ic=(n,cls="")=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
 
@@ -566,7 +654,10 @@ function adaptations(list){
   else if(p.has("fiziksel"))a.push("Çok büyük butonlar, sesle arama");
   else if(p.has("zihinsel"))a.push("Büyük yazı ve sade düzen");
   if(p.has("isitme"))a.push("Tüm uyarılar ekran flaşı ve titreşimle verilir");
-  if(p.has("kronik"))a.push("Sağlık notu SOS ekranında görünür, ilaç adımları rutinde");
+  if(p.has("gorme"))a.push("Ne görüyorum: kamera nesneyi, yazıyı ve rengi sesli söyler");
+  if(p.has("fiziksel"))a.push("Sesle söyle ile konuşarak kullanım; istenirse Ayarlar'dan tarama (switch) modu");
+  if(p.has("konusma")||p.has("otizm")||p.has("zihinsel"))a.push("Konuş panosunda ARASAAC resimli semboller");
+  if(p.has("kronik"))a.push("İlaç hatırlatma ve onayı, nöbet zamanlayıcısı ve günlüğü; sağlık notu SOS ekranında");
   a.push("Her zaman açık: güvenli kişileri arama, Yardım · SOS ve İyiyim");
   return a;
 }
@@ -577,28 +668,48 @@ function applyProfileDefaults(){
   st.size=(has("gorme")||has("fiziksel"))?"xl":has("zihinsel")?"big":"normal";
   st.flash=has("isitme");
   st.calmBtn=has("otizm")||has("zihinsel");
+  st.seeBtn=has("gorme");
+  st.seizureOn=has("kronik");
   S.voice=true;
 }
 
 /* ---------- Konuş panosu ---------- */
 const AAC_CATS=[{id:"hizli",e:"⚡",l:"Hızlı"},{id:"ihtiyac",e:"🙋",l:"İhtiyaçlar"},{id:"duygu",e:"😊",l:"Duygular"},{id:"insan",e:"👪",l:"İnsanlar"},{id:"yemek",e:"🍽️",l:"Yemek"},{id:"etkinlik",e:"🎈",l:"Etkinlik"},{id:"benim",e:"⭐",l:"Benim kartlarım"}];
+/* a: ARASAAC piktogram numarası (Sergio Palao · ARASAAC · Aragon Hükümeti · CC BY-NC-SA 4.0) */
 const AAC_BASE=[
-  {c:"hizli",e:"✅",w:"Evet",s:"Evet"},{c:"hizli",e:"❌",w:"Hayır",s:"Hayır"},{c:"hizli",e:"🙋",w:"İstiyorum",s:"İstiyorum"},{c:"hizli",e:"🙅",w:"İstemiyorum",s:"İstemiyorum"},
-  {c:"hizli",e:"✋",w:"Dur",s:"Dur"},{c:"hizli",e:"🆘",w:"Yardım et",s:"Yardım et",u:"sos"},{c:"hizli",e:"🙏",w:"Teşekkürler",s:"Teşekkür ederim"},{c:"hizli",e:"🏁",w:"Bitti",s:"Bitti"},
-  {c:"ihtiyac",e:"💧",w:"Su",s:"Su içmek istiyorum"},{c:"ihtiyac",e:"🍽️",w:"Acıktım",s:"Acıktım"},{c:"ihtiyac",e:"🚻",w:"Tuvalet",s:"Tuvalete gitmek istiyorum",u:"need"},{c:"ihtiyac",e:"🤕",w:"Ağrım var",s:"Ağrım var",u:"need"},
-  {c:"ihtiyac",e:"😴",w:"Uykum var",s:"Uykum var"},{c:"ihtiyac",e:"🛋️",w:"Dinlenmek",s:"Dinlenmek istiyorum"},{c:"ihtiyac",e:"🥶",w:"Üşüdüm",s:"Üşüdüm"},{c:"ihtiyac",e:"🥵",w:"Sıcak",s:"Çok sıcak"},
-  {c:"duygu",e:"😊",w:"Mutluyum",s:"Mutluyum"},{c:"duygu",e:"😢",w:"Üzgünüm",s:"Üzgünüm"},{c:"duygu",e:"😠",w:"Kızgınım",s:"Kızgınım"},{c:"duygu",e:"😨",w:"Korktum",s:"Korktum"},
-  {c:"duygu",e:"😐",w:"Sıkıldım",s:"Sıkıldım"},{c:"duygu",e:"😩",w:"Yoruldum",s:"Yoruldum"},{c:"duygu",e:"❤️",w:"Seni seviyorum",s:"Seni seviyorum"},{c:"duygu",e:"🤗",w:"Sarıl",s:"Bana sarılır mısın"},
-  {c:"yemek",e:"🍞",w:"Ekmek",s:"Ekmek istiyorum"},{c:"yemek",e:"🥛",w:"Süt",s:"Süt istiyorum"},{c:"yemek",e:"🍎",w:"Meyve",s:"Meyve istiyorum"},{c:"yemek",e:"🍲",w:"Çorba",s:"Çorba istiyorum"},
-  {c:"yemek",e:"🍝",w:"Makarna",s:"Makarna istiyorum"},{c:"yemek",e:"🍰",w:"Tatlı",s:"Tatlı istiyorum"},
-  {c:"etkinlik",e:"🌳",w:"Dışarı",s:"Dışarı çıkalım"},{c:"etkinlik",e:"🎵",w:"Müzik",s:"Müzik dinleyelim"},{c:"etkinlik",e:"📺",w:"Video",s:"Video izleyelim"},{c:"etkinlik",e:"🧩",w:"Oyun",s:"Oyun oynayalım"},
-  {c:"etkinlik",e:"🎨",w:"Resim",s:"Resim yapalım"},{c:"etkinlik",e:"🛁",w:"Banyo",s:"Banyo yapmak istiyorum"}
+  {c:"hizli",e:"✅",a:5584,w:"Evet",s:"Evet"},{c:"hizli",e:"❌",a:5526,w:"Hayır",s:"Hayır"},{c:"hizli",e:"🙋",a:5441,w:"İstiyorum",s:"İstiyorum"},{c:"hizli",e:"🙅",a:6156,w:"İstemiyorum",s:"İstemiyorum"},
+  {c:"hizli",e:"✋",a:8289,w:"Dur",s:"Dur"},{c:"hizli",e:"🆘",a:4570,w:"Yardım et",s:"Yardım et",u:"sos"},{c:"hizli",e:"🙏",a:8129,w:"Teşekkürler",s:"Teşekkür ederim"},{c:"hizli",e:"🏁",a:28429,w:"Bitti",s:"Bitti"},
+  {c:"ihtiyac",e:"💧",a:2248,w:"Su",s:"Su içmek istiyorum"},{c:"ihtiyac",e:"🍽️",a:4962,w:"Acıktım",s:"Acıktım"},{c:"ihtiyac",e:"🚻",a:2430,w:"Tuvalet",s:"Tuvalete gitmek istiyorum",u:"need"},{c:"ihtiyac",e:"🤕",a:2367,w:"Ağrım var",s:"Ağrım var",u:"need"},
+  {c:"ihtiyac",e:"😴",a:2369,w:"Uykum var",s:"Uykum var"},{c:"ihtiyac",e:"🛋️",a:3299,w:"Dinlenmek",s:"Dinlenmek istiyorum"},{c:"ihtiyac",e:"🥶",a:35583,w:"Üşüdüm",s:"Üşüdüm"},{c:"ihtiyac",e:"🥵",a:2300,w:"Sıcak",s:"Çok sıcak"},
+  {c:"duygu",e:"😊",a:3245,w:"Mutluyum",s:"Mutluyum"},{c:"duygu",e:"😢",a:2606,w:"Üzgünüm",s:"Üzgünüm"},{c:"duygu",e:"😠",a:2374,w:"Kızgınım",s:"Kızgınım"},{c:"duygu",e:"😨",a:2261,w:"Korktum",s:"Korktum"},
+  {c:"duygu",e:"😐",a:35531,w:"Sıkıldım",s:"Sıkıldım"},{c:"duygu",e:"😩",a:2314,w:"Yoruldum",s:"Yoruldum"},{c:"duygu",e:"❤️",a:6600,w:"Seni seviyorum",s:"Seni seviyorum"},{c:"duygu",e:"🤗",a:4550,w:"Sarıl",s:"Bana sarılır mısın"},
+  {c:"yemek",e:"🍞",a:2494,w:"Ekmek",s:"Ekmek istiyorum"},{c:"yemek",e:"🥛",a:2445,w:"Süt",s:"Süt istiyorum"},{c:"yemek",e:"🍎",a:28339,w:"Meyve",s:"Meyve istiyorum"},{c:"yemek",e:"🍲",a:2573,w:"Çorba",s:"Çorba istiyorum"},
+  {c:"yemek",e:"🍝",a:2455,w:"Makarna",s:"Makarna istiyorum"},{c:"yemek",e:"🍰",a:4636,w:"Tatlı",s:"Tatlı istiyorum"},
+  {c:"etkinlik",e:"🌳",a:2806,w:"Dışarı",s:"Dışarı çıkalım"},{c:"etkinlik",e:"🎵",a:2746,w:"Müzik",s:"Müzik dinleyelim"},{c:"etkinlik",e:"📺",a:2782,w:"Video",s:"Video izleyelim"},{c:"etkinlik",e:"🧩",a:2439,w:"Oyun",s:"Oyun oynayalım"},
+  {c:"etkinlik",e:"🎨",a:2348,w:"Resim",s:"Resim yapalım"},{c:"etkinlik",e:"🛁",a:2272,w:"Banyo",s:"Banyo yapmak istiyorum"}
 ];
+const ARA=id=>`https://static.arasaac.org/pictograms/${+id}/${+id}_300.png`;
+const useSym=()=>S.settings.symbols!=="emoji";
+function picImg(id,fb){return `<img class="pic" src="${ARA(id)}" alt="" loading="lazy" data-fb="${esc(fb||"⭐")}" onerror="picFail(this)">`;}
+function picFail(img){const sp=document.createElement("span");sp.className="ae";sp.textContent=img.dataset.fb||"⭐";img.replaceWith(sp);}
+const ARA_CREDIT=`Semboller: Sergio Palao · <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a> (Aragon Hükümeti) · CC BY-NC-SA 4.0`;
+
+/* Tarih yardımcıları (DEFAULT'tan önce gerekir) */
+function dkey(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return d;}
+function localISO(d){return `${dkey(d)}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;}
+function seedMedLog(){const log={},nowM=new Date().getHours()*60+new Date().getMinutes();
+  for(let i=1;i<=29;i++){const k=dkey(daysAgo(i));log[k]={};if(i!==11&&i!==24)log[k].m1={t:"10:0"+(i%6),st:"taken"};if(i!==3&&i!==17)log[k].m2={t:"20:1"+(i%6),st:"taken"};}
+  if(nowM>605)log[dkey()]={m1:{t:"10:04",st:"taken"}};return log;}
+function seedSeizures(){const at=(n,hm)=>`${dkey(daysAgo(n))}T${hm}`;return [
+  {id:"s1",at:at(4,"14:10"),dur:95,type:"Kasılmalı (tüm vücut)",trig:["Uykusuzluk"],rescue:false,after:"Yarım saat uyudu, sonra iyiydi",note:"Örnek kayıt"},
+  {id:"s2",at:at(17,"07:40"),dur:40,type:"Dalma / bakakalma",trig:[],rescue:false,after:"",note:"Örnek kayıt"},
+  {id:"s3",at:at(33,"21:05"),dur:150,type:"Kasılmalı (tüm vücut)",trig:["Ateş / hastalık"],rescue:false,after:"",note:"Örnek kayıt"}];}
 
 const DEFAULT={
   onboarded:false, profiles:[],
   userName:"Elif", voice:true,
-  settings:{pin:"1234",size:"normal",contrast:false,readAloud:false,flash:false,calmBtn:false},
+  settings:{pin:"1234",size:"normal",contrast:false,readAloud:false,flash:false,calmBtn:false,symbols:"arasaac",scan:false,scanSpeed:2.5,scanInput:"tap",seeBtn:false,seizureOn:false},
   contacts:[
     {id:"c1",name:"Anne",rel:"Annen",phone:"",color:"#D1477A",call:"both",photo:""},
     {id:"c2",name:"Baba",rel:"Baban",phone:"",color:"#2F76C9",call:"both",photo:""},
@@ -612,29 +723,36 @@ const DEFAULT={
   ],
   routine:[
     {id:"r1",time:"08:00",title:"Günaydın, kahvaltı",icon:"🍳",done:true},
-    {id:"r2",time:"10:00",title:"İlaç saati",icon:"💊",done:true},
+    {id:"r2",time:"11:00",title:"Yürüyüş",icon:"🚶",done:true},
     {id:"r3",time:"13:00",title:"Öğle yemeği",icon:"🍽️",done:false},
     {id:"r4",time:"16:00",title:"Video ve dinlenme",icon:"📺",done:false},
     {id:"r5",time:"21:00",title:"Uyku hazırlığı",icon:"🌙",done:false}
   ],
   helpTo:["c1","c2"],
   aacCustom:[],
+  meds:[
+    {id:"m1",name:"Sabah ilacı",dose:"1 tablet",time:"10:00",icon:"💊",photo:"",note:"",since:dkey(daysAgo(29))},
+    {id:"m2",name:"Akşam ilacı",dose:"1 tablet",time:"20:00",icon:"💊",photo:"",note:"Tok karnına",since:dkey(daysAgo(29))}
+  ],
+  medLog:seedMedLog(), medMiss:{},
+  seizures:seedSeizures(), seizurePlan:{callAfter:5,rescue:""},
+  feedback:{tasks:{},ease:0,note:"",who:""},
   about:{birth:"",comm:"Konuşarak, kısa cümlelerle",calm:"Sevdiği müzikler, sessiz bir oda, annesinin sesi",triggers:"Yüksek ses, kalabalık, ani değişiklikler",loves:"Müzik videoları, renkli resimler, ablası",meds:"Örnek: Her sabah 10:00'da ilaç",allergy:"Bilinen alerji yok (örnek)",health:"",blood:"",doctor:""},
   guide:{done:{},mentor:false,care:""},
   limits:{daily:180,app:{yt:60,wa:0,mz:90,ft:0},bedtime:{on:false,from:"21:30",to:"07:30"},requests:true},
   bonus:{}, pending:{yt:true}, paused:false, pendingReminder:null, childMsg:null,
   usage:{yt:60,wa:24,mz:38,ft:12}, opens:{yt:9,wa:6,mz:4,ft:3}, week:[128,156,142,175,190,98],
   stats:{calls:3,sos:0,ok:1,routineWeek:82,talk:0},
-  prefs:{request:true,limit:true,routine:true,battery:true,ok:true,call:false,need:true,talk:false},
+  prefs:{request:true,limit:true,routine:true,battery:true,ok:true,call:false,need:true,talk:false,med:true,medmiss:true,seizure:true},
   activity:[
-    {t:"08:12",e:"🍳",x:"Kahvaltı adımını tamamladı"},{t:"09:40",e:"✅",x:"\"İyiyim\" gönderdi"},{t:"10:02",e:"💊",x:"İlaç saatini tamamladı"},
+    {t:"08:12",e:"🍳",x:"Kahvaltı adımını tamamladı"},{t:"09:40",e:"✅",x:"\"İyiyim\" gönderdi"},{t:"10:04",e:"💊",x:"\"Sabah ilacı\" ilacını aldı"},
     {t:"11:15",e:"📞",x:"Anne'yi aradı (4 dk)"},{t:"12:30",e:"▶️",x:"YouTube günlük süresi doldu"}
   ],
   notifs:[
     {id:"n1",type:"request",title:"Ek süre isteği",text:"Elif YouTube için biraz daha süre istiyor.",time:"12:31",read:false,req:{app:"yt",status:"pending"}},
     {id:"n2",type:"limit",title:"YouTube süresi doldu",text:"Günlük 60 dakikalık sınıra ulaşıldı.",time:"12:30",read:false},
     {id:"n3",type:"battery",title:"Tablet şarjı azaldı",text:"Pil %18 — şarja takmayı unutmayın.",time:"11:50",read:true},
-    {id:"n4",type:"routine",title:"İlaç saati tamamlandı",text:"Elif 10:02'de \"İlaç saati\" adımını tamamladı.",time:"10:02",read:true},
+    {id:"n4",type:"med",title:"Sabah ilacı alındı",text:"Elif 10:04'te \"Sabah ilacı\" (1 tablet) ilacını aldığını onayladı.",time:"10:04",read:true},
     {id:"n5",type:"ok",title:"\"İyiyim\" mesajı",text:"Elif her şeyin yolunda olduğunu bildirdi.",time:"09:40",read:true}
   ]
 };
@@ -650,6 +768,8 @@ function load(){
   o.limits=Object.assign({},d.limits,o.limits||{});o.limits.app=Object.assign({},d.limits.app,o.limits.app||{});o.limits.bedtime=Object.assign({},d.limits.bedtime,o.limits.bedtime||{});
   o.prefs=Object.assign({},d.prefs,o.prefs||{});o.stats=Object.assign({},d.stats,o.stats||{});
   o.about=Object.assign({},d.about,o.about||{});o.guide=Object.assign({},d.guide,o.guide||{});o.guide.done=o.guide.done||{};
+  o.seizurePlan=Object.assign({},d.seizurePlan,o.seizurePlan||{});o.feedback=Object.assign({},d.feedback,o.feedback||{});o.feedback.tasks=o.feedback.tasks||{};
+  (o.routine||[]).forEach(r=>{if(r.id==="r2"&&r.title==="İlaç saati"){r.time="11:00";r.title="Yürüyüş";r.icon="🚶";}});
   const AU={yt:"https://m.youtube.com/",wa:"https://wa.me/",mz:"https://music.youtube.com/",ft:"https://photos.google.com/"};
   (o.apps||[]).forEach(a=>{if(!a.url&&AU[a.id])a.url=AU[a.id];});
   return o;
@@ -680,6 +800,40 @@ function pickVoice(){try{const v=speechSynthesis.getVoices();TR_VOICE=v.find(x=>
 if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 function speakNow(t){if(!("speechSynthesis"in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";if(TR_VOICE)u.voice=TR_VOICE;u.rate=.92;speechSynthesis.speak(u);return true;}catch(e){return false;}}
 function speak(t){if(S.settings.readAloud)speakNow(t);}
+/* ---------- Erişilebilirlik çekirdeği ---------- */
+const FOC='button:not([disabled]),a[href],input:not([type=hidden]),select,textarea,[tabindex="0"]';
+function announce(t){const l=document.getElementById("srLive");if(!l)return;l.textContent="";setTimeout(()=>{l.textContent=t;},80);}
+let LASTFOCUS=null,MODALFOCUS=null;
+function focusEl(e){if(!e)return;try{e.focus({preventScroll:true});}catch(_){}}
+function ov(html){
+  const host=document.getElementById("overlay"),app=document.getElementById("app");
+  const prev=host.firstElementChild,prevKind=prev?prev.className:"";
+  let prevIdx=-1;if(prev&&host.contains(document.activeElement))prevIdx=[...host.querySelectorAll(FOC)].indexOf(document.activeElement);
+  if(html&&!prev)LASTFOCUS=document.activeElement;
+  host.innerHTML=html;
+  const d=host.firstElementChild;
+  if(d){
+    app.inert=true;
+    if(!d.getAttribute("role"))d.setAttribute("role","dialog");
+    d.setAttribute("aria-modal","true");
+    const h=d.querySelector("h2");if(!d.getAttribute("aria-label")&&h)d.setAttribute("aria-label",h.textContent.trim());
+    if(d.className!==prevKind||prevIdx<0){const f=d.querySelector("[data-af]")||h||d.querySelector(FOC);if(f){if(f.tagName==="H2")f.tabIndex=-1;focusEl(f);}}
+    else{const l=d.querySelectorAll(FOC);focusEl(l[prevIdx]||l[0]);}
+  }else{
+    app.inert=false;
+    if(LASTFOCUS&&document.contains(LASTFOCUS))focusEl(LASTFOCUS);LASTFOCUS=null;
+  }
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(document.getElementById("modalHost").innerHTML){closeModal();e.preventDefault();return;}
+    const o=document.querySelector("#overlay > *");if(o&&!o.hasAttribute("data-noesc")){closeOv();e.preventDefault();return;}
+    if(S.settings.scan&&SCAN.pauseUntil<=Date.now()){scanPause();e.preventDefault();}
+    return;
+  }
+  if((e.key===" "||e.key==="Enter")&&scanActive()&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))){e.preventDefault();e.stopPropagation();scanSelect();}
+},true);
+
 function toast(t){const h=document.getElementById("toastHost");h.innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(toast._t);toast._t=setTimeout(()=>h.innerHTML="",2600);}
 function cue(){if(!S.settings.flash)return;const f=document.getElementById("flashHost");f.innerHTML='<div class="flash"></div>';setTimeout(()=>f.innerHTML="",1500);try{navigator.vibrate&&navigator.vibrate([220,120,220,120,220]);}catch(e){}}
 function notify(type,title,text,extra){if(type!=="sos"&&S.prefs[type]===false)return;S.notifs.unshift(Object.assign({id:uid(),type,title,text,time:nowHM(),read:false},extra||{}));S.notifs=S.notifs.slice(0,60);}
@@ -725,9 +879,9 @@ function obToggle(id){OB.profiles=OB.profiles.includes(id)?OB.profiles.filter(x=
 function finishOnboarding(){S.userName=(OB.name||"").trim()||S.userName;S.profiles=OB.profiles;applyProfileDefaults();S.onboarded=true;save();renderHome();toast(`Can, ${S.userName} için hazır`);}
 
 /* ================= ÇOCUK ================= */
-function statusBar(){return `<div class="status"><span class="lf">${brand(22)}<span id="clk">${nowHM()}</span></span><span class="rt"><span class="bat">${ic("wifi")}</span><span class="bat">${ic("battery")} %${batPct()}</span><button class="lockbtn" onclick="askPin()" aria-label="Ebeveyn paneli">${ic("lock")}Ebeveyn</button></span></div>`;}
+function statusBar(){return `<div class="status"><span class="lf">${brand(22)}<span id="clk">${nowHM()}</span>${S.settings.scan?'<span class="scanpill" title="Tarama modu açık">Tarama</span>':''}</span><span class="rt"><span class="bat">${ic("wifi")}</span><span class="bat">${ic("battery")} %${batPct()}</span><button class="lockbtn" onclick="askPin()" aria-label="Ebeveyn paneli">${ic("lock")}Ebeveyn</button></span></div>`;}
 function miniPeople(){return S.contacts.map(c=>`<button onclick="call('${c.id}','voice')" aria-label="${esc(c.name)} ara"><span class="avatar" style="background:${c.color}">${avatarInner(c)}</span>${esc(c.name)}</button>`).join("");}
-function safeActions(){return `<div class="actions"><button class="bigbtn ok" onclick="imOk()">${ic("check")}İyiyim</button><button class="bigbtn sos" onclick="sos()">${ic("alert")}Yardım · SOS</button></div>`;}
+function safeActions(){return `<div class="actions" role="group" aria-label="Güvenlik" data-sg><button class="bigbtn ok" onclick="imOk()">${ic("check")}İyiyim</button><button class="bigbtn sos" onclick="sos()">${ic("alert")}Yardım · SOS</button></div>`;}
 
 function renderHome(){
   if(!S.onboarded){startOnboarding();return;}
@@ -740,7 +894,7 @@ function renderHome(){
       <h1>${sleep?"İyi geceler, "+esc(S.userName):"Mola zamanı"}</h1>
       <p>${sleep?`Uyku saati. Sabah ${esc(S.limits.bedtime.to)}'da uygulamaların açılacak.`:"Biraz dinlenelim. Ailen istediği zaman molayı bitirir."}</p>
       <p style="font-size:14px">Birini aramak ya da konuşmak istersen:</p>
-      <div class="mini-people">${miniPeople()}<button onclick="openAAC()" aria-label="Konuş panosu"><span class="avatar" style="background:#0F766E">💬</span>Konuş</button></div>
+      <div class="mini-people" role="group" aria-label="Birini ara" data-sg>${miniPeople()}<button onclick="openAAC()" aria-label="Konuş panosu"><span class="avatar" style="background:#0F766E">💬</span>Konuş</button></div>
       ${safeActions()}</div>`;
     return;
   }
@@ -749,7 +903,7 @@ function renderHome(){
   const people=S.contacts.map(c=>`
     <div class="person">
       ${c.call!=='voice'?`<button class="vbtn" onclick="call('${c.id}','video')" aria-label="${esc(c.name)} görüntülü ara">${ic("video")}</button>`:''}
-      <button class="person__main" onclick="call('${c.id}','${(c.call==='video'||has('isitme')&&c.call!=='voice')?'video':'voice'}')" aria-label="${esc(c.name)} ara">
+      <button class="person__main" onclick="call('${c.id}','${(c.call==='video'||has('isitme')&&c.call!=='voice')?'video':'voice'}')" aria-label="${esc(c.name)}${c.rel?', '+esc(c.rel):''} ara">
         <span class="avatar" style="background:${c.color}">${avatarInner(c)}</span>
         <span class="nm">${esc(c.name)}</span><span class="rl">${esc(c.rel||'')}</span>
         <span class="cta">${ic((c.call==='video'||has('isitme')&&c.call!=='voice')?"video":"phone")}${(c.call==='video'||has('isitme')&&c.call!=='voice')?'Görüntülü':'Ara'}</span>
@@ -761,22 +915,29 @@ function renderHome(){
     const left=Math.min(appLeft(a.id),dailyLeft());
     const leftTxt=isFinite(left)?`<span class="left">${fmtMin(left)} kaldı</span>`:'';
     const u=safeUrl(a.url);
-    return u?`<a class="app-tile" href="${u}" target="_blank" rel="noopener" onclick="recordOpen('${a.id}')">${inner}${leftTxt}</a>`
-            :`<button class="app-tile" onclick="recordOpen('${a.id}');openApp(appName('${a.id}'))">${inner}${leftTxt}</button>`;
+    const al=`${esc(a.name)}${isFinite(left)?', '+fmtMin(left)+' kaldı':''}`;
+    return u?`<a class="app-tile" href="${u}" target="_blank" rel="noopener" onclick="recordOpen('${a.id}')" aria-label="${al}">${inner}${leftTxt}</a>`
+            :`<button class="app-tile" onclick="recordOpen('${a.id}');openApp(appName('${a.id}'))" aria-label="${al}">${inner}${leftTxt}</button>`;
   }).join("");
   const steps=S.routine.map(r=>`
-    <button class="step ${r.done?'done':''} ${r===now?'now':''}" onclick="${r.done?`speakStep('${r.id}')`:`reminder('${r.id}')`}">
-      <span class="em">${r.icon||'•'}</span>
+    <button class="step ${r.done?'done':''} ${r===now?'now':''}" onclick="${r.done?`speakStep('${r.id}')`:`reminder('${r.id}')`}" aria-label="${esc(r.title)}, saat ${esc(r.time)}${r.done?', tamamlandı':r===now?', şimdi':''}">
+      <span class="em" aria-hidden="true">${r.icon||'•'}</span>
       <span><span class="tt">${esc(r.title)}</span><br><span class="tm">${esc(r.time)}</span></span>
       ${r.done?`<span class="chk">${ic("check")}</span>`:r===now?'<span class="next">şimdi</span>':''}
     </button>`).join("");
   let banner="";
-  if(S.childMsg){banner=`<button class="cbanner good" onclick="S.childMsg=null;save();renderHome()"><span class="em">🎉</span><span><b>${esc(S.childMsg)}</b><small>Ailenden mesaj</small></span><span class="go">Tamam</span></button>`;}
-  else if(now){banner=`<button class="cbanner" onclick="reminder('${now.id}')"><span class="em">${now.icon}</span><span><b>Sıradaki: ${esc(now.title)}</b><small>Saat ${esc(now.time)}</small></span><span class="go">Aç</span></button>`;}
+  if(S.childMsg){banner=`<button class="cbanner good" onclick="S.childMsg=null;save();renderHome()"><span class="em" aria-hidden="true">🎉</span><span><b>${esc(S.childMsg)}</b><small>Ailenden mesaj</small></span><span class="go">Tamam</span></button>`;}
+  else if(now){banner=`<button class="cbanner" onclick="reminder('${now.id}')"><span class="em" aria-hidden="true">${now.icon}</span><span><b>Sıradaki: ${esc(now.title)}</b><small>Saat ${esc(now.time)}</small></span><span class="go">Aç</span></button>`;}
   const talkBig=has("konusma")||has("otizm");
-  const calm=!!S.settings.calmBtn;
-  const quick=`<div class="quick2 ${calm?'':'one'}"><button class="qtile talk ${talkBig?'big':''}" onclick="openAAC()"><span class="qe">💬</span><span><b>Konuş</b><small>Resimlerle söyle</small></span></button>${calm?`<button class="qtile calm" onclick="openCalm()"><span class="qe">🫧</span><span><b>Sakinleş</b><small>Birlikte nefes alalım</small></span></button>`:''}</div>`;
-  const vs=S.voice?`<button class="vsearch" onclick="voiceSearch()"><span class="vm">${ic("mic")}</span><span><b>Sesli arama</b><small>Dokun ve konuş</small></span></button>`:'';
+  const calm=!!S.settings.calmBtn,see=!!S.settings.seeBtn,nT=1+(calm?1:0)+(see?1:0);
+  const quick=`<div class="quick2 ${nT===1?'one':''} ${see&&nT>1?'col':''}" role="group" aria-label="Hızlı" data-sg><button class="qtile talk ${talkBig?'big':''} ${nT===3?'full':''}" onclick="openAAC()" aria-label="Konuş: resimlerle söyle"><span class="qe" aria-hidden="true">💬</span><span><b>Konuş</b><small>Resimlerle söyle</small></span></button>${calm?`<button class="qtile calm" onclick="openCalm()" aria-label="Sakinleş: birlikte nefes alalım"><span class="qe" aria-hidden="true">🫧</span><span><b>Sakinleş</b><small>Birlikte nefes alalım</small></span></button>`:''}${see?`<button class="qtile see-t" onclick="openSee()" aria-label="Ne görüyorum: kamerayla bak, sesli söylesin"><span class="qe" aria-hidden="true">👁️</span><span><b>Ne görüyorum?</b><small>Kamera sesli söyler</small></span></button>`:''}</div>`;
+  const vs=S.voice?`<button class="vsearch" onclick="voiceSearch()" aria-label="Sesle söyle: ara, aç ya da yardım iste"><span class="vm">${ic("mic")}</span><span><b>Sesle söyle</b><small>Ara, aç ya da yardım iste</small></span></button>`:'';
+  const meds=S.meds.map(m=>{const st=medState(m),l=medToday(m.id);const lab=st==="taken"?`alındı ${l.t}`:st==="missed"?"gecikti":st==="due"?"şimdi":"saat "+m.time;
+    return `<button class="step ${st==='taken'?'done':''} ${st==='due'||st==='missed'?'now':''}" onclick="${st==='taken'?`speakMed('${m.id}')`:`medReminder('${m.id}')`}" aria-label="${esc(m.name)}, ${esc(m.dose)}, ${lab}">
+      <span class="em" aria-hidden="true">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||'💊')}</span>
+      <span><span class="tt">${esc(m.name)}</span><br><span class="tm">${esc(m.time)} · ${esc(m.dose)}</span></span>
+      ${st==='taken'?`<span class="chk">${ic("check")}</span>`:st==='due'?'<span class="next">şimdi</span>':st==='missed'?'<span class="next late">gecikti</span>':''}
+    </button>`;}).join("");
   el.innerHTML=`
     ${statusBar()}
     <div class="hero"><h1>Merhaba,<br><span>${esc(S.userName||'')}</span> 👋</h1><p>${dateStr}</p></div>
@@ -784,15 +945,17 @@ function renderHome(){
       ${banner}
       ${quick}
       ${vs}
-      <div class="lbl">Birini ara</div>
-      <div class="people">${people||'<p class="hint">Ebeveyn panelinden kişi ekleyin.</p>'}</div>
-      ${apps?`<div class="lbl">Uygulamalarım</div><div class="apps">${apps}</div>`:''}
-      <div class="lbl">Bugün${("speechSynthesis"in window)?`<button class="read" onclick="readPlan()">${ic("speaker")}Oku</button>`:''}</div>
-      <div class="routine">${steps}</div>
+      <h2 class="lbl">Birini ara</h2>
+      <div class="people" role="group" aria-label="Birini ara" data-sg>${people||'<p class="hint">Ebeveyn panelinden kişi ekleyin.</p>'}</div>
+      ${apps?`<h2 class="lbl">Uygulamalarım</h2><div class="apps" role="group" aria-label="Uygulamalarım" data-sg>${apps}</div>`:''}
+      ${meds?`<h2 class="lbl">İlaçlarım</h2><div class="routine" role="group" aria-label="İlaçlarım" data-sg>${meds}</div>`:''}
+      <h2 class="lbl">Bugün${("speechSynthesis"in window)?`<button class="read" onclick="readPlan()">${ic("speaker")}Oku</button>`:''}</h2>
+      <div class="routine" role="group" aria-label="Bugünkü plan" data-sg>${steps}</div>
     </div>
-    <div class="home-actions"><button class="bigbtn ok" onclick="imOk()">${ic("check")}İyiyim</button><button class="bigbtn sos" onclick="sos()">${ic("alert")}Yardım · SOS</button></div>`;
+    <div class="home-actions" role="group" aria-label="Güvenlik" data-sg><button class="bigbtn ok" onclick="imOk()">${ic("check")}İyiyim</button><button class="bigbtn sos" onclick="sos()">${ic("alert")}Yardım · SOS</button></div>`;
   if(S.pendingReminder){const id=S.pendingReminder;S.pendingReminder=null;save();setTimeout(()=>reminder(id),350);}
 }
+function speakMed(id){const m=S.meds.find(x=>x.id===id);if(m)speak(`${m.name} alındı`);}
 function speakStep(id){const r=S.routine.find(x=>x.id===id);if(r)speak(r.title);}
 function readPlan(){speakNow("Bugünkü planın. "+S.routine.map(r=>r.time+" "+r.title).join(". "));}
 function recordOpen(id){S.opens[id]=(+S.opens[id]||0)+1;logAct("▶️",`${appName(id)} açıldı`);save();}
@@ -805,18 +968,21 @@ function aacCards(cat){
   return AAC_BASE.filter(x=>x.c===cat).concat(S.aacCustom.filter(x=>x.cat===cat));
 }
 function openAAC(){AC={cat:(has("konusma")||has("otizm"))?"hizli":"hizli",strip:[]};renderAAC();}
-function cardVis(x){if(x.photo)return `<img src="${x.photo}" alt="">`;if(x.init)return `<span class="ini" style="background:${x.color||'#0F766E'}">${esc(x.init)}</span>`;return `<span class="ae">${x.e||"⭐"}</span>`;}
+function cardVis(x){if(x.photo)return `<img src="${x.photo}" alt="">`;if(x.init)return `<span class="ini" style="background:${x.color||'#0F766E'}">${esc(x.init)}</span>`;if(x.a&&useSym())return picImg(x.a,x.e);return `<span class="ae">${x.e||"⭐"}</span>`;}
 function renderAAC(){
   const cards=aacCards(AC.cat);
-  const strip=AC.strip.map(x=>`<span class="w">${x.photo?`<img src="${x.photo}" alt="">`:`<span>${x.e||(x.init?"👤":"⭐")}</span>`}<span>${esc(x.w)}</span></span>`).join("");
-  document.getElementById("overlay").innerHTML=`<div class="aac" role="dialog" aria-label="Konuş panosu">
+  const strip=AC.strip.map(x=>`<span class="w">${x.photo?`<img src="${x.photo}" alt="">`:(x.a&&useSym())?picImg(x.a,x.e):`<span>${x.e||(x.init?"👤":"⭐")}</span>`}<span>${esc(x.w)}</span></span>`).join("");
+  const g0=document.querySelector("#overlay .agrid"),keep=g0&&AC.keepScroll?g0.scrollTop:0;AC.keepScroll=false;
+  ov(`<div class="aac" role="dialog" aria-label="Konuş panosu">
     <div class="aac-top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>Konuş</h2>${brand(34)}</div>
-    <div class="strip"><div class="words" id="words" aria-live="polite">${strip}</div>
+    <div class="strip" role="group" aria-label="Cümle" data-sg><div class="words" id="words" aria-live="polite" aria-label="Cümle şeridi">${strip}</div>
       <div class="say"><button class="speak" onclick="sayStrip()">${ic("speaker")}Söyle</button><div class="row3"><button onclick="AC.strip.pop();renderAAC()" aria-label="Son kartı sil">⌫</button><button onclick="AC.strip=[];renderAAC()">Temizle</button></div></div></div>
-    <div class="cats" role="tablist">${AAC_CATS.map(c=>`<button role="tab" aria-pressed="${AC.cat===c.id}" onclick="AC.cat='${c.id}';renderAAC()">${c.e} ${c.l}</button>`).join("")}</div>
-    <div class="agrid">${cards.length?cards.map((x,i)=>`<button class="acard ${x.u?'urgent':''}" onclick="aacTap(${i})">${cardVis(x)}<span class="aw">${esc(x.w)}</span></button>`).join(""):`<p class="hint" style="grid-column:1/-1;text-align:center;padding:30px">Henüz kart yok. Ebeveyn paneli → Ayarlar → Konuş kartları'ndan fotoğraflı kart ekleyebilirsiniz.</p>`}</div>
-  </div>`;
+    <div class="cats" role="tablist" aria-label="Kategoriler" data-sg>${AAC_CATS.map(c=>`<button role="tab" aria-selected="${AC.cat===c.id}" onclick="AC.cat='${c.id}';renderAAC()"><span aria-hidden="true">${c.e}</span> ${c.l}</button>`).join("")}</div>
+    <div class="agrid" role="group" aria-label="Kartlar" data-sg>${cards.length?cards.map((x,i)=>`<button class="acard ${x.u?'urgent':''}" onclick="aacTap(${i})" aria-label="${esc(x.w)}${x.u==='sos'?', aileye yardım çağrısı gider':x.u==='need'?', aileye haber gider':''}">${cardVis(x)}<span class="aw" aria-hidden="true">${esc(x.w)}</span></button>`).join(""):`<p class="hint" style="grid-column:1/-1;text-align:center;padding:30px">Henüz kart yok. Ebeveyn paneli → Ayarlar → Konuş kartları'ndan fotoğraflı kart ekleyebilirsiniz.</p>`}</div>
+    ${useSym()?`<div class="attrib">${ARA_CREDIT}</div>`:''}
+  </div>`);
   const w=document.getElementById("words");if(w)w.scrollLeft=w.scrollWidth;
+  const g1=document.querySelector("#overlay .agrid");if(g1&&keep)g1.scrollTop=keep;
 }
 function aacTap(i){
   const x=aacCards(AC.cat)[i];if(!x)return;
@@ -826,7 +992,7 @@ function aacTap(i){
   if(x.u==="sos"){notify("sos","Konuş panosu: Yardım",`${S.userName} "Yardım et" dedi.`);cue();}
   else if(x.u==="need"){notify("need",`İhtiyaç: ${x.w}`,`${S.userName} Konuş panosunda "${x.s}" dedi.`);}
   else notify("talk","Konuş panosu",`${S.userName}: "${x.s||x.w}"`);
-  save();renderAAC();
+  save();AC.keepScroll=true;renderAAC();announce(x.s||x.w);
   const btns=document.querySelectorAll(".acard");if(btns[i]){btns[i].classList.add("hit");setTimeout(()=>btns[i]&&btns[i].classList.remove("hit"),400);}
 }
 function sayStrip(){if(!AC.strip.length){speakNow("Önce bir karta dokun");return;}const t=AC.strip.map(x=>x.s||x.w).join(". ");if(!speakNow(t))toast(t);logAct("🗣️",`Cümle söyledi: "${t}"`);save();}
@@ -835,8 +1001,8 @@ function sayStrip(){if(!AC.strip.length){speakNow("Önce bir karta dokun");retur
 let calmT=null;
 function openCalm(){
   speakNow("Birlikte nefes alalım");
-  document.getElementById("overlay").innerHTML=`<div class="calmscr" role="dialog" aria-label="Sakinleş"><div class="orb" aria-hidden="true"></div><h2 id="calmT">Nefes al…</h2><p>Topa bak. Büyürken nefes al, küçülürken nefes ver.</p>
-    <div class="row2"><button class="obtn-ok" onclick="calmDone()">Daha iyiyim</button><button class="obtn-ghost" onclick="calmHelp()">Ailemi çağır</button></div></div>`;
+  ov(`<div class="calmscr" role="dialog" aria-label="Sakinleş"><div class="orb" aria-hidden="true"></div><h2 id="calmT">Nefes al…</h2><p>Topa bak. Büyürken nefes al, küçülürken nefes ver.</p>
+    <div class="row2"><button class="obtn-ok" onclick="calmDone()">Daha iyiyim</button><button class="obtn-ghost" onclick="calmHelp()">Ailemi çağır</button></div></div>`);
   let inb=true;clearInterval(calmT);calmT=setInterval(()=>{const h=document.getElementById("calmT");if(!h){clearInterval(calmT);return;}inb=!inb;h.textContent=inb?"Nefes al…":"Nefes ver…";},4000);
   logAct("🫧","Sakinleş ekranını açtı");save();
 }
@@ -844,9 +1010,8 @@ function calmDone(){clearInterval(calmT);logAct("😌","Sakinleşti: \"Daha iyiy
 function calmHelp(){clearInterval(calmT);notify("need","Destek istiyor",`${S.userName} Sakinleş ekranından aileyi çağırdı.`);logAct("🤝","Sakinleş ekranından aileyi çağırdı");save();closeOv();toast("Ailene haber verdim, geliyorlar");}
 
 /* ---------- Kaplamalar ---------- */
-let stream=null,rec=null;
-function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}clearInterval(calmT);}
-function ov(html){document.getElementById("overlay").innerHTML=html;}
+let stream=null,rec=null,SZT=null;
+function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}clearInterval(calmT);clearInterval(SZT);SEE.img=null;}
 function closeOv(){stopMedia();ov("");}
 async function call(id,type){
   const c=S.contacts.find(x=>x.id===id);if(!c)return;speak(c.name);
@@ -896,22 +1061,162 @@ function askMore(id){S.pending[id]=true;notify("request","Ek süre isteği",`${S
   ov(`<div class="overlay ov-rem"><div class="big-em">📨</div><h2>Ailene sordum</h2><p>Cevap gelince buraya yazacağım.</p><button class="end" style="background:#0F766E" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
 
 /* Sesli arama */
-function searchUI(){return `<div class="searchlinks" id="vsRes" hidden><a id="vsG" target="_blank" rel="noopener">Google'da ara</a><a id="vsY" class="yt" target="_blank" rel="noopener">▶ YouTube'da ara</a></div>
-  <div class="vstype"><input id="vsIn" type="text" placeholder="Yazarak da arayabilirsin" onkeydown="if(event.key==='Enter')setResults(this.value)"><button onclick="setResults(document.getElementById('vsIn').value)">Ara</button></div>`;}
+function searchUI(){return `<a class="vsApp" id="vsApp" target="_blank" rel="noopener" hidden></a><div class="searchlinks" id="vsRes" hidden><a id="vsG" target="_blank" rel="noopener">Google'da ara</a><a id="vsY" class="yt" target="_blank" rel="noopener">▶ YouTube'da ara</a></div>
+  <div class="vstype"><input id="vsIn" type="text" placeholder="Yazarak da söyleyebilirsin" aria-label="Yazarak ara ya da komut ver" onkeydown="if(event.key==='Enter'&&!voiceCmd(this.value))setResults(this.value)"><button onclick="const v=document.getElementById('vsIn').value;if(!voiceCmd(v))setResults(v)">Ara</button></div>`;}
 function setResults(q){q=(q||"").trim();if(!q)return;const res=document.getElementById("vsRes");if(!res)return;document.getElementById("vsH").textContent='"'+q+'"';document.getElementById("vsP").textContent="Nerede arayalım?";document.getElementById("vsG").href="https://www.google.com/search?q="+encodeURIComponent(q);document.getElementById("vsY").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);res.hidden=false;logAct("🎤",`Sesli arama: "${q}"`);save();}
 function voiceSearch(){
   ov(`<div class="overlay ov-mic"><div class="big-av pulse" id="micAv" style="background:#7C5CD6"><svg class="ico" viewBox="0 0 24 24" style="width:54px;height:54px">${P.mic}</svg></div>
-    <h2 id="vsH">Dinliyorum…</h2><p id="vsP">Ne aramak istersin?</p>${searchUI()}
+    <h2 id="vsH">Dinliyorum…</h2><p id="vsP">Ne yapmak istersin?</p><p class="vhint" id="vsHint">Örnek: “Anneyi ara” · “YouTube aç” · “İlacımı aldım” · “Yardım”</p>${searchUI()}
     <button class="end" style="background:#7C5CD6" onclick="closeOv()" aria-label="Kapat">${ic("x")}</button></div>`);
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){document.getElementById("vsH").textContent="Konuşarak ara";document.getElementById("vsP").textContent="Bu tarayıcı sesli aramayı desteklemiyor; yazabilirsin.";document.getElementById("micAv").classList.remove("pulse");return;}
   try{rec=new SR();rec.lang="tr-TR";rec.interimResults=true;
-    rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;document.getElementById("vsH").textContent=t||"Dinliyorum…";if(e.results[e.results.length-1].isFinal)setResults(t);};
+    rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;document.getElementById("vsH").textContent=t||"Dinliyorum…";if(e.results[e.results.length-1].isFinal){if(!voiceCmd(t))setResults(t);}};
     rec.onerror=ev=>{const h=document.getElementById("vsH"),p=document.getElementById("vsP"),m=document.getElementById("micAv");if(!h)return;m&&m.classList.remove("pulse");if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){h.textContent="Mikrofon izni gerekli";p.textContent="İzin verince konuşarak ararsın; şimdilik yazabilirsin.";}else{h.textContent="Konuşarak ara";p.textContent="Sesi alamadım; yazarak arayabilirsin.";}};
     rec.onend=()=>{const m=document.getElementById("micAv");m&&m.classList.remove("pulse");};
     rec.start();
   }catch(e){document.getElementById("vsH").textContent="Konuşarak ara";document.getElementById("vsP").textContent="Yazarak da arayabilirsin.";}
 }
+
+/* ---------- Sesle söyle: komutlar ---------- */
+const trl=x=>String(x||"").toLocaleLowerCase("tr-TR");
+function voiceCmd(raw){
+  const t=trl(raw).replace(/[.,!?;:"“”]/g," ").replace(/\s+/g," ").trim();if(!t)return false;
+  const words=t.split(" "),hasW=(...w)=>w.some(x=>t.includes(x));
+  const go=(msg,fn)=>{const h=document.getElementById("vsH"),pp=document.getElementById("vsP"),hi=document.getElementById("vsHint");if(h)h.textContent=msg;if(pp)pp.textContent="";if(hi)hi.hidden=true;speakNow(msg);announce(msg);logAct("🎙️",`Sesle söyledi: "${raw}"`);save();setTimeout(fn,900);return true;};
+  if(words.length<=4&&hasW("yardım","imdat","acil"))return go("Yardım çağırıyorum",()=>{closeOv();sos();});
+  if(words.length<=3&&hasW("iyiyim"))return go("İyiyim mesajı gidiyor",()=>{closeOv();imOk();});
+  if(hasW("ilaç")&&hasW("aldım","içtim")){const m=S.meds.find(x=>["due","missed"].includes(medState(x)))||S.meds.find(x=>medState(x)!=="taken");if(m)return go(`${m.name} kaydediliyor`,()=>{closeOv();medTaken(m.id);});}
+  for(const c of S.contacts){const n=trl(c.name);if(n&&words.some(w=>w.startsWith(n))&&(words.length<=3||hasW("ara","konuş","görüntülü"))){const vid=hasW("görüntülü","video");return go(`${c.name} aranıyor`,()=>{closeOv();call(c.id,vid||c.call==="video"?"video":"voice");});}}
+  if(words.length<=3&&hasW("konuş"))return go("Konuş panosu açılıyor",()=>{closeOv();openAAC();});
+  if(words.length<=4&&hasW("sakinleş","nefes"))return go("Birlikte nefes alalım",()=>{closeOv();openCalm();});
+  if(hasW("ne görüyorum","kamerayı aç","kamera"))return go("Kamera açılıyor",()=>{closeOv();openSee();});
+  if(words.length<=4&&hasW("bugün ne","planım","plan"))return go("Bugünkü planın",()=>{closeOv();readPlan();});
+  if(hasW("beni tanı","kartım"))return go("Beni tanı kartın",()=>{closeOv();showAbout(true);});
+  for(const a of S.apps.filter(x=>x.on)){const n=trl(a.name);if(!n||!t.includes(n))continue;if(!(words.length<=2||hasW(" aç","izle","dinle","göster","açar")))continue;
+    if(appBlocked(a.id))return go(`${a.name} süren bugünlük doldu`,()=>{closeOv();limitScreen(a.id);});
+    const u=safeUrl(a.url);const h=document.getElementById("vsH"),pp=document.getElementById("vsP"),ap=document.getElementById("vsApp"),hi=document.getElementById("vsHint");
+    if(h)h.textContent=a.name;if(pp)pp.textContent="Açmak için dokun";if(hi)hi.hidden=true;speakNow(`${a.name} hazır. Açmak için dokun`);
+    if(ap&&u){ap.href=u;ap.textContent=`▶ ${a.name}'u aç`;ap.hidden=false;ap.onclick=()=>{recordOpen(a.id);};focusEl(ap);}
+    logAct("🎙️",`Sesle söyledi: "${raw}"`);save();return true;}
+  return false;
+}
+
+/* ---------- İlaçlar ---------- */
+let MEDSNOOZE={},MEDSHOWN={};
+function medToday(id){return (S.medLog[dkey()]||{})[id];}
+function medState(m){const l=medToday(m.id);if(l&&l.st==="taken")return"taken";const n=toMin(nowHM()),t=toMin(m.time);if(n<t)return"later";if(n>=t+60)return"missed";return"due";}
+function medReminder(id){
+  const m=S.meds.find(x=>x.id===id);if(!m||medState(m)==="taken")return;speakNow(`İlaç zamanı. ${m.name}. ${m.dose}`);cue();
+  ov(`<div class="overlay ov-rem"><span class="kicker">İlaç zamanı · ${esc(m.time)}</span>${m.photo?`<div class="big-av" style="border-radius:30px;background:#fff"><img src="${m.photo}" alt="${esc(m.name)} fotoğrafı"></div>`:`<div class="big-em" aria-hidden="true">${m.icon||"💊"}</div>`}
+    <h2>${esc(m.name)}</h2><p>${esc(m.dose)}${m.note?` · ${esc(m.note)}`:""}</p><p style="font-size:15px">İlacını aldıktan sonra "Aldım"a dokun.</p>
+    <div class="row2"><button class="obtn-ok" data-af onclick="medTaken('${m.id}')">${ic("check")}Aldım</button><button class="obtn-ghost" onclick="medSnooze('${m.id}')">10 dk sonra</button></div></div>`);
+}
+function medTaken(id,by){
+  const m=S.meds.find(x=>x.id===id);if(!m)return;const k=dkey();S.medLog[k]=S.medLog[k]||{};S.medLog[k][id]={t:nowHM(),st:"taken",by:by||""};delete MEDSNOOZE[id];
+  logAct("💊",by?`"${m.name}" verildi (${by})`:`"${m.name}" ilacını aldı`);
+  notify("med",`${m.name} alındı`,by?`${m.name} (${m.dose}) ${nowHM()}'de verildi olarak işaretlendi.`:`${S.userName} ${nowHM()}'de "${m.name}" (${m.dose}) ilacını aldığını onayladı.`);save();
+  if(by)return;
+  speakNow("Aferin!");
+  ov(`<div class="overlay ov-ok"><div class="big-em" aria-hidden="true">🌟</div><h2>Aferin!</h2><p>"${esc(m.name)}" alındı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" data-af onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);
+}
+function medSnooze(id){const m=S.meds.find(x=>x.id===id);if(!m)return;MEDSNOOZE[id]=Date.now()+10*60000;notify("med","İlaç ertelendi",`"${m.name}" 10 dakika ertelendi.`);logAct("⏰",`"${m.name}" ilacı ertelendi`);save();closeOv();renderHome();toast("10 dakika sonra tekrar hatırlatacağım");}
+function medTick(){
+  const k=dkey();let ch=false;
+  S.meds.forEach(m=>{if(medState(m)==="missed"&&!S.medMiss[k+m.id]){S.medMiss[k+m.id]=1;notify("medmiss",`İlaç onaylanmadı: ${m.name}`,`${S.userName} saat ${m.time} ilacını henüz onaylamadı. Kontrol etmek ister misiniz?`,{med:m.id});ch=true;}});
+  if(ch)save();
+  if(document.getElementById("home").hidden||!S.onboarded||document.getElementById("overlay").innerHTML||document.getElementById("modalHost").innerHTML)return;
+  const due=S.meds.find(m=>{if(medState(m)!=="due")return false;const sn=MEDSNOOZE[m.id];if(sn&&sn>Date.now())return false;if(sn)return true;return !MEDSHOWN[k+m.id];});
+  if(due){MEDSHOWN[k+due.id]=1;delete MEDSNOOZE[due.id];medReminder(due.id);}
+}
+function medAdherence(days){let tot=0,ok=0;for(let i=0;i<days;i++){const d=daysAgo(i),k=dkey(d),log=S.medLog[k]||{};S.meds.forEach(m=>{if(m.since&&k<m.since)return;if(i===0&&medState(m)!=="taken"&&medState(m)!=="missed")return;tot++;if(log[m.id]&&log[m.id].st==="taken")ok++;});}return tot?Math.round(ok/tot*100):null;}
+
+/* ---------- Ne görüyorum (cihaz üzerinde görüntü tanıma) ---------- */
+let SEE={mode:"obj",busy:false,img:null},COCO=null,TESS=null;const LOADS={};
+const COCO_TR={person:"kişi",bicycle:"bisiklet",car:"araba",motorcycle:"motosiklet",airplane:"uçak",bus:"otobüs",train:"tren",truck:"kamyon",boat:"tekne","traffic light":"trafik ışığı","fire hydrant":"yangın musluğu","stop sign":"dur tabelası","parking meter":"otopark sayacı",bench:"bank",bird:"kuş",cat:"kedi",dog:"köpek",horse:"at",sheep:"koyun",cow:"inek",elephant:"fil",bear:"ayı",zebra:"zebra",giraffe:"zürafa",backpack:"sırt çantası",umbrella:"şemsiye",handbag:"el çantası",tie:"kravat",suitcase:"bavul",frisbee:"frizbi",skis:"kayak",snowboard:"kar kayağı","sports ball":"top",kite:"uçurtma","baseball bat":"sopa","baseball glove":"eldiven",skateboard:"kaykay",surfboard:"sörf tahtası","tennis racket":"raket",bottle:"şişe","wine glass":"kadeh",cup:"bardak",fork:"çatal",knife:"bıçak",spoon:"kaşık",bowl:"kase",banana:"muz",apple:"elma",sandwich:"sandviç",orange:"portakal",broccoli:"brokoli",carrot:"havuç","hot dog":"sosisli",pizza:"pizza",donut:"halka tatlı",cake:"pasta",chair:"sandalye",couch:"kanepe","potted plant":"saksı çiçeği",bed:"yatak","dining table":"masa",toilet:"klozet",tv:"televizyon",laptop:"dizüstü bilgisayar",mouse:"fare",remote:"kumanda",keyboard:"klavye","cell phone":"telefon",microwave:"mikrodalga",oven:"fırın",toaster:"tost makinesi",sink:"lavabo",refrigerator:"buzdolabı",book:"kitap",clock:"saat",vase:"vazo",scissors:"makas","teddy bear":"oyuncak ayı","hair drier":"saç kurutma makinesi",toothbrush:"diş fırçası"};
+function loadScript(src){if(LOADS[src])return LOADS[src];LOADS[src]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.async=true;sc.crossOrigin="anonymous";sc.onload=()=>res();sc.onerror=()=>{delete LOADS[src];rej(new Error("yüklenemedi"));};document.head.appendChild(sc);});return LOADS[src];}
+async function getCoco(){if(COCO)return COCO;await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js");await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js");COCO=await cocoSsd.load({base:"lite_mobilenet_v2"});return COCO;}
+async function getTess(){if(TESS)return TESS;await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");TESS=await Tesseract.createWorker("tur");return TESS;}
+async function openSee(){
+  SEE.busy=false;SEE.img=null;
+  ov(`<div class="see" aria-label="Ne görüyorum">
+    <div class="top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>Ne görüyorum?</h2></div>
+    <div class="cam" id="seeCam"><video id="seeV" autoplay muted playsinline aria-label="Kamera görüntüsü"></video><span class="aim" id="seeAim" hidden></span></div>
+    <div class="modes" role="group" aria-label="Neye bakalım" data-sg>${[["obj","🧸 Nesne"],["text","📝 Yazı"],["color","🎨 Renk"]].map(([k,l])=>`<button data-m="${k}" aria-pressed="${SEE.mode===k}" onclick="seeMode('${k}')">${l}</button>`).join("")}</div>
+    <div class="seeres" id="seeRes" aria-live="polite"><b>Kamerayı tut, sonra “Bak ve söyle”ye dokun</b><p>Görüntü yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</p></div>
+    <div class="acts"><label class="ghostb">${ic("photo2")}<input type="file" accept="image/*" hidden onchange="seeFile(this)">Fotoğraf</label><button class="shoot" data-af onclick="seeShoot()">${ic("eye")}Bak ve söyle</button></div></div>`);
+  speakNow("Ne görüyorum. Kamerayı tut, sonra Bak ve söyle düğmesine dokun.");
+  seeMode(SEE.mode,true);logAct("👁️","Ne görüyorum'u açtı");save();
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("yok");
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    const v=document.getElementById("seeV");if(!v||SEE.img){st.getTracks().forEach(t=>t.stop());return;}stream=st;v.srcObject=st;
+  }catch(e){const c=document.getElementById("seeCam");if(c&&!SEE.img)c.innerHTML=`<div class="nocam">${ic("camera")}<br>Kamera açılamadı${e&&e.name==="NotAllowedError"?" (izin verilmedi)":""}.<br>“Fotoğraf” ile bir resim seçebilirsin.</div>`;}
+}
+function seeMode(k,quiet){SEE.mode=k;document.querySelectorAll(".see .modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));const a=document.getElementById("seeAim");if(a)a.hidden=k!=="color";
+  if(!quiet)speakNow(k==="obj"?"Nesne":k==="text"?"Yazı":"Renk");
+  if(k==="obj")getCoco().catch(()=>{});}
+function seeFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{SEE.img=img;try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}const c=document.getElementById("seeCam");if(c){c.innerHTML="";const im=document.createElement("img");im.src=r.result;im.alt="Seçilen fotoğraf";c.appendChild(im);const a=document.createElement("span");a.className="aim";a.id="seeAim";a.hidden=SEE.mode!=="color";c.appendChild(a);}seeShoot();};img.src=r.result;};r.readAsDataURL(f);}
+function frameCanvas(){const v=document.getElementById("seeV");let src=null,w=0,h=0;if(SEE.img){src=SEE.img;w=src.naturalWidth;h=src.naturalHeight;}else if(v&&v.videoWidth){src=v;w=v.videoWidth;h=v.videoHeight;}if(!src||!w)return null;const sc=Math.min(1,1280/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext("2d").drawImage(src,0,0,c.width,c.height);return c;}
+function seeSay(h,p,quiet){const r=document.getElementById("seeRes");if(!r)return;r.innerHTML=`<b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:""}`;if(!quiet)speakNow(h+(p&&h==="Okudum:"?" "+p:""));}
+const listTr=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" ve "+a[a.length-1];
+async function seeShoot(){
+  if(SEE.busy)return;const c=frameCanvas();if(!c){seeSay("Görüntü yok","Kamera açılmadıysa “Fotoğraf” ile bir resim seç.");return;}SEE.busy=true;
+  try{
+    if(SEE.mode==="color"){seeSay(`Bu renk: ${colorName(c)}`,"Ortadaki çerçeveye bakıyorum.");}
+    else if(SEE.mode==="obj"){seeSay("Bakıyorum…","İlk kullanımda tanıma modeli indirilir (internet gerekli).",true);const m=await getCoco();const pr=(await m.detect(c)).filter(x=>x.score>=.5);
+      if(!pr.length)seeSay("Emin olamadım","Biraz yaklaştır, ışığı artır ve tekrar dene.");
+      else{const cnt={};pr.forEach(x=>{const n=COCO_TR[x.class]||x.class;cnt[n]=(cnt[n]||0)+1;});const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,k])=>k>1?`${k} ${n}`:`bir ${n}`);seeSay(listTr(parts)+" görüyorum","");logAct("👁️",`Ne görüyorum: ${listTr(parts)}`);}}
+    else{seeSay("Okuyorum…","İlk kullanımda Türkçe yazı modeli indirilir (internet gerekli, biraz sürebilir).",true);const w=await getTess();const r=await w.recognize(c);const tx=(r.data.text||"").replace(/[ \t]+/g," ").replace(/\n{2,}/g,"\n").trim();
+      if(tx.replace(/\W/g,"").length<2)seeSay("Yazı bulamadım","Yazıyı kameraya düz tut, yaklaştır ve tekrar dene.");else seeSay("Okudum:",tx);}
+  }catch(e){seeSay("Şu an yapılamadı","İnternet bağlantısını kontrol edip tekrar dene.");}
+  SEE.busy=false;save();
+}
+function colorName(c){
+  const ctx=c.getContext("2d"),z=Math.max(4,Math.round(Math.min(c.width,c.height)*.12)),x=Math.round(c.width/2-z/2),y=Math.round(c.height/2-z/2),d=ctx.getImageData(x,y,z,z).data;
+  let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}r/=n*255;g/=n*255;b/=n*255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dl=mx-mn,sat=dl===0?0:dl/(1-Math.abs(2*l-1));let h=0;
+  if(dl){if(mx===r)h=60*(((g-b)/dl)%6);else if(mx===g)h=60*((b-r)/dl+2);else h=60*((r-g)/dl+4);}if(h<0)h+=360;
+  if(l<.12)return"siyah";if(l>.9&&sat<.4)return"beyaz";if(sat<.15)return l<.35?"koyu gri":l>.7?"açık gri":"gri";
+  let nm;if(h<15||h>=345)nm=l<.3?"bordo":l>.75?"pembe":"kırmızı";else if(h<40)nm=l<.38?"kahverengi":l>.75?"bej":"turuncu";else if(h<65)nm=l<.3?"zeytin yeşili":"sarı";else if(h<165)nm="yeşil";else if(h<195)nm="turkuaz";else if(h<250)nm=l<.3?"lacivert":"mavi";else if(h<290)nm="mor";else nm="pembe";
+  const dark=l<.28&&!/bordo|kahverengi|zeytin|lacivert/.test(nm),light=l>.72&&!/pembe|bej/.test(nm);return (dark?"koyu ":light?"açık ":"")+nm;
+}
+
+/* ---------- Tarama (switch erişimi) ---------- */
+const SCAN={t:null,stack:[],idx:-1,root:null,pauseUntil:0};
+function scanActive(){return !!S.settings.scan&&!!S.onboarded&&document.getElementById("parent").hidden&&!document.querySelector("#overlay .pin")&&!document.getElementById("modalHost").innerHTML&&Date.now()>SCAN.pauseUntil;}
+function scanRoot(){return document.querySelector("#overlay > *")||document.getElementById("home");}
+function scanEls(root){return [...root.querySelectorAll(FOC)].filter(e=>{if(e.tagName==="INPUT"&&e.type==="file")return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;});}
+function scanUnits(){
+  const root=scanRoot();if(!root)return[];if(root!==SCAN.root){SCAN.root=root;SCAN.stack=[];SCAN.idx=-1;}
+  const top=SCAN.stack[SCAN.stack.length-1];
+  if(!top){const units=[],m=new Map();for(const e of scanEls(root)){const g=e.closest("[data-sg]");if(g&&g!==root&&root.contains(g)){if(!m.has(g)){const u={box:g,els:[]};m.set(g,u);units.push(u);}m.get(g).els.push(e);}else units.push({els:[e]});}return units.map(u=>u.els.length===1?{els:u.els}:u);}
+  const els=top.u.els.filter(e=>document.contains(e));
+  if(els.length>6&&top.u.box){const rows=[];let cur=null,y=null;for(const e of els){const tp=Math.round(e.getBoundingClientRect().top);if(cur&&Math.abs(tp-y)<10)cur.els.push(e);else{cur={els:[e]};y=tp;rows.push(cur);}}if(rows.length>1)return rows.map(r=>r.els.length===1?{els:r.els}:r);}
+  return els.map(e=>({els:[e]}));
+}
+function scanClear(){document.querySelectorAll(".scan-hl").forEach(e=>e.classList.remove("scan-hl"));}
+function scanLabel(u){if(u.box)return u.box.getAttribute("aria-label")||"Grup";if(u.els.length>1)return "Bu satır";const e=u.els[0];return e.getAttribute("aria-label")||e.textContent||e.placeholder||"";}
+function scanShow(u){scanClear();if(!u)return;(u.box?[u.box]:u.els).forEach(e=>e.classList.add("scan-hl"));try{(u.box||u.els[0]).scrollIntoView({block:"nearest"});}catch(e){}
+  if(S.settings.readAloud){const l=String(scanLabel(u)).replace(/\s+/g," ").trim().slice(0,60);if(l)speakNow(l);}}
+function scanTick(){
+  const cat=document.getElementById("scanCatch"),act=scanActive();if(cat)cat.hidden=!(act&&S.settings.scanInput!=="key");
+  if(!act){scanClear();return;}
+  let units=scanUnits();if(!units.length)return;SCAN.idx++;
+  if(SCAN.idx>=units.length){if(SCAN.stack.length){const up=SCAN.stack.pop();units=scanUnits();SCAN.idx=Math.min(up.idx,units.length-1);}else SCAN.idx=0;}
+  scanShow(units[SCAN.idx]);
+}
+function scanSelect(){
+  if(!scanActive())return;const units=scanUnits(),u=units[SCAN.idx];if(!u){scanTick();scanRestart();return;}
+  if(u.els.length>1){SCAN.stack.push({u,idx:SCAN.idx});SCAN.idx=0;scanShow(scanUnits()[0]);scanRestart();return;}
+  const el=u.els[0];scanClear();SCAN.stack=[];SCAN.idx=-1;SCAN.root=null;
+  if(/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName))el.focus();else el.click();scanRestart();
+}
+function scanRestart(){clearInterval(SCAN.t);SCAN.t=null;const cat=document.getElementById("scanCatch");if(!S.settings.scan){scanClear();if(cat)cat.hidden=true;return;}if(cat)cat.hidden=!(scanActive()&&S.settings.scanInput!=="key");SCAN.t=setInterval(scanTick,(+S.settings.scanSpeed||2.5)*1000);}
+function scanPause(){SCAN.pauseUntil=Date.now()+30000;scanClear();const c=document.getElementById("scanCatch");if(c)c.hidden=true;toast("Tarama 30 saniye duraklatıldı — normal dokunabilirsiniz");}
+(function(){const c=document.getElementById("scanCatch");let lp=null,long=false;
+  c.addEventListener("pointerdown",e=>{e.preventDefault();long=false;clearTimeout(lp);lp=setTimeout(()=>{long=true;scanPause();},1500);});
+  c.addEventListener("pointerup",e=>{e.preventDefault();clearTimeout(lp);if(!long)scanSelect();});
+  c.addEventListener("pointercancel",()=>clearTimeout(lp));c.addEventListener("contextmenu",e=>e.preventDefault());})();
 
 /* ---------- Beni tanı kartı ---------- */
 const ABOUT_F=[
@@ -929,18 +1234,20 @@ function showAbout(fromChild){
   const a=S.about;
   const secs=ABOUT_F.filter(([k])=>(a[k]||"").trim()).map(([k,e,l])=>`<div class="sec ${(k==="health"||k==="allergy")&&!/yok/i.test(a[k])?'alert':''}"><h4>${e} ${l}</h4><p>${esc(a[k])}</p></div>`).join("");
   const ec=S.contacts.map(c=>`${esc(c.name)} — ${esc(c.rel||"")}${c.phone?` · ${esc(c.phone)}`:""}`).join("<br>");
-  document.getElementById("overlay").innerHTML=`<div class="about" role="dialog" aria-label="Beni tanı kartı"><div class="in">
+  ov(`<div class="about" role="dialog" aria-label="Beni tanı kartı"><div class="in">
     <div style="display:flex;align-items:center;gap:10px"><button class="backbtn" onclick="${fromChild?'sosBack()':'closeOv()'}">${ic("back")}Geri</button><span style="margin-left:auto">${brand(34)}</span></div>
     <div class="idcard"><div class="head"><span class="avatar">${esc(initials(S.userName))}</span><div><b>${esc(S.userName)}</b><small>Beni tanı kartı${a.birth?" · "+esc(a.birth):""}</small></div></div>
       ${secs||'<div class="sec"><p class="hint">Kart henüz doldurulmadı.</p></div>'}
       <div class="sec"><h4>📞 Acil durumda arayın</h4><p>${ec||"—"}</p></div></div>
     <div class="btnrow"><button class="btn" onclick="shareAbout()">${ic("share")}Paylaş</button><button class="btn ghost" onclick="copyAbout()">${ic("copy")}Kopyala</button></div>
     <p class="hint">Okul, bakıcı, hastane ya da ilk müdahale ekibiyle paylaşın. Kişisel sağlık bilgisi içerir; yalnızca güvendiğiniz kişilerle paylaşın.</p>
-  </div></div>`;
+  </div></div>`);
 }
 function sosBack(){closeOv();}
-async function shareAbout(){const t=aboutText();try{if(navigator.share){await navigator.share({title:`Beni tanı — ${S.userName}`,text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}copyAbout();}
-async function copyAbout(){const t=aboutText();try{await navigator.clipboard.writeText(t);toast("Kart metni kopyalandı");}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Kart metni kopyalandı");}catch(_){toast("Kopyalanamadı");}ta.remove();}}
+async function shareText(title,t){try{if(navigator.share){await navigator.share({title,text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}copyText(t);}
+async function copyText(t,msg){msg=msg||"Metin kopyalandı";try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg);}catch(_){toast("Kopyalanamadı");}ta.remove();}}
+function shareAbout(){shareText(`Beni tanı — ${S.userName}`,aboutText());}
+function copyAbout(){copyText(aboutText(),"Kart metni kopyalandı");}
 function editAbout(){
   const a=S.about;
   openModal("Beni tanı kartı",`
@@ -964,22 +1271,23 @@ function pinKey(k){
 /* ================= EBEVEYN ================= */
 let TAB="ozet",NF="all";
 function openParent(){document.getElementById("home").hidden=true;document.getElementById("parent").hidden=false;TAB="ozet";renderParent();window.scrollTo(0,0);}
-function lockParent(){document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;document.getElementById("toastHost").innerHTML="";renderHome();window.scrollTo(0,0);}
-function setTab(t){TAB=t;renderParent();window.scrollTo(0,0);}
+function lockParent(){document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;document.getElementById("toastHost").innerHTML="";renderHome();window.scrollTo(0,0);scanRestart();}
+function setTab(t){TAB=t;renderParent();window.scrollTo(0,0);const h=document.querySelector("#parent .pt");announce((h?h.textContent:"")+" sekmesi");}
 function card(icon,title,sub,body,extra=""){return `<div class="card"><header><span class="ci">${ic(icon)}</span><div><h3>${title}</h3>${sub?`<p>${sub}</p>`:""}</div>${extra}</header><div class="cbody">${body}</div></div>`;}
 function renderParent(){
   applyPrefs();
   const el=document.getElementById("parent");
-  const titles={ozet:"Özet",bildirim:"Bildirimler",sinir:"Sınırlar",rehber:"Rehber",ayar:"Ayarlar"};
-  const body=TAB==="ozet"?viewOzet():TAB==="bildirim"?viewNotifs():TAB==="sinir"?viewLimits():TAB==="rehber"?viewGuide():viewSettings();
+  const titles={ozet:"Özet",bildirim:"Bildirimler",saglik:"Sağlık",sinir:"Sınırlar",rehber:"Rehber",ayar:"Ayarlar"};
+  const body=TAB==="ozet"?viewOzet():TAB==="bildirim"?viewNotifs():TAB==="saglik"?viewHealth():TAB==="sinir"?viewLimits():TAB==="rehber"?viewGuide():viewSettings();
   const u=unread();
   el.innerHTML=`<div class="pwrap">
-    <div class="pbar"><div class="who">${brand(40)}<div><b>${titles[TAB]}</b><small>Can · ${esc(S.userName)}</small></div></div><button class="lock" onclick="lockParent()">${ic("lock")}Kilitle</button></div>
-    <div class="pmain">${body}<p class="demo-tag">Can · tasarım örneği — kullanım süreleri örnek veridir; aramalar, SOS, Konuş panosu, istekler ve rutinler gerçek zamanlı kaydedilir.</p></div>
+    <div class="pbar"><div class="who">${brand(40)}<div><h1 class="pt">${titles[TAB]}</h1><small>Can · ${esc(S.userName)}</small></div></div><button class="lock" onclick="lockParent()">${ic("lock")}Kilitle</button></div>
+    <div class="pmain">${body}<p class="demo-tag">Can · tasarım örneği — kullanım süreleri ve örnek kayıtlar temsilidir; aramalar, SOS, Konuş panosu, ilaç onayları, istekler ve rutinler gerçek zamanlı kaydedilir.</p></div>
   </div>
   <nav class="tabbar" role="tablist" aria-label="Ebeveyn sekmeleri">
     <button role="tab" aria-selected="${TAB==='ozet'}" onclick="setTab('ozet')">${ic("chart")}Özet</button>
-    <button role="tab" aria-selected="${TAB==='bildirim'}" onclick="setTab('bildirim')">${ic("bell")}Bildirimler${u?`<span class="badge">${u}</span>`:""}</button>
+    <button role="tab" aria-selected="${TAB==='bildirim'}" onclick="setTab('bildirim')" aria-label="Bildirimler${u?`, ${u} okunmamış`:""}">${ic("bell")}Bildirim${u?`<span class="badge" aria-hidden="true">${u}</span>`:""}</button>
+    <button role="tab" aria-selected="${TAB==='saglik'}" onclick="setTab('saglik')">${ic("pill")}Sağlık</button>
     <button role="tab" aria-selected="${TAB==='sinir'}" onclick="setTab('sinir')">${ic("timer")}Sınırlar</button>
     <button role="tab" aria-selected="${TAB==='rehber'}" onclick="setTab('rehber')">${ic("compass")}Rehber</button>
     <button role="tab" aria-selected="${TAB==='ayar'}" onclick="setTab('ayar')">${ic("gear")}Ayarlar</button>
@@ -1018,6 +1326,7 @@ function viewOzet(){
     <div class="kpis">
       <div class="kpi"><div class="v">${done}/${S.routine.length}</div><div class="l">rutin adımı tamamlandı</div></div>
       <div class="kpi"><div class="v">${+S.stats.talk||0}</div><div class="l">Konuş panosu kullanımı</div></div>
+      ${S.meds.length?`<div class="kpi ${S.meds.some(m=>medState(m)==="missed")?'crit':''}"><div class="v">${S.meds.filter(m=>medState(m)==="taken").length}/${S.meds.length}</div><div class="l">ilaç bugün alındı</div></div>`:""}
       <div class="kpi ${S.stats.sos?'crit':''}"><div class="v">${S.stats.sos}</div><div class="l">yardım çağrısı</div></div>
     </div>
     ${card("apps","Uygulama kullanımı","Bugün · dikey çizgi = günlük sınır",`<div class="appbars">${bars}</div>`)}
@@ -1047,8 +1356,8 @@ function togglePause(){S.paused=!S.paused;notify("info",S.paused?"Mola verildi":
 function sendReminder(){const r=S.routine.find(x=>!x.done);if(!r){toast("Bugünkü tüm rutin adımları tamamlandı 🎉");return;}S.pendingReminder=r.id;logAct("🔔",`"${r.title}" hatırlatması gönderildi`);save();toast(`"${r.title}" hatırlatması gönderildi — kilitleyince ekranda açılır`);}
 
 /* ---------- BİLDİRİMLER ---------- */
-const NTYPE={sos:["alert","Acil"],need:["alert","İhtiyaç"],ok:["check","İyiyim"],request:["hourglass","İstek"],limit:["timer","Süre"],routine:["calendar","Rutin"],battery:["battery","Şarj"],call:["phone","Arama"],talk:["talk","Konuş"],info:["bell","Bilgi"]};
-const NGROUP={all:null,acil:["sos","need"],istek:["request"],rutin:["routine","ok"],kullanim:["limit","battery","call","info","talk"]};
+const NTYPE={med:["pill","İlaç"],medmiss:["pill","İlaç"],seizure:["activity","Nöbet"],sos:["alert","Acil"],need:["alert","İhtiyaç"],ok:["check","İyiyim"],request:["hourglass","İstek"],limit:["timer","Süre"],routine:["calendar","Rutin"],battery:["battery","Şarj"],call:["phone","Arama"],talk:["talk","Konuş"],info:["bell","Bilgi"]};
+const NGROUP={all:null,acil:["sos","need","medmiss"],saglik:["med","medmiss","seizure"],istek:["request"],rutin:["routine","ok"],kullanim:["limit","battery","call","info","talk"]};
 function viewNotifs(){
   const list=S.notifs.filter(n=>!NGROUP[NF]||NGROUP[NF].includes(n.type));
   const cnt=k=>S.notifs.filter(n=>!NGROUP[k]||NGROUP[k].includes(n.type)).length;
@@ -1056,18 +1365,111 @@ function viewNotifs(){
   const items=list.map(n=>{const [icn,lbl]=NTYPE[n.type]||NTYPE.info;let act="";
     if(n.req&&n.req.status==="pending")act=`<div class="na"><button class="mini okb" onclick="approve('${n.id}',15)">+15 dk ver</button><button class="mini pri" onclick="approve('${n.id}',30)">+30 dk</button><button class="mini danger" onclick="reject('${n.id}')">Reddet</button></div>`;
     else if(n.req)act=`<div class="na"><span class="pill ${n.req.status==="approved"?"ok":"no"}">${n.req.status==="approved"?"Onaylandı · +"+n.req.min+" dk":"Reddedildi"}</span></div>`;
+    if(n.type==="medmiss")act=`<div class="na"><button class="mini okb" onclick="event.stopPropagation();medMarkByName('${n.id}')">Verildi olarak işaretle</button><button class="mini" onclick="setTab('saglik')">Sağlık</button></div>`;
     if(n.type==="sos"||n.type==="need")act=`<div class="na"><button class="mini danger" onclick="toast('Arama başlatılıyor… (örnek)')">${esc(S.userName)}'i ara</button><button class="mini" onclick="markRead('${n.id}')">Gördüm</button></div>`;
     return `<div class="nitem t-${n.type} ${n.read?'':'unread'}" onclick="markRead('${n.id}')"><span class="ni">${ic(icn)}</span><div class="nb"><div class="nt">${esc(n.title)}</div><div class="nx">${esc(n.text)}</div><div class="nm"><span class="pill">${lbl}</span><span>${esc(n.time)}</span></div>${act}</div></div>`;}).join("");
   const pr=(k,l,d,locked)=>`<div class="toggle"><b>${l}<small>${d}</small></b><button class="sw" ${locked?"disabled":""} aria-pressed="${locked?true:S.prefs[k]!==false}" aria-label="${l}" onclick="S.prefs['${k}']=!(S.prefs['${k}']!==false);save();renderParent()"></button></div>`;
   return `<div style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span class="hint">${unread()} okunmamış</span><button class="mini" onclick="S.notifs.forEach(n=>n.read=true);save();renderParent()">Tümünü okundu say</button></div>
-    <div class="filters">${chip("all","Tümü")}${chip("acil","Acil")}${chip("istek","İstekler")}${chip("rutin","Rutin")}${chip("kullanim","Kullanım")}</div>
+    <div class="filters">${chip("all","Tümü")}${chip("acil","Acil")}${chip("saglik","Sağlık")}${chip("istek","İstekler")}${chip("rutin","Rutin")}${chip("kullanim","Kullanım")}</div>
     <div class="nlist">${items||'<div class="empty">Bu filtrede bildirim yok.</div>'}</div>
     <div class="sec-title">Bildirim tercihleri</div>
-    ${card("bell","Hangi bildirimleri alayım?","Yardım · SOS her zaman açıktır",`${pr("sos","Yardım · SOS","Her zaman, sessizde bile",true)}${pr("need","Acil ihtiyaçlar","Konuş panosunda \"Ağrım var\", \"Tuvalet\" ya da Sakinleş'ten çağrı")}${pr("request","Ek süre istekleri","Onay ya da red için")}${pr("limit","Süre sınırı uyarıları","")}${pr("routine","Rutin bildirimleri","Tamamlanan ve ertelenen adımlar")}${pr("ok","\"İyiyim\" mesajları","")}${pr("talk","Konuş panosundaki her kart","Kapalıyken yalnızca Günün akışı'nda görünür")}${pr("battery","Düşük şarj","")}${pr("call","Aramalar","")}`)}`;
+    ${card("bell","Hangi bildirimleri alayım?","Yardım · SOS her zaman açıktır",`${pr("sos","Yardım · SOS","Her zaman, sessizde bile",true)}${pr("need","Acil ihtiyaçlar","Konuş panosunda \"Ağrım var\", \"Tuvalet\" ya da Sakinleş'ten çağrı")}${pr("medmiss","Onaylanmayan ilaç","Saatinden 1 saat sonra hâlâ onay yoksa")}${pr("med","İlaç onayları","Alındı ve ertelendi bildirimleri")}${pr("request","Ek süre istekleri","Onay ya da red için")}${pr("limit","Süre sınırı uyarıları","")}${pr("routine","Rutin bildirimleri","Tamamlanan ve ertelenen adımlar")}${pr("ok","\"İyiyim\" mesajları","")}${pr("talk","Konuş panosundaki her kart","Kapalıyken yalnızca Günün akışı'nda görünür")}${pr("battery","Düşük şarj","")}${pr("call","Aramalar","")}`)}`;
 }
 function markRead(id){const n=S.notifs.find(x=>x.id===id);if(n&&!n.read){n.read=true;save();renderParent();}}
 function approve(id,min){const n=S.notifs.find(x=>x.id===id);if(!n||!n.req)return;const app=n.req.app;S.bonus[app]=(+S.bonus[app]||0)+min;n.req.status="approved";n.req.min=min;n.read=true;S.pending[app]=false;S.childMsg=`${appName(app)} için +${min} dk ek süre verildi`;logAct("➕",`${appName(app)} için +${min} dk ek süre verildi`);save();renderParent();toast(`+${min} dk verildi`);}
 function reject(id){const n=S.notifs.find(x=>x.id===id);if(!n||!n.req)return;n.req.status="rejected";n.read=true;S.pending[n.req.app]=false;S.childMsg="Şimdilik ek süre yok. Yarın yine kullanabilirsin 😊";save();renderParent();toast("İstek reddedildi — nazikçe bildirildi");}
+
+/* ---------- SAĞLIK: ilaç + nöbet ---------- */
+const SZ_TYPES=["Kasılmalı (tüm vücut)","Dalma / bakakalma","Kısmi (bir bölge)","Düşme","Bilmiyorum"];
+const SZ_TRIG=["Uykusuzluk","Ateş / hastalık","İlaç atlandı","Stres","Yanıp sönen ışık","Açlık","Bilinmiyor"];
+const szOn=()=>has("kronik")||!!S.settings.seizureOn;
+function fmtSec(x){x=Math.max(0,Math.round(+x||0));if(x<60)return x+" sn";const m=Math.floor(x/60),r=x%60;return r?`${m} dk ${r} sn`:`${m} dk`;}
+function fmtDT(iso){const d=new Date(iso);if(isNaN(d))return String(iso||"");return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});}
+function szStats(){const now=Date.now(),d30=S.seizures.filter(z=>now-new Date(z.at).getTime()<=30*864e5);const avg=d30.length?Math.round(d30.reduce((a,z)=>a+(+z.dur||0),0)/d30.length):0;const last=S.seizures[0];return {n30:d30.length,avg,ago:last?Math.max(0,Math.floor((now-new Date(last.at).getTime())/864e5)):null};}
+function medMark(id){medTaken(id,"ebeveyn");renderParent();toast("Verildi olarak işaretlendi");}
+function medMarkByName(nid){const n=S.notifs.find(x=>x.id===nid);if(!n)return;n.read=true;if(n.med&&S.meds.find(m=>m.id===n.med)&&medState(S.meds.find(m=>m.id===n.med))!=="taken")medTaken(n.med,"ebeveyn");save();renderParent();toast("Verildi olarak işaretlendi");}
+function viewHealth(){
+  const rows=S.meds.map(m=>{const st=medState(m),l=medToday(m.id);
+    const pill=st==="taken"?`<span class="pill ok">${ic("check")}${esc(l.t)}${l.by?" · verildi":""}</span>`:st==="missed"?`<span class="pill no">Onay yok</span>`:st==="due"?`<span class="pill warn">Şimdi</span>`:`<span class="pill">${esc(m.time)}</span>`;
+    return `<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||"💊")}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.note?" · "+esc(m.note):""}</small></div><div class="acts">${pill}${st!=="taken"&&st!=="later"?`<button class="mini okb" onclick="medMark('${m.id}')">Verildi</button>`:""}</div></div>`;}).join("")||'<p class="hint">Henüz ilaç eklenmedi.</p>';
+  const a7=medAdherence(7),a30=medAdherence(30);
+  const days=[...Array(7)].map((_,i)=>{const d=daysAgo(6-i),k=dkey(d),log=S.medLog[k]||{};const due=S.meds.filter(m=>!(m.since&&k<m.since)&&!(i===6&&["later","due"].includes(medState(m))));const ok=due.filter(m=>log[m.id]&&log[m.id].st==="taken").length;return {l:i===6?"Bugün":d.toLocaleDateString("tr-TR",{weekday:"short"}).replace(".",""),ok,n:due.length};});
+  const dots=`<div class="medweek" role="img" aria-label="Son 7 gün ilaç uyumu">${days.map(d=>`<span class="md ${!d.n?'':d.ok===d.n?'full':d.ok?'part':'none'}" title="${d.l}: ${d.ok}/${d.n}"><i>${d.n?d.ok+"/"+d.n:"—"}</i><small>${d.l}</small></span>`).join("")}</div><table class="sr"><caption>Son 7 gün ilaç uyumu</caption>${days.map(d=>`<tr><td>${d.l}</td><td>${d.ok}/${d.n}</td></tr>`).join("")}</table>`;
+  const medList=S.meds.map(m=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||"💊")}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.photo?" · 📷":""}</small></div><div class="acts"><button class="mini" onclick="editMed('${m.id}')">Düzenle</button><button class="mini danger" onclick="delItem('meds','${m.id}')">Sil</button></div></div>`).join("")||'<p class="hint">İlaç ekleyin; saatinde büyük, resimli bir hatırlatma çıkar ve "Aldım" onayı size bildirilir.</p>';
+  let sz="";
+  if(szOn()){const st=szStats(),pl=S.seizurePlan;
+    const list=S.seizures.slice(0,8).map(z=>`<div class="row"><span class="av" style="background:var(--crit-soft);color:var(--sos)">${ic("activity")}</span><div class="meta"><b>${esc(fmtDT(z.at))} · ${esc(fmtSec(z.dur))}</b><small>${esc(z.type)}${z.trig&&z.trig.length?" · "+esc(z.trig.join(", ")):""}${z.rescue?" · acil ilaç verildi":""}${z.note?" · "+esc(z.note):""}</small></div><div class="acts"><button class="mini" onclick="editSeizure('${z.id}')">Düzenle</button><button class="mini danger" onclick="delItem('seizures','${z.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kayıt yok.</p>';
+    sz=`<div class="sec-title">Nöbet günlüğü</div>
+    <button class="szbig" onclick="seizureStart()"><span class="qi">${ic("timer")}</span><span><b>Nöbet başladı — süre tut</b><small>Dokununca süre başlar; ilk yardım adımları ekranda</small></span></button>
+    <div class="kpis"><div class="kpi"><div class="v">${st.n30}</div><div class="l">son 30 günde nöbet</div></div><div class="kpi"><div class="v">${st.n30?fmtSec(st.avg):"—"}</div><div class="l">ortalama süre</div></div><div class="kpi"><div class="v">${st.ago===null?"—":st.ago===0?"Bugün":st.ago+" gün"}</div><div class="l">son nöbetten beri</div></div><div class="kpi"><div class="v">${pl.callAfter} dk</div><div class="l">acil arama eşiği</div></div></div>
+    ${card("activity","Kayıtlar","En yeniler üstte",`${list}`,`<button class="btn ghost add" onclick="editSeizure()">${ic("plus")}Ekle</button>`)}
+    ${card("alert","Acil plan","Doktorunuzla birlikte belirleyin",`<div class="lrow"><div class="meta"><b>Zamanlayıcı uyarısı</b><small>Bu süreyi geçince ekran kırmızıya döner ve 112 düğmesi çıkar</small></div><div class="stepper" role="group" aria-label="Acil arama eşiği"><button onclick="S.seizurePlan.callAfter=Math.max(1,S.seizurePlan.callAfter-1);save();renderParent()" aria-label="Azalt">−</button><span>${pl.callAfter} dk</span><button onclick="S.seizurePlan.callAfter=Math.min(15,S.seizurePlan.callAfter+1);save();renderParent()" aria-label="Artır">+</button></div></div>
+      <div class="field"><label for="sz_rp">Acil ilaç / doktor talimatı (zamanlayıcıda görünür)</label><input id="sz_rp" type="text" value="${esc(pl.rescue)}" placeholder="Doktorunuzun verdiği talimatı yazın" onchange="S.seizurePlan.rescue=this.value.trim();save()"></div>
+      <div class="note">${ic("alert")}<span>Yaygın ilk yardım önerisi, 5 dakikayı geçen nöbette 112'nin aranmasıdır. Doktorunuzun verdiği plan her zaman önceliklidir.</span></div>`)}`;
+  }else{
+    sz=card("activity","Nöbet günlüğü","Epilepsi / kronik profili için",`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Nöbet anında süre tutan zamanlayıcı, ilk yardım adımları, tetikleyici ve sonrası notları; doktora tek dokunuşla özet.</p><button class="btn ghost" onclick="S.settings.seizureOn=true;save();renderParent()">Nöbet günlüğünü aç</button>`);
+  }
+  return `
+    ${card("pill","Bugünkü ilaçlar",a7===null?"Onaylar burada görünür":`Son 7 gün uyum %${a7}${a30!==null?` · 30 gün %${a30}`:""}`,`${rows}${S.meds.length?dots:""}`)}
+    ${card("pill","İlaç listesi","Saat, doz ve kutunun fotoğrafı",medList,`<button class="btn add" onclick="editMed()">${ic("plus")}Ekle</button>`)}
+    ${sz}
+    ${card("share","Doktora rapor","İlaç uyumu ve nöbet kayıtları",`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Kontrol randevusunda göstermek için sade bir özet. Kişisel sağlık bilgisi içerir; yalnızca güvendiğiniz kişilerle paylaşın.</p><div class="btnrow"><button class="btn" onclick="shareText('Sağlık özeti — '+S.userName,healthReport())">${ic("share")}Paylaş</button><button class="btn ghost" onclick="copyText(healthReport(),'Sağlık özeti kopyalandı')">${ic("copy")}Kopyala</button></div>`)}`;
+}
+function healthReport(){
+  const L=[`SAĞLIK ÖZETİ — ${S.userName}`,`Tarih: ${new Date().toLocaleDateString("tr-TR")}`,"","İLAÇLAR"];
+  S.meds.forEach(m=>L.push(`• ${m.name} — ${m.dose}, saat ${m.time}${m.note?" ("+m.note+")":""}`));if(!S.meds.length)L.push("Kayıtlı ilaç yok");
+  const a7=medAdherence(7),a30=medAdherence(30);L.push(`Uyum: son 7 gün %${a7===null?"—":a7} · son 30 gün %${a30===null?"—":a30}`);
+  if(szOn()){L.push("","NÖBETLER (son 90 gün)");const lst=S.seizures.filter(z=>Date.now()-new Date(z.at).getTime()<=90*864e5);
+    lst.forEach(z=>L.push(`• ${fmtDT(z.at)} · ${fmtSec(z.dur)} · ${z.type}${z.trig&&z.trig.length?" · olası tetikleyici: "+z.trig.join(", "):""}${z.rescue?" · acil ilaç verildi":""}${z.after?" · sonrası: "+z.after:""}`));
+    if(!lst.length)L.push("Kayıt yok");else{const st=szStats();L.push(`Son 30 gün: ${st.n30} nöbet, ortalama ${fmtSec(st.avg)}`);}}
+  L.push("","— Can uygulamasından paylaşıldı. Kişisel sağlık bilgisi içerir.");return L.join("\n");
+}
+let SZ0=0,SZTRIG=[];
+function seizureStart(){
+  SZ0=Date.now();const lim=(+S.seizurePlan.callAfter||5)*60;
+  ov(`<div class="overlay ov-seiz" id="szov" data-noesc aria-label="Nöbet zamanlayıcı"><span class="kicker">Nöbet · süre tutuluyor</span>
+    <div class="timer-big" id="szt" role="timer" aria-label="Geçen süre">00:00</div><p id="szmsg">Sakin olun ve yanında kalın.</p>
+    <ul class="fa"><li>🛡️ Başını yumuşak bir şeyle koruyun, çevredeki sert eşyaları uzaklaştırın.</li><li>🚫 Ağzına bir şey koymayın, kasılmaları tutmaya çalışmayın.</li><li>↩️ Kasılma bitince yan yatırın ve nefesini izleyin.</li>${S.seizurePlan.rescue?`<li>📋 Plan: ${esc(S.seizurePlan.rescue)}</li>`:""}</ul>
+    <a class="callbtn" id="sz112" href="tel:112" hidden>${ic("phone")}112'yi ara</a>
+    <div class="row2"><button class="obtn-ok" data-af onclick="seizureStop()">Nöbet bitti</button><button class="obtn-ghost" onclick="seizureCancel()">Vazgeç</button></div>
+    <p style="font-size:12.5px">Doktorunuzun verdiği acil plan her zaman önceliklidir.</p></div>`);
+  clearInterval(SZT);SZT=setInterval(()=>{const el=document.getElementById("szt");if(!el){clearInterval(SZT);return;}const x=Math.floor((Date.now()-SZ0)/1000);el.textContent=`${String(Math.floor(x/60)).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`;
+    if(x>=lim){const o=document.getElementById("szov");if(o&&!o.classList.contains("alarm")){o.classList.add("alarm");document.getElementById("sz112").hidden=false;const msg=`${S.seizurePlan.callAfter} dakikayı geçti: 112'yi arayın.`;document.getElementById("szmsg").textContent=msg;speakNow(msg);announce(msg);cue();try{navigator.vibrate&&navigator.vibrate([400,150,400]);}catch(e){}}}},250);
+  logAct("⚡","Nöbet zamanlayıcı başlatıldı");save();
+}
+function seizureStop(){const dur=Math.round((Date.now()-SZ0)/1000);clearInterval(SZT);closeOv();editSeizure(null,{at:localISO(new Date(SZ0)),dur});}
+function seizureCancel(){clearInterval(SZT);closeOv();toast("Zamanlayıcı kapatıldı");}
+function szTrig(b){const t=b.dataset.t;SZTRIG=SZTRIG.includes(t)?SZTRIG.filter(x=>x!==t):[...SZTRIG,t];b.setAttribute("aria-pressed",String(SZTRIG.includes(t)));}
+function editSeizure(id,pre){
+  const z=id?S.seizures.find(x=>x.id===id):Object.assign({at:localISO(new Date()),dur:60,type:SZ_TYPES[0],trig:[],rescue:false,after:"",note:""},pre||{});if(!z)return;
+  SZTRIG=[...(z.trig||[])];
+  openModal(id?"Nöbet kaydını düzenle":"Nöbet kaydı",`
+    <div class="field"><label for="sz_at">Başlangıç</label><input id="sz_at" type="datetime-local" value="${esc(z.at)}"></div>
+    <div class="field"><label>Süre</label><div class="timepair"><input id="sz_m" type="number" min="0" max="180" value="${Math.floor(z.dur/60)}" aria-label="Dakika" style="width:90px;min-width:0"> dk <input id="sz_s" type="number" min="0" max="59" value="${z.dur%60}" aria-label="Saniye" style="width:90px;min-width:0"> sn</div></div>
+    <div class="field"><label for="sz_t">Nasıldı?</label><select id="sz_t">${SZ_TYPES.map(t=>`<option ${t===z.type?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="field"><label>Olası tetikleyiciler</label><div class="chips">${SZ_TRIG.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${SZTRIG.includes(t)}" onclick="szTrig(this)">${t}</button>`).join("")}</div></div>
+    <div class="toggle"><b>Acil ilaç verildi</b><button type="button" class="sw" id="sz_r" aria-pressed="${!!z.rescue}" aria-label="Acil ilaç verildi" onclick="this.setAttribute('aria-pressed',String(this.getAttribute('aria-pressed')!=='true'))"></button></div>
+    <div class="field"><label for="sz_a">Sonrasında nasıldı?</label><input id="sz_a" type="text" value="${esc(z.after||"")}" placeholder="Örn. yarım saat uyudu, sonra iyiydi"></div>
+    <div class="field"><label for="sz_n">Not</label><textarea id="sz_n" rows="2">${esc(z.note||"")}</textarea></div>`,
+    ()=>{const at=document.getElementById("sz_at").value||localISO(new Date());const dur=Math.max(0,(+document.getElementById("sz_m").value||0)*60+(+document.getElementById("sz_s").value||0));
+      const data={at,dur,type:document.getElementById("sz_t").value,trig:[...SZTRIG],rescue:document.getElementById("sz_r").getAttribute("aria-pressed")==="true",after:document.getElementById("sz_a").value.trim(),note:document.getElementById("sz_n").value.trim()};
+      if(id)Object.assign(z,data);else{S.seizures.push({id:uid(),...data});notify("seizure","Nöbet kaydedildi",`${fmtDT(at)} · ${fmtSec(dur)} · ${data.type}`);logAct("⚡",`Nöbet kaydedildi (${fmtSec(dur)})`);}
+      S.seizures.sort((a,b)=>String(b.at).localeCompare(String(a.at)));save();TAB="saglik";renderParent();toast("Nöbet kaydedildi");return true;});
+}
+function editMed(id){
+  const m=id?S.meds.find(x=>x.id===id):{name:"",dose:"",time:"09:00",icon:"💊",photo:"",note:""};if(!m)return;MP=m.photo||"";ME=m.icon||"💊";
+  openModal(id?"İlacı düzenle":"İlaç ekle",`
+    <div class="field"><label>Fotoğraf — kutusu ya da ilacın kendisi (tanımak için)</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:var(--surface-2);color:var(--ink)">${MP?`<img src="${MP}" alt="">`:ME}</span>
+      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickMedPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';document.getElementById('m_pv').innerHTML=ME">Kaldır</button></div></div>
+    <div class="field"><label for="md_n">İlaç adı</label><input id="md_n" type="text" maxlength="40" value="${esc(m.name)}" placeholder="Örn. Sabah ilacı"></div>
+    <div class="field"><label for="md_d">Doz</label><input id="md_d" type="text" maxlength="40" value="${esc(m.dose)}" placeholder="Örn. 1 tablet"></div>
+    <div class="field"><label for="md_t">Saat</label><input id="md_t" type="time" value="${esc(m.time)}"></div>
+    <div class="field"><label for="md_x">Not (isteğe bağlı)</label><input id="md_x" type="text" maxlength="60" value="${esc(m.note||"")}" placeholder="Örn. tok karnına"></div>
+    <p class="hint">Doz ve saatleri doktorunuzun talimatına göre girin. Can yalnızca hatırlatır ve onayı kaydeder.</p>`,
+    ()=>{const n=document.getElementById("md_n").value.trim();if(!n)return false;const data={name:n,dose:document.getElementById("md_d").value.trim()||"1 doz",time:document.getElementById("md_t").value||"09:00",note:document.getElementById("md_x").value.trim(),photo:MP,icon:ME};
+      if(id)Object.assign(m,data);else S.meds.push({id:uid(),since:dkey(),...data});S.meds.sort((a,b)=>toMin(a.time)-toMin(b.time));save();renderParent();toast("İlaç kaydedildi");return true;});
+}
+function pickMedPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,320,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=MP?`<img src="${MP}" alt="">`:ME;});}
 
 /* ---------- SINIRLAR ---------- */
 const STEPS=[0,15,30,45,60,90,120,150,180,240,300];
@@ -1119,14 +1521,39 @@ function viewGuide(){
     ${card("users","Akran mentorluk","Yakında",`
       <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Benzer yollardan geçmiş deneyimli ailelerle eşleşme ve küçük, moderasyonlu sohbet grupları geliyor. Ayrıca uzmanlardan (ergoterapist, dil-konuşma terapisti, özel eğitim) kısa Türkçe içerikler.</p>
       <button class="btn ${g.mentor?'ghost':''}" onclick="S.guide.mentor=!S.guide.mentor;save();renderParent();toast(S.guide.mentor?'Hazır olunca haber vereceğiz':'Kaydınız kaldırıldı')">${g.mentor?"✓ Haber verilecek":"Hazır olunca bana haber ver"}</button>`)}
+    ${viewTest()}
     <p class="hint">Rehber bilgileri Kasım 2026'da resmi kaynaklardan derlendi; düzenli güncellenir.</p>`;
 }
+const TEST_TASKS=[
+  ["call","Ana ekrandan bir aile üyesini aramak"],["talk","Konuş panosunda iki kartla cümle kurup söyletmek"],["sos","Yardım · SOS ve İyiyim butonlarını bulmak"],
+  ["routine","Sıradaki rutin adımını açıp “Yaptım” demek"],["med","İlaç hatırlatmasında “Aldım” demek"],["app","İzinli bir uygulamayı açmak"],
+  ["voice","Sesle söyle ile bir komut vermek"],["parent","(Ebeveyn) Bir kişiye fotoğraf eklemek"]];
+const TEST_OPT=[["self","Kendi başına"],["help","Yardımla"],["no","Yapamadı"]];
+const EASE=["😣","🙁","😐","🙂","😄"];
+function viewTest(){
+  const f=S.feedback;
+  const rows=TEST_TASKS.map(([k,l])=>`<div class="trow"><b>${l}</b><div class="seg2" role="group" aria-label="${esc(l)}">${TEST_OPT.map(([v,t])=>`<button aria-pressed="${f.tasks[k]===v}" onclick="S.feedback.tasks['${k}']=S.feedback.tasks['${k}']==='${v}'?'':'${v}';save();renderParent()">${t}</button>`).join("")}</div></div>`).join("");
+  const done=TEST_TASKS.filter(([k])=>f.tasks[k]).length;
+  return card("clip","Can'ı birlikte geliştirelim","Aile deneme kiti · "+done+"/"+TEST_TASKS.length+" görev",`
+    <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Can'ı birlikte deneyin: her görevi kullanıcıdan yapmasını isteyin, araya girmeden izleyin ve sonucu işaretleyin. Kimlik bilgisi toplanmaz; paylaşacağınız metni siz seçersiniz.</p>
+    ${rows}
+    <div class="field"><label>Genel olarak kullanmak ne kadar kolaydı?</label><div class="rate" role="group" aria-label="Kolaylık puanı">${EASE.map((e,i)=>`<button aria-pressed="${f.ease===i+1}" aria-label="${i+1} / 5" onclick="S.feedback.ease=${i+1};save();renderParent()">${e}</button>`).join("")}</div></div>
+    <div class="field"><label for="fb_w">Kim kullandı? (isim yazmayın)</label><input id="fb_w" type="text" value="${esc(f.who)}" placeholder="Örn. 24 yaş, zihinsel engel, tablet" onchange="S.feedback.who=this.value.trim();save()"></div>
+    <div class="field"><label for="fb_n">En çok neyi sevdiniz, nerede zorlandınız?</label><textarea id="fb_n" rows="3" onchange="S.feedback.note=this.value.trim();save()">${esc(f.note)}</textarea></div>
+    <div class="btnrow"><button class="btn" onclick="fbSync();shareText('Can geri bildirimi',feedbackText())">${ic("share")}Paylaş</button><button class="btn ghost" onclick="fbSync();copyText(feedbackText(),'Geri bildirim kopyalandı')">${ic("copy")}Kopyala</button><button class="btn ghost" onclick="S.feedback={tasks:{},ease:0,note:'',who:''};save();renderParent()">Sıfırla</button></div>`);
+}
+function fbSync(){const w=document.getElementById("fb_w"),n=document.getElementById("fb_n");if(w)S.feedback.who=w.value.trim();if(n)S.feedback.note=n.value.trim();save();}
+function feedbackText(){const f=S.feedback,L=["CAN — AİLE DENEME GERİ BİLDİRİMİ",`Tarih: ${new Date().toLocaleDateString("tr-TR")}`];if(f.who)L.push(`Kullanıcı: ${f.who}`);
+  L.push(`Profil: ${(S.profiles||[]).map(id=>(PROFILES.find(x=>x.id===id)||{}).t).filter(Boolean).join(", ")||"—"}`,"","GÖREVLER");
+  TEST_TASKS.forEach(([k,l])=>{const v=f.tasks[k];L.push(`• ${l}: ${v?TEST_OPT.find(o=>o[0]===v)[1]:"denenmedi"}`);});
+  L.push("",`Kolaylık: ${f.ease?f.ease+"/5 "+EASE[f.ease-1]:"—"}`);if(f.note)L.push("",`Notlar: ${f.note}`);
+  L.push("","— Can uygulamasından paylaşıldı");return L.join("\n");}
 
 /* ---------- AYARLAR ---------- */
 function viewSettings(){
   const prof=PROFILES.map(p=>`<button class="pcard" aria-pressed="${has(p.id)}" onclick="toggleProfile('${p.id}')"><span class="pe">${p.e}</span><span><b>${p.t}</b><small>${p.d}</small></span><span class="tick">${ic("check")}</span></button>`).join("");
   const contactRows=S.contacts.map(c=>`<div class="row"><span class="av" style="background:${c.color}">${avatarInner(c)}</span><div class="meta"><b>${esc(c.name)}</b><small>${esc(c.rel||'—')} · ${c.call==='both'?'Sesli + görüntülü':c.call==='video'?'Görüntülü':'Sesli'}${c.photo?' · 📷':''}${c.phone?' · '+esc(c.phone):''}</small></div><div class="acts"><button class="mini" onclick="editContact('${c.id}')">Düzenle</button><button class="mini danger" onclick="delItem('contacts','${c.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kişi yok.</p>';
-  const aacRows=S.aacCustom.map(x=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${x.photo?`<img src="${x.photo}" alt="">`:(x.e||"⭐")}</span><div class="meta"><b>${esc(x.w)}</b><small>"${esc(x.s)}" · ${esc((AAC_CATS.find(c=>c.id===x.cat)||{}).l||"Benim kartlarım")}</small></div><div class="acts"><button class="mini" onclick="editAac('${x.id}')">Düzenle</button><button class="mini danger" onclick="delItem('aacCustom','${x.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Hazır 36 kart var. Sevdiği yemek, oyuncak ya da kişiler için fotoğraflı kart ekleyin.</p>';
+  const aacRows=S.aacCustom.map(x=>`<div class="row"><span class="av" style="background:${x.a&&!x.photo?'#fff':'var(--surface)'};color:var(--ink);font-size:22px">${x.photo?`<img src="${x.photo}" alt="">`:(x.a&&useSym())?`<img src="${ARA(x.a)}" alt="" style="object-fit:contain">`:(x.e||"⭐")}</span><div class="meta"><b>${esc(x.w)}</b><small>"${esc(x.s)}" · ${esc((AAC_CATS.find(c=>c.id===x.cat)||{}).l||"Benim kartlarım")}</small></div><div class="acts"><button class="mini" onclick="editAac('${x.id}')">Düzenle</button><button class="mini danger" onclick="delItem('aacCustom','${x.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Hazır 36 kart var. Sevdiği yemek, oyuncak ya da kişiler için fotoğraflı kart ekleyin.</p>';
   const appRows=S.apps.map(a=>`<div class="row"><span class="av" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><div class="meta"><b>${esc(a.name)}</b><small>${a.url?esc(String(a.url).replace(/^https?:\/\//,"")):"örnek (bağlantısız)"}</small></div><div class="acts"><button class="sw" aria-pressed="${a.on}" onclick="toggleApp('${a.id}')" aria-label="${esc(a.name)} göster"></button><button class="mini" onclick="editApp('${a.id}')">Düzenle</button><button class="mini danger" onclick="delItem('apps','${a.id}')">Sil</button></div></div>`).join("");
   const routineRows=S.routine.map(r=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:20px">${r.icon}</span><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}${r.done?" · tamamlandı":""}</small></div><div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
   const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')">${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
@@ -1142,9 +1569,18 @@ function viewSettings(){
     ${card("alert","Yardım · SOS","Butona basınca kime haber gitsin",`<div class="chips">${helpChips}</div>`)}
     ${card("eye","Erişilebilirlik","Görünüm, ses ve uyarılar",`
       <div class="field"><label>Yazı boyutu</label><div class="seg2"><button aria-pressed="${sz==='normal'}" onclick="setSize('normal')">Normal</button><button aria-pressed="${sz==='big'}" onclick="setSize('big')">Büyük</button><button aria-pressed="${sz==='xl'}" onclick="setSize('xl')">Çok büyük</button></div></div>
-      ${tog("contrast","Yüksek kontrast","")}${tog("readAloud","Sesli okuma","Dokunulan adları ve adımları okur")}${tog("flash","Görsel ve titreşimli uyarı","İşitme engelliler için: uyarılarda ekran yanıp söner")}${tog("calmBtn","Sakinleş butonu","Ana ekranda nefes egzersizi")}
-      <div class="toggle"><b>Sesli arama butonu</b><button class="sw" aria-pressed="${!!S.voice}" onclick="S.voice=!S.voice;save();renderParent()" aria-label="Sesli arama"></button></div>
+      ${tog("contrast","Yüksek kontrast","")}${tog("readAloud","Sesli okuma","Dokunulan adları, adımları ve taramada seçenekleri okur")}${tog("flash","Görsel ve titreşimli uyarı","İşitme engelliler için: uyarılarda ekran yanıp söner")}${tog("calmBtn","Sakinleş butonu","Ana ekranda nefes egzersizi")}${tog("seeBtn","Ne görüyorum butonu","Kamera nesneyi, yazıyı ve rengi sesli söyler")}
+      <div class="toggle"><b>Sesle söyle butonu<small>“Anneyi ara”, “YouTube aç”, “İlacımı aldım”, “Yardım” gibi komutlar ve sesli arama</small></b><button class="sw" aria-pressed="${!!S.voice}" onclick="S.voice=!S.voice;save();renderParent()" aria-label="Sesle söyle butonu"></button></div>
       <button class="btn ghost" onclick="cue();toast('Örnek uyarı')">Görsel uyarıyı dene</button>`)}
+    ${card("scan","Tarama (switch) erişimi","Dokunmakta zorlananlar için",`
+      <div class="toggle"><b>Tarama modu<small>Seçenekler sırayla vurgulanır; tek bir hareketle seçilir</small></b><button class="sw" aria-pressed="${!!S.settings.scan}" aria-label="Tarama modu" onclick="S.settings.scan=!S.settings.scan;save();renderParent();scanRestart()"></button></div>
+      ${S.settings.scan?`<div class="field"><label>Hız</label><div class="seg2">${[[1.5,"Hızlı"],[2.5,"Orta"],[4,"Yavaş"]].map(([v,l])=>`<button aria-pressed="${+S.settings.scanSpeed===v}" onclick="S.settings.scanSpeed=${v};save();renderParent();scanRestart()">${l} · ${String(v).replace(".",",")} sn</button>`).join("")}</div></div>
+      <div class="field"><label>Seçme yöntemi</label><div class="seg2"><button aria-pressed="${S.settings.scanInput!=="key"}" onclick="S.settings.scanInput='tap';save();renderParent();scanRestart()">Ekrana dokun</button><button aria-pressed="${S.settings.scanInput==="key"}" onclick="S.settings.scanInput='key';save();renderParent();scanRestart()">Harici anahtar</button></div></div>`:""}
+      <p class="hint">Önce gruplar (kişiler, uygulamalar, rutin…), sonra grubun içindekiler vurgulanır. Bluetooth anahtar ya da klavyede Boşluk/Enter seçer. “Ekrana dokun” modunda ekranın herhangi bir yerine dokunmak seçer; 1,5 sn basılı tutmak ya da Esc taramayı 30 sn duraklatır. Panel kilitlenince tarama başlar.</p>`)}
+    ${card("talk","Semboller","Konuş panosundaki resimler",`
+      <div class="seg2"><button aria-pressed="${useSym()}" onclick="S.settings.symbols='arasaac';save();renderParent()">ARASAAC resimleri</button><button aria-pressed="${!useSym()}" onclick="S.settings.symbols='emoji';save();renderParent()">Emoji</button></div>
+      <p class="hint">ARASAAC, dünyada en yaygın kullanılan ücretsiz AAC sembol kütüphanelerinden biridir ve Türkçe destekler. Görseller ilk açılışta internetten yüklenir; bağlantı yoksa emoji gösterilir.</p>
+      <p class="hint">${ARA_CREDIT}. Can ücretsiz ve ticari olmayan bir projedir.</p>`)}
     ${card("mic","İzinler","Mikrofon ve kamera",`<div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("mic")}</span><div class="meta"><b>Mikrofon</b></div><span class="pill" id="permMic">bilinmiyor</span></div><div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("video")}</span><div class="meta"><b>Kamera</b></div><span class="pill" id="permCam">bilinmiyor</span></div><button class="btn ghost" onclick="askPerms()">İzinleri test et</button>`)}
     ${card("lock","Güvenlik","Panel şifresi (kullanıcı bilmemeli)",`<div class="field"><label for="pin1">4 haneli şifre</label><input id="pin1" type="password" inputmode="numeric" maxlength="4" value="${esc(S.settings.pin)}" placeholder="••••"></div><button class="btn" onclick="savePin()">Şifreyi kaydet</button><p class="hint" id="pinMsg">Varsayılan şifre 1234. Değiştirmenizi öneririz.</p>`)}
     ${card("gear","Görünüm ve veri","",`<div class="btnrow"><button class="btn ghost" onclick="toggleTheme()">Koyu / açık tema</button><button class="btn ghost" onclick="if(confirmReset())resetAll()">Örnek veriye dön</button></div>`)}`;
@@ -1166,18 +1602,30 @@ const AAC_EMOJIS=["⭐","🍓","🍕","🧸","🚗","⚽","🐶","🐱","🎂","
 let MAE=null;
 function editAac(id){
   const x=id?S.aacCustom.find(k=>k.id===id):{w:"",s:"",e:"⭐",cat:"benim",photo:""};
-  MAE=x.e||"⭐";MP=x.photo||"";MC="#0F766E";
+  MAE=x.e||"⭐";MP=x.photo||"";MC="#0F766E";MAA=+x.a||0;
   openModal(id?"Kartı düzenle":"Konuş kartı ekle",`
-    <div class="field"><label>Fotoğraf (isteğe bağlı) — gerçek nesne ya da kişi</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:var(--surface-2);color:var(--ink)">${MP?`<img src="${MP}" alt="">`:MAE}</span>
-      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickAacPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';document.getElementById('m_pv').innerHTML=MAE">Kaldır</button></div></div>
-    <div class="field"><label>Ya da bir resim seçin</label><div class="emojis" id="m_em">${AAC_EMOJIS.map(e=>`<button type="button" data-em="${e}" aria-pressed="${e===MAE}" onclick="MAE='${e}';document.querySelectorAll('#m_em button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.em==='${e}')));if(!MP)document.getElementById('m_pv').innerHTML='${e}'">${e}</button>`).join("")}</div></div>
+    <div class="field"><label>Fotoğraf (isteğe bağlı) — gerçek nesne ya da kişi</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:var(--surface-2);color:var(--ink)">${aacPrev()}</span>
+      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickAacPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';MAA=0;document.querySelectorAll('#m_ar button').forEach(b=>b.setAttribute('aria-pressed','false'));document.getElementById('m_pv').innerHTML=aacPrev()">Kaldır</button></div></div>
+    <div class="field"><label for="m_aq">ARASAAC sembolü ara</label><div class="arasearch"><input id="m_aq" type="text" placeholder="Örn. kedi, park, dondurma" onkeydown="if(event.key==='Enter'){event.preventDefault();araSearch()}"><button type="button" class="btn ghost" onclick="araSearch()">Ara</button></div><div class="arares" id="m_ar" aria-live="polite"></div></div>
+    <div class="field"><label>Ya da bir emoji seçin</label><div class="emojis" id="m_em">${AAC_EMOJIS.map(e=>`<button type="button" data-em="${e}" aria-pressed="${e===MAE}" onclick="MAE='${e}';MAA=0;document.querySelectorAll('#m_ar button').forEach(b=>b.setAttribute('aria-pressed','false'));document.querySelectorAll('#m_em button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.em==='${e}')));document.getElementById('m_pv').innerHTML=aacPrev()">${e}</button>`).join("")}</div></div>
     <div class="field"><label for="m_w">Kart üzerindeki kelime</label><input id="m_w" type="text" maxlength="24" value="${esc(x.w)}" placeholder="Örn. Çilek"></div>
     <div class="field"><label for="m_s">Sesli söylenecek cümle</label><input id="m_s" type="text" maxlength="80" value="${esc(x.s)}" placeholder="Örn. Çilek yemek istiyorum"></div>
     <div class="field"><label for="m_cat">Kategori</label><select id="m_cat">${AAC_CATS.filter(c=>c.id!=="insan").map(c=>`<option value="${c.id}" ${x.cat===c.id?"selected":""}>${c.e} ${c.l}</option>`).join("")}</select></div>
     <button type="button" class="btn ghost" onclick="speakNow(document.getElementById('m_s').value||document.getElementById('m_w').value||'Örnek')">${ic("speaker")}Sesli dinle</button>`,
-    ()=>{const w=document.getElementById("m_w").value.trim();if(!w)return false;const data={w,s:document.getElementById("m_s").value.trim()||w,e:MAE,photo:MP,cat:document.getElementById("m_cat").value};if(id)Object.assign(x,data);else S.aacCustom.push({id:uid(),...data});save();renderParent();toast("Kart kaydedildi");return true;});
+    ()=>{const w=document.getElementById("m_w").value.trim();if(!w)return false;const data={w,s:document.getElementById("m_s").value.trim()||w,e:MAE,a:MAA||0,photo:MP,cat:document.getElementById("m_cat").value};if(id)Object.assign(x,data);else S.aacCustom.push({id:uid(),...data});save();renderParent();toast("Kart kaydedildi");return true;});
 }
-function pickAacPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,240,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=MP?`<img src="${MP}" alt="">`:MAE;});}
+function pickAacPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,240,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=aacPrev();});}
+let MAA=0;
+function aacPrev(){return MP?`<img src="${MP}" alt="">`:MAA?picImg(MAA,MAE):MAE;}
+async function araSearch(){
+  const q=(document.getElementById("m_aq")||{}).value||"",box=document.getElementById("m_ar");if(!q.trim()||!box)return;box.innerHTML='<p class="hint">Aranıyor…</p>';
+  try{const r=await fetch(`https://api.arasaac.org/v1/pictograms/tr/search/${encodeURIComponent(q.trim().toLocaleLowerCase("tr-TR"))}`);
+    if(r.status===404){box.innerHTML='<p class="hint">Sonuç yok. Başka bir kelime deneyin.</p>';return;}if(!r.ok)throw new Error(r.status);
+    const ids=(await r.json()).slice(0,12).map(x=>x._id);
+    box.innerHTML=ids.length?ids.map(id=>`<button type="button" data-id="${id}" aria-pressed="${id===MAA}" aria-label="Sembol ${id}" onclick="pickAra(${id})"><img src="${ARA(id)}" alt="" loading="lazy"></button>`).join(""):'<p class="hint">Sonuç yok. Başka bir kelime deneyin.</p>';
+  }catch(e){box.innerHTML='<p class="hint">Arama yapılamadı. İnternet bağlantısını kontrol edin.</p>';}
+}
+function pickAra(id){MAA=MAA===id?0:id;document.querySelectorAll("#m_ar button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.id===MAA)));const w=document.getElementById("m_w"),q=document.getElementById("m_aq");if(MAA&&w&&!w.value.trim()&&q)w.value=q.value.trim().replace(/^./,c=>c.toLocaleUpperCase("tr-TR"));const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=aacPrev();}
 
 let MAC=null;
 function editApp(id){
@@ -1225,12 +1673,14 @@ function editStep(id){
 
 /* Modal */
 let onSave=null;
-function openModal(title,bodyHTML,save_){onSave=save_;document.getElementById("modalHost").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h3>${esc(title)}</h3><button class="iconbtn" aria-label="Kapat" onclick="closeModal()">${ic("x")}</button></header><div class="cbody">${bodyHTML}</div><div class="foot"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="saveModal()">Kaydet</button></div></div></div>`;}
-function closeModal(){document.getElementById("modalHost").innerHTML="";onSave=null;}
+function openModal(title,bodyHTML,save_){onSave=save_;if(!document.getElementById("modalHost").innerHTML)MODALFOCUS=document.activeElement;document.getElementById("app").inert=true;document.getElementById("overlay").inert=true;setTimeout(()=>{const h=document.getElementById("mTitle");if(h)focusEl(h);},0);document.getElementById("modalHost").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle"><header><h3 id="mTitle" tabindex="-1">${esc(title)}</h3><button class="iconbtn" aria-label="Kapat" onclick="closeModal()">${ic("x")}</button></header><div class="cbody">${bodyHTML}</div><div class="foot"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="saveModal()">Kaydet</button></div></div></div>`;}
+function closeModal(){document.getElementById("modalHost").innerHTML="";onSave=null;document.getElementById("overlay").inert=false;document.getElementById("app").inert=!!document.getElementById("overlay").innerHTML;if(MODALFOCUS&&document.contains(MODALFOCUS))focusEl(MODALFOCUS);MODALFOCUS=null;}
 function saveModal(){if(onSave&&onSave()===false)return;closeModal();}
 
 renderHome();
-setInterval(()=>{const c=document.getElementById("clk");if(c)c.textContent=nowHM();},15000);
+scanRestart();
+setTimeout(medTick,1200);
+setInterval(()=>{const c=document.getElementById("clk");if(c)c.textContent=nowHM();medTick();},15000);
 </script>
 
 </body></html>
