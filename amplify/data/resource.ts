@@ -75,6 +75,36 @@ const schema = a.schema({
     .handler(a.handler.function(family))
     .authorization((allow) => [allow.authenticated()]),
 
+  // Ebeveyn çıkarma (yalnızca ebeveynler)
+  removeParent: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), owner: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  // Kullanıcı cihazında ayarlara erişim: ebeveyn telefonundan onay
+  unlockRequest: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), deviceName: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  unlockDecide: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), code: a.string().required(), approve: a.boolean().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  unlockStatus: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), code: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
   removeDevice: a
     .mutation()
     .arguments({ familyId: a.id().required(), user: a.string().required() })

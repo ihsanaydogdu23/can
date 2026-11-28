@@ -14,6 +14,7 @@ import {
   AdminSetUserPasswordCommand,
   AdminDeleteUserCommand,
   AdminUserGlobalSignOutCommand,
+  AdminGetUserCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { S3Client, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command, DeleteObjectsCommand } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
@@ -47,7 +48,7 @@ const DOC_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/heic', '
 const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // karışan karakterler (0/O, 1/I/L) yok
 const PAIR_TTL_MS = 10 * 60 * 1000;
 
-type Identity = { sub?: string; username?: string; cognitoIdentityId?: string } | null | undefined;
+type Identity = { sub?: string; username?: string; cognitoIdentityId?: string; claims?: Record<string, any> } | null | undefined;
 type Item = Record<string, any>;
 type Device = { user: string; owner: string; name: string; at: number };
 
@@ -84,6 +85,15 @@ function isMember(item: Item | undefined, id: Identity): boolean {
   return !!sub && members.some((m) => m === sub || m.startsWith(sub + '::'));
 }
 
+/** Ebeveyn mi? (aile üyesi ve bağlı bir kullanıcı cihazı değil) */
+async function requireParent(familyId: string, id: Identity): Promise<Item> {
+  const fam = await requireMember(familyId, id);
+  const devices: Device[] = (readData(fam).value.devices as Device[]) || [];
+  const sub = (id && id.sub) || '';
+  if (devices.some((d) => d.owner === sub || d.owner.startsWith(sub + '::'))) throw new UserError('Bu işlem yalnızca ebeveyn hesabıyla yapılabilir.');
+  return fam;
+}
+
 async function requireMember(familyId: string, id: Identity): Promise<Item> {
   const fam = await getDoc(familyId, '_family');
   if (!fam || !isMember(fam, id)) throw new UserError('Bu aileye erişim yetkiniz yok.');
@@ -104,8 +114,11 @@ function readData(item: Item): { value: Item; asString: boolean } {
 }
 
 async function setFamilyDevices(fam: Item, devices: Device[]): Promise<void> {
+  return setFamilyField(fam, 'devices', devices);
+}
+async function setFamilyField(fam: Item, field: string, v: any): Promise<void> {
   const { value, asString } = readData(fam);
-  value.devices = devices;
+  value[field] = v;
   await ddb.send(
     new UpdateCommand({
       TableName: DOC,
@@ -154,7 +167,7 @@ function makePassword(): string {
 }
 
 async function startPairing(args: { familyId: string }, id: Identity) {
-  await requireMember(args.familyId, id);
+  await requireParent(args.familyId, id);
   const code = makeCode();
   const expiresAt = Date.now() + PAIR_TTL_MS;
   await ddb.send(
@@ -210,6 +223,20 @@ async function joinFamily(args: { code: string }, id: Identity) {
   const sample: string = (fam.members && fam.members[0]) || '';
   const owner = sample.includes('::') ? `${id.sub}::${id.username}` : id.sub;
   await addMember(familyId, owner);
+  const fresh = (await getDoc(familyId, '_family')) as Item;
+  const fv = readData(fresh);
+  const parents: Item[] = (fv.value.parents as Item[]) || [];
+  let email = String((id.claims && id.claims.email) || '');
+  if (!email && id.username) {
+    try {
+      const u = await idp.send(new AdminGetUserCommand({ UserPoolId: POOL, Username: id.username }));
+      email = (u.UserAttributes || []).find((a) => a.Name === 'email')?.Value || '';
+    } catch {
+      /* e-posta okunamazsa boş kalır */
+    }
+  }
+  if (!parents.some((p) => p.owner === owner)) parents.push({ owner, email, at: Date.now() });
+  await setFamilyField(fresh, 'parents', parents);
   const name = (readData(fam).value.name as string) || 'Ailem';
   await ddb.send(
     new PutCommand({
@@ -254,7 +281,7 @@ async function claimPairing(args: { code: string; deviceName?: string | null }) 
 }
 
 async function removeDevice(args: { familyId: string; user: string }, id: Identity) {
-  const fam = await requireMember(args.familyId, id);
+  const fam = await requireParent(args.familyId, id);
   const devices: Device[] = (readData(fam).value.devices as Device[]) || [];
   const dev = devices.find((d) => d.user === args.user);
   if (!dev) throw new UserError('Cihaz bulunamadı.');
@@ -268,7 +295,7 @@ async function removeDevice(args: { familyId: string; user: string }, id: Identi
 }
 
 async function deleteFamily(args: { familyId: string }, id: Identity) {
-  const fam = await requireMember(args.familyId, id);
+  const fam = await requireParent(args.familyId, id);
   const devices: Device[] = (readData(fam).value.devices as Device[]) || [];
   const docs = await familyDocs(args.familyId);
   for (const item of docs) {
@@ -443,6 +470,56 @@ async function shareOpen(args: { token: string; pin: string }) {
   return { label: d.label || '', summary: d.summary || null, docs, expiresAt: sh.expiresAt };
 }
 
+/* ===================== Ebeveynler ve cihaz kilidi ===================== */
+async function removeParent(args: { familyId: string; owner: string }, id: Identity) {
+  const fam = await requireParent(args.familyId, id);
+  const parents: Item[] = (readData(fam).value.parents as Item[]) || [];
+  const others = (fam.members || []).filter((m: string) => m !== args.owner);
+  const devices: Device[] = (readData(fam).value.devices as Device[]) || [];
+  const remainingParents = others.filter((m: string) => !devices.some((d) => d.owner === m));
+  if (!remainingParents.length) throw new UserError('Ailede en az bir ebeveyn kalmalı.');
+  for (const item of await familyDocs(args.familyId)) {
+    const m: string[] = item.members || [];
+    if (m.includes(args.owner)) await setMembers(item, m.filter((x) => x !== args.owner));
+  }
+  let start: Record<string, any> | undefined;
+  do {
+    const r = await ddb.send(new ScanCommand({ TableName: MY, FilterExpression: 'familyId = :f AND #o = :o', ExpressionAttributeNames: { '#o': 'owner' }, ExpressionAttributeValues: { ':f': args.familyId, ':o': args.owner }, ExclusiveStartKey: start }));
+    for (const it of (r.Items as Item[]) || []) await ddb.send(new DeleteCommand({ TableName: MY, Key: { id: it.id } }));
+    start = r.LastEvaluatedKey;
+  } while (start);
+  const fresh = (await getDoc(args.familyId, '_family')) as Item;
+  await setFamilyField(fresh, 'parents', parents.filter((p) => p.owner !== args.owner));
+  return { ok: true };
+}
+const UNLOCK_REQ_MS = 5 * 60 * 1000;
+const UNLOCK_OPEN_MS = 10 * 60 * 1000;
+async function unlockRequest(args: { familyId: string; deviceName?: string | null }, id: Identity) {
+  await requireMember(args.familyId, id);
+  const code = 'U' + randomBytes(12).toString('hex');
+  const expiresAt = Date.now() + UNLOCK_REQ_MS;
+  await ddb.send(new PutCommand({ TableName: PAIR, Item: { code, familyId: args.familyId, expiresAt, ttl: Math.floor(expiresAt / 1000) + 3600, createdBy: id && id.sub, status: 'pending', deviceName: String(args.deviceName || 'Tablet').slice(0, 40), __typename: 'Pairing', createdAt: now(), updatedAt: now() } }));
+  return { code, expiresAt };
+}
+async function unlockDecide(args: { familyId: string; code: string; approve: boolean }, id: Identity) {
+  await requireParent(args.familyId, id);
+  const r = await ddb.send(new GetCommand({ TableName: PAIR, Key: { code: String(args.code) } }));
+  const it = r.Item;
+  if (!it || it.familyId !== args.familyId || !String(it.code).startsWith('U')) throw new UserError('İstek bulunamadı.');
+  if (it.status !== 'pending' || it.expiresAt < Date.now()) throw new UserError('İsteğin süresi dolmuş.');
+  const until = args.approve ? Date.now() + UNLOCK_OPEN_MS : 0;
+  await ddb.send(new UpdateCommand({ TableName: PAIR, Key: { code: it.code }, UpdateExpression: 'SET #s = :s, #u = :u, decidedBy = :d, updatedAt = :t', ExpressionAttributeNames: { '#s': 'status', '#u': 'until' }, ExpressionAttributeValues: { ':s': args.approve ? 'approved' : 'rejected', ':u': until, ':d': id && id.sub, ':t': now() } }));
+  return { ok: true, until };
+}
+async function unlockStatus(args: { familyId: string; code: string }, id: Identity) {
+  await requireMember(args.familyId, id);
+  const r = await ddb.send(new GetCommand({ TableName: PAIR, Key: { code: String(args.code) } }));
+  const it = r.Item;
+  if (!it || it.familyId !== args.familyId || it.createdBy !== (id && id.sub)) throw new UserError('İstek bulunamadı.');
+  const status = it.status === 'pending' && it.expiresAt < Date.now() ? 'expired' : it.status;
+  return { status, until: it.until || 0 };
+}
+
 export const handler = async (event: any) => {
   const field: string = (event.info && event.info.fieldName) || event.fieldName;
   const args = event.arguments || {};
@@ -457,6 +534,14 @@ export const handler = async (event: any) => {
         return await joinFamily(args, id);
       case 'removeDevice':
         return await removeDevice(args, id);
+      case 'removeParent':
+        return await removeParent(args, id);
+      case 'unlockRequest':
+        return await unlockRequest(args, id);
+      case 'unlockDecide':
+        return await unlockDecide(args, id);
+      case 'unlockStatus':
+        return await unlockStatus(args, id);
       case 'deleteFamily':
         return await deleteFamily(args, id);
       case 'healthDocUpload':

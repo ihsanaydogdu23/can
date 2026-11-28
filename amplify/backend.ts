@@ -62,6 +62,7 @@ fn.addToRolePolicy(
       'cognito-idp:AdminSetUserPassword',
       'cognito-idp:AdminDeleteUser',
       'cognito-idp:AdminUserGlobalSignOut',
+      'cognito-idp:AdminGetUser',
     ],
     resources: [userPool.userPoolArn],
   }),

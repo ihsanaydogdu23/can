@@ -670,6 +670,22 @@
   .vdoc b{font-family:var(--fh);font-size:14.5px;display:block;overflow-wrap:anywhere}
   .vdoc small{color:var(--muted);font-size:12.5px}
   .vdi{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;overflow:hidden;color:var(--primary)}
+  /* Faz E: cihaz durumu, dinle düğmesi, kiosk */
+  .devrow{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+  .devrow .meta b{font-family:var(--fh);font-size:15px;display:block}
+  .devrow .meta small{color:var(--muted);font-size:12px}
+  .devmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .batbar{width:54px;height:10px;border-radius:999px;background:var(--line);overflow:hidden;display:inline-block}
+  .batbar i{display:block;height:100%;border-radius:999px}
+  .bp{font:800 12px var(--fb);font-variant-numeric:tabular-nums}
+  .listenbtn{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:800 14px var(--fb);z-index:2}
+  .listenbtn .ico{width:18px;height:18px}
+  .kchk{display:flex;flex-direction:column;gap:4px}
+  .kchk small{color:var(--muted);font-size:12.5px}
+  .home,.overlay,.calmscr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .home input,.overlay input{-webkit-user-select:text;user-select:text}
+  .pqr{display:grid;place-items:center;margin:6px auto 0;width:200px;height:200px;background:#fff;border-radius:16px;padding:8px}
+  .pqr svg{width:100%;height:100%}
   /* Kullanıcı testi */
   .trow{display:flex;flex-direction:column;gap:8px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
   .trow b{font-family:var(--fh);font-size:14.5px}
@@ -789,7 +805,8 @@ function adaptations(list){
 }
 function applyProfileDefaults(){
   const st=S.settings;
-  st.readAloud=has("zihinsel")||has("gorme");
+  st.readAloud=has("gorme");
+  st.autoSpeak=has("gorme");
   st.contrast=has("gorme");
   st.size=(has("gorme")||has("fiziksel"))?"xl":has("zihinsel")?"big":"normal";
   st.flash=has("isitme");
@@ -835,7 +852,7 @@ function seedSeizures(){const at=(n,hm)=>`${dkey(daysAgo(n))}T${hm}`;return [
 const DEFAULT={
   onboarded:false, profiles:[],
   userName:"Elif", userPhoto:"", voice:true,
-  settings:{pin:"1234",size:"normal",infoChild:false,contrast:false,readAloud:false,flash:false,calmBtn:false,symbols:"arasaac",scan:false,scanSpeed:2.5,scanInput:"tap",seeBtn:false,seizureOn:false},
+  settings:{pin:"1234",size:"normal",infoChild:false,autoSpeak:false,kioskFull:false,keepAwake:false,contrast:false,readAloud:false,flash:false,calmBtn:false,symbols:"arasaac",scan:false,scanSpeed:2.5,scanInput:"tap",seeBtn:false,seizureOn:false},
   contacts:[
     {id:"c1",name:"Anne",rel:"Annen",phone:"",color:"#D1477A",call:"both",photo:""},
     {id:"c2",name:"Baba",rel:"Baban",phone:"",color:"#2F76C9",call:"both",photo:""},
@@ -896,7 +913,9 @@ function load(){
   o.limits=Object.assign({},d.limits,o.limits||{});o.limits.app=Object.assign({},d.limits.app,o.limits.app||{});o.limits.bedtime=Object.assign({},d.limits.bedtime,o.limits.bedtime||{});
   o.prefs=Object.assign({},d.prefs,o.prefs||{});o.stats=Object.assign({},d.stats,o.stats||{});
   o.about=Object.assign({},d.about,o.about||{});o.guide=Object.assign({},d.guide,o.guide||{});o.guide.done=o.guide.done||{};
-  o.seizurePlan=Object.assign({},d.seizurePlan,o.seizurePlan||{});o.feedback=Object.assign({},d.feedback,o.feedback||{});o.feedback.tasks=o.feedback.tasks||{};
+  o.seizurePlan=Object.assign({},d.seizurePlan,o.seizurePlan||{});
+  if(o.settings.autoSpeak===undefined)o.settings.autoSpeak=(o.profiles||[]).includes("gorme");
+  if(o.settings.readAloud&&!(o.profiles||[]).includes("gorme")&&!o.settings._rd29){o.settings.readAloud=false;}o.settings._rd29=1;o.feedback=Object.assign({},d.feedback,o.feedback||{});o.feedback.tasks=o.feedback.tasks||{};
   (o.routine||[]).forEach(r=>{if(r.id==="r2"&&r.title==="İlaç saati"){r.time="11:00";r.title="Yürüyüş";r.icon="🚶";}});
   const AU={yt:"https://m.youtube.com/",wa:"https://wa.me/",mz:"https://music.youtube.com/",ft:"https://photos.google.com/"};
   (o.apps||[]).forEach(a=>{if(!a.url&&AU[a.id])a.url=AU[a.id];});
@@ -943,6 +962,7 @@ function ov(html){
   if(d){
     app.inert=true;
     if(!d.getAttribute("role"))d.setAttribute("role","dialog");
+    if((d.classList.contains("overlay")||d.classList.contains("calmscr"))&&!d.querySelector(".listenbtn")){const lb=document.createElement("button");lb.className="listenbtn";lb.setAttribute("aria-label","Bu ekranı sesli dinle");lb.innerHTML=ic("speaker")+"Dinle";lb.onclick=listenOv;d.appendChild(lb);}
     d.setAttribute("aria-modal","true");
     const h=d.querySelector("h2");if(!d.getAttribute("aria-label")&&h)d.setAttribute("aria-label",h.textContent.trim());
     if(d.className!==prevKind||prevIdx<0){const f=d.querySelector("[data-af]")||h||d.querySelector(FOC);if(f){if(f.tagName==="H2")f.tabIndex=-1;focusEl(f);}}
@@ -1094,7 +1114,7 @@ function openMyPhoto(){
     <div class="row2"><label class="obtn-main" style="cursor:pointer" data-af tabindex="0">${ic("camera")}Kamerayla çek<input type="file" accept="image/*" capture="user" hidden onchange="pickMyPhoto(this)"></label><label class="obtn-ghost" style="cursor:pointer" tabindex="0">${ic("photo2")}Galeriden seç<input type="file" accept="image/*" hidden onchange="pickMyPhoto(this)"></label></div>
     <div class="row2">${S.userPhoto?`<button class="obtn-ghost" onclick="S.userPhoto='';save();renderHome();openMyPhoto()">Fotoğrafı kaldır</button>`:""}<button class="obtn-ghost" onclick="closeOv()">Kapat</button></div></div>`);
 }
-function pickMyPhoto(inp,fromParent){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,360,d=>{if(!d){toast("Fotoğraf okunamadı");return;}S.userPhoto=d;logAct("📷","Kendi fotoğrafını ekledi");save();if(fromParent){renderParent();toast("Fotoğraf kaydedildi");return;}renderHome();speakNow("Çok güzel! Fotoğrafın eklendi.");openMyPhoto();});}
+function pickMyPhoto(inp,fromParent){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,360,d=>{if(!d){toast("Fotoğraf okunamadı");return;}S.userPhoto=d;logAct("📷","Kendi fotoğrafını ekledi");save();if(fromParent){renderParent();toast("Fotoğraf kaydedildi");return;}renderHome();say("Çok güzel! Fotoğrafın eklendi.");openMyPhoto();});}
 function speakMed(id){const m=S.meds.find(x=>x.id===id);if(m)speak(`${m.name} alındı`);}
 function speakStep(id){const r=S.routine.find(x=>x.id===id);if(r)speak(r.title);}
 function readPlan(){speakNow("Bugünkü planın. "+S.routine.map(r=>r.time+" "+r.title).join(". "));}
@@ -1140,7 +1160,7 @@ function sayStrip(){if(!AC.strip.length){speakNow("Önce bir karta dokun");retur
 /* ---------- Sakinleş ---------- */
 let calmT=null;
 function openCalm(){
-  speakNow("Birlikte nefes alalım");
+  say("Birlikte nefes alalım");
   ov(`<div class="calmscr" role="dialog" aria-label="Sakinleş"><div class="orb" aria-hidden="true"></div><h2 id="calmT">Nefes al…</h2><p>Topa bak. Büyürken nefes al, küçülürken nefes ver.</p>
     <div class="row2"><button class="obtn-ok" onclick="calmDone()">Daha iyiyim</button><button class="obtn-ghost" onclick="calmHelp()">Ailemi çağır</button></div></div>`);
   let inb=true;clearInterval(calmT);calmT=setInterval(()=>{const h=document.getElementById("calmT");if(!h){clearInterval(calmT);return;}inb=!inb;h.textContent=inb?"Nefes al…":"Nefes ver…";},4000);
@@ -1170,7 +1190,7 @@ function sos(){
   const names=S.helpTo.map(contactName).filter(Boolean);
   S.stats.sos++;logAct("🆘","Yardım · SOS butonuna bastı");
   notify("sos","ACİL: Yardım çağrısı",`${S.userName} yardım istedi. ${names.length?names.join(" ve ")+" bilgilendirildi.":""}`);save();
-  speakNow("Yardım çağrıldı");cue();
+  say("Yardım çağrıldı");cue();
   const hn=(S.about.health||"").trim();
   ov(`<div class="overlay ov-sos"><div class="big-av pulse" style="background:rgba(255,255,255,.15)"><svg class="ico" viewBox="0 0 24 24" style="width:58px;height:58px">${P.alert}</svg></div>
     <h2>Yardım çağrıldı</h2><p>${names.length?esc(names.join(" ve "))+" bilgilendirildi.":'Ailene bildirim gönderildi.'}</p>
@@ -1180,17 +1200,17 @@ function sos(){
 function imOk(){S.stats.ok++;logAct("✅","\"İyiyim\" gönderdi");notify("ok","\"İyiyim\" mesajı",`${S.userName} her şeyin yolunda olduğunu bildirdi.`);save();speak("İyiyim");
   ov(`<div class="overlay ov-ok"><div class="big-av" style="background:#16A34A"><svg class="ico" viewBox="0 0 24 24" style="width:56px;height:56px;stroke-width:2.6">${P.check}</svg></div><h2>Teşekkürler</h2><p>Ailene "iyiyim" mesajı gönderildi.</p><button class="end" style="background:#16A34A" onclick="closeOv()" aria-label="Tamam">${ic("check")}</button></div>`);}
 function reminder(id){
-  const r=S.routine.find(x=>x.id===id);if(!r||r.done)return;speakNow(`${r.title} zamanı`);cue();
+  const r=S.routine.find(x=>x.id===id);if(!r||r.done)return;say(`${r.title} zamanı`);cue();
   ov(`<div class="overlay ov-rem"><span class="kicker">Hatırlatma · ${esc(r.time)}</span>${bigVis(r)}<h2>${esc(r.title)}</h2><p>Hazır olduğunda "Yaptım"a dokun.</p>
     <div class="row2"><button class="obtn-ok" onclick="doneStep('${r.id}')">${ic("check")}Yaptım</button><button class="obtn-ghost" onclick="snooze('${r.id}')">10 dk sonra</button></div></div>`);
 }
-function doneStep(id){const r=S.routine.find(x=>x.id===id);if(!r)return;r.done=true;logAct(r.icon,`"${r.title}" adımını tamamladı`);notify("routine",`${r.title} tamamlandı`,`${S.userName} ${nowHM()}'de "${r.title}" adımını tamamladı.`);save();speakNow("Harika!");
+function doneStep(id){const r=S.routine.find(x=>x.id===id);if(!r)return;r.done=true;logAct(r.icon,`"${r.title}" adımını tamamladı`);notify("routine",`${r.title} tamamlandı`,`${S.userName} ${nowHM()}'de "${r.title}" adımını tamamladı.`);save();say("Harika!");
   ov(`<div class="overlay ov-ok"><div class="big-ic ok" aria-hidden="true">${ic("check")}</div><h2>Harika!</h2><p>"${esc(r.title)}" tamamlandı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
 function snooze(id){const r=S.routine.find(x=>x.id===id);notify("routine","Hatırlatma ertelendi",`"${r?r.title:""}" 10 dakika ertelendi.`);logAct("⏰",`"${r?r.title:""}" ertelendi`);save();closeOv();toast("10 dakika sonra tekrar hatırlatacağım");}
 function limitScreen(id){
   const a=S.apps.find(x=>x.id===id);if(!a)return;
   const daily=dailyLeft()<=0;const lim=daily?S.limits.daily+totalBonus():appEff(id);const used=daily?totalUsage():(+S.usage[id]||0);const pend=!!S.pending[id];
-  speakNow(daily?"Bugünkü ekran süren doldu":`${a.name} süren bugünlük doldu`);cue();
+  say(daily?"Bugünkü ekran süren doldu":`${a.name} süren bugünlük doldu`);cue();
   ov(`<div class="overlay ov-limit"><span class="kicker">Süre sınırı</span><div class="big-ic" aria-hidden="true">${ic("hourglass")}</div>
     <h2>${daily?"Bugünkü ekran süren doldu":esc(a.name)+" süren bugünlük doldu"}</h2>
     <div class="meter" role="img" aria-label="${fmtMin(used)} / ${fmtMin(lim)}"><i style="width:100%"></i></div>
@@ -1225,7 +1245,7 @@ const trl=x=>String(x||"").toLocaleLowerCase("tr-TR");
 function voiceCmd(raw){
   const t=trl(raw).replace(/[.,!?;:"“”]/g," ").replace(/\s+/g," ").trim();if(!t)return false;
   const words=t.split(" "),hasW=(...w)=>w.some(x=>t.includes(x));
-  const go=(msg,fn)=>{const h=document.getElementById("vsH"),pp=document.getElementById("vsP"),hi=document.getElementById("vsHint");if(h)h.textContent=msg;if(pp)pp.textContent="";if(hi)hi.hidden=true;speakNow(msg);announce(msg);logAct("🎙️",`Sesle söyledi: "${raw}"`);save();setTimeout(fn,900);return true;};
+  const go=(msg,fn)=>{const h=document.getElementById("vsH"),pp=document.getElementById("vsP"),hi=document.getElementById("vsHint");if(h)h.textContent=msg;if(pp)pp.textContent="";if(hi)hi.hidden=true;say(msg);announce(msg);logAct("🎙️",`Sesle söyledi: "${raw}"`);save();setTimeout(fn,900);return true;};
   if(words.length<=4&&hasW("yardım","imdat","acil"))return go("Yardım çağırıyorum",()=>{closeOv();sos();});
   if(words.length<=3&&hasW("iyiyim"))return go("İyiyim mesajı gidiyor",()=>{closeOv();imOk();});
   if(hasW("ilaç")&&hasW("aldım","içtim")){const m=S.meds.find(x=>["due","missed"].includes(medState(x)))||S.meds.find(x=>medState(x)!=="taken");if(m)return go(`${m.name} kaydediliyor`,()=>{closeOv();medTaken(m.id);});}
@@ -1238,7 +1258,7 @@ function voiceCmd(raw){
   for(const a of S.apps.filter(x=>x.on)){const n=trl(a.name);if(!n||!t.includes(n))continue;if(!(words.length<=2||hasW(" aç","izle","dinle","göster","açar")))continue;
     if(appBlocked(a.id))return go(`${a.name} süren bugünlük doldu`,()=>{closeOv();limitScreen(a.id);});
     const u=safeUrl(a.url);const h=document.getElementById("vsH"),pp=document.getElementById("vsP"),ap=document.getElementById("vsApp"),hi=document.getElementById("vsHint");
-    if(h)h.textContent=a.name;if(pp)pp.textContent="Açmak için dokun";if(hi)hi.hidden=true;speakNow(`${a.name} hazır. Açmak için dokun`);
+    if(h)h.textContent=a.name;if(pp)pp.textContent="Açmak için dokun";if(hi)hi.hidden=true;say(`${a.name} hazır. Açmak için dokun`);
     if(ap&&u){ap.href=u;ap.textContent=`▶ ${a.name}'u aç`;ap.hidden=false;ap.onclick=()=>{recordOpen(a.id);};focusEl(ap);}
     logAct("🎙️",`Sesle söyledi: "${raw}"`);save();return true;}
   return false;
@@ -1249,7 +1269,7 @@ let MEDSNOOZE={},MEDSHOWN={};
 function medToday(id){return (S.medLog[dkey()]||{})[id];}
 function medState(m){const l=medToday(m.id);if(l&&l.st==="taken")return"taken";const n=toMin(nowHM()),t=toMin(m.time);if(n<t)return"later";if(n>=t+60)return"missed";return"due";}
 function medReminder(id){
-  const m=S.meds.find(x=>x.id===id);if(!m||medState(m)==="taken")return;speakNow(`İlaç zamanı. ${m.name}. ${m.dose}`);cue();
+  const m=S.meds.find(x=>x.id===id);if(!m||medState(m)==="taken")return;say(`İlaç zamanı. ${m.name}. ${m.dose}`);cue();
   ov(`<div class="overlay ov-rem"><span class="kicker">İlaç zamanı · ${esc(m.time)}</span>${bigVis(m,2855)}
     <h2>${esc(m.name)}</h2><p>${esc(m.dose)}${m.note?` · ${esc(m.note)}`:""}</p><p style="font-size:15px">İlacını aldıktan sonra "Aldım"a dokun.</p>
     <div class="row2"><button class="obtn-ok" data-af onclick="medTaken('${m.id}')">${ic("check")}Aldım</button><button class="obtn-ghost" onclick="medSnooze('${m.id}')">10 dk sonra</button></div></div>`);
@@ -1259,7 +1279,7 @@ function medTaken(id,by){
   logAct("💊",by?`"${m.name}" verildi (${by})`:`"${m.name}" ilacını aldı`);
   notify("med",`${m.name} alındı`,by?`${m.name} (${m.dose}) ${nowHM()}'de verildi olarak işaretlendi.`:`${S.userName} ${nowHM()}'de "${m.name}" (${m.dose}) ilacını aldığını onayladı.`);save();
   if(by)return;
-  speakNow("Aferin!");
+  say("Aferin!");
   ov(`<div class="overlay ov-ok"><div class="big-ic ok" aria-hidden="true">${ic("check")}</div><h2>Aferin!</h2><p>"${esc(m.name)}" alındı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" data-af onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);
 }
 function medSnooze(id){const m=S.meds.find(x=>x.id===id);if(!m)return;MEDSNOOZE[id]=Date.now()+10*60000;notify("med","İlaç ertelendi",`"${m.name}" 10 dakika ertelendi.`);logAct("⏰",`"${m.name}" ilacı ertelendi`);save();closeOv();renderHome();toast("10 dakika sonra tekrar hatırlatacağım");}
@@ -1358,9 +1378,9 @@ async function openSee(){
     <div class="top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>Ne görüyorum?</h2><button class="backbtn" id="seeLiveBtn" aria-pressed="false" onclick="toggleSeeLive()">${ic("play")}Canlı</button></div>
     <div class="cam" id="seeCam"><video id="seeV" autoplay muted playsinline aria-label="Kamera görüntüsü"></video><span class="aim" id="seeAim" hidden></span></div>
     <div class="modes" role="group" aria-label="Neye bakalım" data-sg>${[["all","eye","Anlat"],["text","clip","Yazı · para"],["color","scan","Renk"]].map(([k,i,l])=>`<button data-m="${k}" aria-pressed="${SEE.mode===k}" onclick="seeMode('${k}')">${ic(i)} ${l}</button>`).join("")}</div>
-    <div class="seeres" id="seeRes" aria-live="polite"><b>Kamerayı çevirip “Bak ve anlat”a dokun</b><p>Ortamı, eşyaları ve nerede olduklarını söylerim. Görüntü yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</p></div>
+    <button class="backbtn" style="align-self:flex-end;margin:8px 14px 0" onclick="const r=document.getElementById('seeRes');if(r)speakNow(r.innerText)">${ic("speaker")}Dinle</button><div class="seeres" id="seeRes" aria-live="polite"><b>Kamerayı çevirip “Bak ve anlat”a dokun</b><p>Ortamı, eşyaları ve nerede olduklarını söylerim. Görüntü yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</p></div>
     <div class="acts"><label class="ghostb">${ic("photo2")}<input type="file" accept="image/*" hidden onchange="seeFile(this)">Fotoğraf</label><button class="shoot" data-af onclick="seeShoot()">${ic("eye")}<span id="shootL">Bak ve anlat</span></button></div></div>`);
-  speakNow("Ne görüyorum. Kamerayı çevir ve Bak ve anlat düğmesine dokun.");
+  say("Ne görüyorum. Kamerayı çevir ve Bak ve anlat düğmesine dokun.");
   seeMode(SEE.mode,true);logAct("👁️","Ne görüyorum'u açtı");save();
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("yok");
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
@@ -1372,11 +1392,11 @@ function seeMode(k,quiet){
   document.querySelectorAll(".see .modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));
   const a=document.getElementById("seeAim");if(a)a.hidden=k!=="color";
   const l=document.getElementById("shootL");if(l)l.textContent=k==="all"?"Bak ve anlat":k==="text"?"Yazıyı oku":"Rengi söyle";
-  if(!quiet)speakNow(k==="all"?"Anlat":k==="text"?"Yazı ve para":"Renk");
+  if(!quiet)say(k==="all"?"Anlat":k==="text"?"Yazı ve para":"Renk");
   if(k==="all"){getClip().catch(()=>{});getCoco().catch(()=>{});}
   if(k==="text")getTess().catch(()=>{});
 }
-function seeSay(h,p,quiet,chips){const r=document.getElementById("seeRes");if(!r)return;r.innerHTML=`<b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:""}${chips&&chips.length?`<div class="chips2" aria-label="Tahminler">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}`;if(!quiet)speakNow(h+(p&&(h==="Okudum:"||h.endsWith("banknot gibi görünüyor."))?" "+p:""));}
+function seeSay(h,p,quiet,chips){const r=document.getElementById("seeRes");if(!r)return;r.innerHTML=`<b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:""}${chips&&chips.length?`<div class="chips2" aria-label="Tahminler">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}`;if(!quiet&&(S.settings.autoSpeak||SEE_LIVE))speakNow(h+(p&&(h==="Okudum:"||h.endsWith("banknot gibi görünüyor."))?" "+p:""));}
 async function seeShoot(){
   if(SEE.busy)return;const c=frameCanvas();if(!c){seeSay("Görüntü yok","Kamera açılmadıysa “Fotoğraf” ile bir resim seç.");return;}SEE.busy=true;
   try{
@@ -1393,7 +1413,7 @@ async function seeShoot(){
 }
 function stopSeeLive(){clearInterval(SEE_LIVE);SEE_LIVE=null;const b=document.getElementById("seeLiveBtn");if(b){b.setAttribute("aria-pressed","false");b.innerHTML=ic("play")+"Canlı";}}
 function toggleSeeLive(){
-  if(SEE_LIVE){stopSeeLive();speakNow("Canlı anlatım durdu");return;}
+  if(SEE_LIVE){stopSeeLive();say("Canlı anlatım durdu");return;}
   if(SEE.mode!=="all")seeMode("all",true);
   const b=document.getElementById("seeLiveBtn");if(b){b.setAttribute("aria-pressed","true");b.innerHTML=ic("pause")+"Durdur";}
   speakNow("Canlı anlatım açık. Değişiklik olunca söyleyeceğim.");SEE_LAST="";
@@ -1489,15 +1509,6 @@ function editAbout(){
 
 /* ---------- PIN ---------- */
 let pinBuf="";
-function askPin(){pinBuf="";
-  ov(`<div class="pin" id="pinScr">${brand(56)}<h2>Ebeveyn paneli</h2><p class="sub">Şifreyi girin</p><div class="dots" id="dots">${[0,1,2,3].map(()=>'<i></i>').join("")}</div>
-    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pinKey('${n}')">${n}</button>`).join("")}<button class="alt" onclick="closeOv()">İptal</button><button onclick="pinKey('0')">0</button><button class="alt" onclick="pinKey('del')">Sil</button></div></div>`);}
-function pinKey(k){
-  if(k==='del')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;
-  document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));
-  if(pinBuf.length===4){if(pinBuf===(S.settings.pin||"1234")){closeOv();openParent();}else{const s=document.getElementById("pinScr");s.classList.add("err");setTimeout(()=>{pinBuf="";s.classList.remove("err");document.querySelectorAll("#dots i").forEach(d=>d.classList.remove("on"));},450);}}
-}
-
 /* ================= EBEVEYN ================= */
 let TAB="ozet",NF="all";
 function openParent(){document.getElementById("home").hidden=true;document.getElementById("parent").hidden=false;TAB="ozet";renderParent();window.scrollTo(0,0);}
@@ -1512,7 +1523,7 @@ function renderParent(){
   const u=unread();
   el.innerHTML=`<div class="pwrap">
     <div class="pbar"><div class="who">${brand(40)}<div><h1 class="pt">${titles[TAB]}</h1><small>Can · ${esc(S.userName)} ${syncBadge()}</small></div></div><button class="lock" onclick="lockParent()">${ic("lock")}${syncRole()==="parent"?"Çocuk ekranı":"Kilitle"}</button></div>
-    <div class="pmain">${body}<p class="demo-tag">Can · tasarım örneği — kullanım süreleri ve örnek kayıtlar temsilidir; aramalar, SOS, Konuş panosu, ilaç onayları, istekler ve rutinler gerçek zamanlı kaydedilir.</p></div>
+    <div class="pmain">${unlockBanner()}${body}<p class="demo-tag">${realMode()?"Can · cihaz bilgileri ve Can'da geçen süre gerçek ölçümdür; diğer uygulamaların süresi tarayıcıdan ölçülemez (Android uygulamasıyla gelecek).":"Can · tasarım örneği — kullanım süreleri ve örnek kayıtlar temsilidir; aile hesabı açınca gerçek veriler görünür."}</p></div>
   </div>
   <nav class="tabbar" role="tablist" aria-label="Ebeveyn sekmeleri">
     <button role="tab" aria-selected="${TAB==='ozet'}" onclick="setTab('ozet')">${ic("chart")}Özet</button>
@@ -1529,19 +1540,19 @@ function renderParent(){
 /* ---------- ÖZET ---------- */
 function deviceState(){if(S.paused)return"Mola verildi";if(inBedtime())return"Uyku saati";return"Aktif";}
 function viewOzet(){
-  const tot=totalUsage(),lim=S.limits.daily?S.limits.daily+totalBonus():0,pct=lim?Math.min(100,Math.round(tot/lim*100)):0,R=44,C=2*Math.PI*R;
-  const avg=Math.round(S.week.reduce((a,b)=>a+b,0)/S.week.length),diff=tot-avg,done=S.routine.filter(r=>r.done).length;
+  const RM=realMode(),tot=RM?(+(S.canTime||{})[dkey()]||0):totalUsage(),lim=S.limits.daily?S.limits.daily+totalBonus():0,pct=lim?Math.min(100,Math.round(tot/lim*100)):0,R=44,C=2*Math.PI*R;
+  const wv=weekData().slice(0,6).map(x=>x.v),avg=Math.round(wv.reduce((a,b)=>a+b,0)/Math.max(1,wv.length)),diff=tot-avg,done=S.routine.filter(r=>r.done).length;
   const pendReq=S.notifs.filter(n=>n.req&&n.req.status==="pending").length;
   const scale=Math.max(...S.apps.map(a=>Math.max(+S.usage[a.id]||0,appEff(a.id))),30)*1.08;
-  const bars=S.apps.map(a=>{const used=+S.usage[a.id]||0,eff=appEff(a.id),blocked=eff&&used>=eff;
+  const bars=S.apps.map(a=>{const used=RM?0:(+S.usage[a.id]||0),eff=appEff(a.id),blocked=eff&&used>=eff;
     const status=blocked?`<span class="pill no">${ic("lock")}Süre doldu</span>`:(eff?`<span class="pill">${fmtMin(eff-used)} kaldı</span>`:`<span class="pill">Sınırsız</span>`);
     return `<div class="ab"><span class="ai" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><div><div class="top"><b>${esc(a.name)}</b><span>${fmtMin(used)}${eff?` / ${fmtMin(eff)}`:""}</span></div>
       <div class="trk"><span class="fill" style="width:${Math.min(100,used/scale*100)}%;background:${a.color}"></span>${eff?`<span class="lim" style="left:calc(${Math.min(100,eff/scale*100)}% - 1px)" title="Sınır ${fmtMin(eff)}"></span>`:""}</div>
-      <div class="meta">${status}<span>${+S.opens[a.id]||0} kez açıldı</span>${S.bonus[a.id]?`<span class="pill info">+${S.bonus[a.id]} dk ek süre</span>`:""}</div></div></div>`;}).join("");
+      <div class="meta">${RM?`<span class="pill">Süre ölçülemiyor</span>`:status}<span>${+S.opens[a.id]||0} kez açıldı</span>${S.bonus[a.id]?`<span class="pill info">+${S.bonus[a.id]} dk ek süre</span>`:""}</div></div></div>`;}).join("");
   const tl=S.activity.slice(-6).reverse().map(a=>`<div class="it"><span class="tm">${esc(a.t)}</span><span class="dot">${a.e}</span><span class="tx">${esc(a.x)}</span></div>`).join("");
   const prof=(S.profiles||[]).map(id=>{const p=PROFILES.find(x=>x.id===id);return p?`<span class="pill info">${p.e} ${p.t}</span>`:"";}).join("");
   return `
-    <div class="devcard"><span class="dv">${ic("tablet")}</span><div><b>${esc(S.userName)}'in tableti</b><small>Wi-Fi · Pil %${batPct()} · son etkinlik ${esc((S.activity[S.activity.length-1]||{}).t||"—")}</small></div><span class="st">${deviceState()}</span></div>
+    ${RM?card("tablet","Cihazlar","Gerçek zamanlı durum · birkaç dakikada bir güncellenir",devCards()+`<div class="btnrow"><button class="btn ghost" onclick="openMembers()">${ic("users")}Aile ve cihazlar</button><button class="btn ghost" onclick="openKiosk()">${ic("lock")}Cihazı kilitle</button></div>`):`<div class="devcard"><span class="dv">${ic("tablet")}</span><div><b>${esc(poss(S.userName))} tableti (örnek)</b><small>Wi-Fi · Pil %${batPct()} · son etkinlik ${esc((S.activity[S.activity.length-1]||{}).t||"—")}</small></div><span class="st">${deviceState()}</span></div>`}
     ${prof?`<div class="chips">${prof}</div>`:""}
     <div class="quick">
       <button onclick="togglePause()"><span class="qi" style="background:${S.paused?'#16A34A':'#B76E0E'}">${ic(S.paused?"play":"pause")}</span>${S.paused?"Molayı bitir":"Mola ver"}</button>
@@ -1551,7 +1562,7 @@ function viewOzet(){
     <div class="sec-title">Bugün</div>
     <div class="card"><div class="hero-stat">
       <div class="ring" role="img" aria-label="Günlük sınırın yüzde ${pct}'i kullanıldı"><svg viewBox="0 0 104 104"><circle class="trk" cx="52" cy="52" r="${R}"/><circle class="val" cx="52" cy="52" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" style="stroke:${pct>=100?'var(--sos)':pct>=80?'var(--warn)':'var(--primary)'}"/></svg><span class="pct">%${pct}</span></div>
-      <div><div class="big">${fmtMin(tot)}</div><div class="cap">ekran süresi${lim?` · günlük sınır ${fmtMin(lim)}`:""}</div><span class="cmp ${diff>0?'up':''}">${diff>0?"▲":"▼"} haftalık ortalamadan ${fmtMin(Math.abs(diff))} ${diff>0?"fazla":"az"}</span></div>
+      <div><div class="big">${fmtMin(tot)}</div><div class="cap">${RM?"bugün Can'da":"ekran süresi"}${lim?` · günlük sınır ${fmtMin(lim)}`:""}</div><span class="cmp ${diff>0?'up':''}">${diff>0?"▲":"▼"} haftalık ortalamadan ${fmtMin(Math.abs(diff))} ${diff>0?"fazla":"az"}</span></div>
     </div></div>
     <div class="kpis">
       <div class="kpi"><div class="v">${done}/${S.routine.length}</div><div class="l">rutin adımı tamamlandı</div></div>
@@ -1559,12 +1570,12 @@ function viewOzet(){
       ${S.meds.length?`<div class="kpi ${S.meds.some(m=>medState(m)==="missed")?'crit':''}"><div class="v">${S.meds.filter(m=>medState(m)==="taken").length}/${S.meds.length}</div><div class="l">ilaç bugün alındı</div></div>`:""}
       <div class="kpi ${S.stats.sos?'crit':''}"><div class="v">${S.stats.sos}</div><div class="l">yardım çağrısı</div></div>
     </div>
-    ${card("apps","Uygulama kullanımı","Bugün · dikey çizgi = günlük sınır",`<div class="appbars">${bars}</div>`)}
+    ${card("apps","Uygulama kullanımı",RM?"Can'dan kaç kez açıldı · süre için Android uygulaması gerekir":"Bugün · dikey çizgi = günlük sınır",`<div class="appbars">${bars}</div>${RM?`<p class="hint">Tarayıcıda çalışan uygulamalar YouTube, WhatsApp gibi diğer uygulamalarda geçen süreyi ölçemez. Gerçek süre ve sınır için cihaz kilidi (Samsung Kids süre sınırı) ya da gelecek Can Android uygulaması kullanılır.</p>`:""}`)}
     ${card("chart","Son 7 gün","Günlük toplam ekran süresi",`<div class="week" id="week"></div><div class="wk-sum"><span>Ortalama <b>${fmtMin(avg)}</b></span><span>En çok <b>${esc(mostUsed())}</b></span><span>Rutin <b>%${S.stats.routineWeek}</b></span></div>`)}
     ${card("calendar","Günün akışı","Son etkinlikler",`<div class="tl">${tl||'<p class="hint">Henüz etkinlik yok.</p>'}</div>`)}`;
 }
 function mostUsed(){let best=null,v=-1;S.apps.forEach(a=>{const u=+S.usage[a.id]||0;if(u>v){v=u;best=a.name;}});return best||"—";}
-function weekData(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toLocaleDateString("tr-TR",{weekday:"short"}).replace(".",""));}const vals=[...S.week.slice(-6),totalUsage()];return days.map((d,i)=>({d,v:vals[i]||0,today:i===6}));}
+function weekData(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toLocaleDateString("tr-TR",{weekday:"short"}).replace(".",""));}const vals=realMode()?[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return +(S.canTime||{})[dkey(d)]||0;}):[...S.week.slice(-6),totalUsage()];return days.map((d,i)=>({d,v:vals[i]||0,today:i===6}));}
 function wireWeek(){
   const host=document.getElementById("week");if(!host)return;
   const data=weekData(),W=340,H=170,padL=4,padR=4,padT=22,padB=24,lim=S.limits.daily||0,max=Math.max(lim,...data.map(x=>x.v))*1.12||60;
@@ -1586,8 +1597,8 @@ function togglePause(){S.paused=!S.paused;notify("info",S.paused?"Mola verildi":
 function sendReminder(){const r=S.routine.find(x=>!x.done);if(!r){toast("Bugünkü tüm rutin adımları tamamlandı");return;}S.pendingReminder=r.id;logAct("🔔",`"${r.title}" hatırlatması gönderildi`);save();toast(`"${r.title}" hatırlatması gönderildi — kilitleyince ekranda açılır`);}
 
 /* ---------- BİLDİRİMLER ---------- */
-const NTYPE={med:["pill","İlaç"],medmiss:["pill","İlaç"],seizure:["activity","Nöbet"],sos:["alert","Acil"],need:["alert","İhtiyaç"],ok:["check","İyiyim"],request:["hourglass","İstek"],limit:["timer","Süre"],routine:["calendar","Rutin"],battery:["battery","Şarj"],call:["phone","Arama"],talk:["talk","Konuş"],info:["bell","Bilgi"]};
-const NGROUP={all:null,acil:["sos","need","medmiss"],saglik:["med","medmiss","seizure"],istek:["request"],rutin:["routine","ok"],kullanim:["limit","battery","call","info","talk"]};
+const NTYPE={unlock:["lock","Erişim"],security:["alert","Güvenlik"],med:["pill","İlaç"],medmiss:["pill","İlaç"],seizure:["activity","Nöbet"],sos:["alert","Acil"],need:["alert","İhtiyaç"],ok:["check","İyiyim"],request:["hourglass","İstek"],limit:["timer","Süre"],routine:["calendar","Rutin"],battery:["battery","Şarj"],call:["phone","Arama"],talk:["talk","Konuş"],info:["bell","Bilgi"]};
+const NGROUP={all:null,acil:["sos","need","medmiss","unlock","security"],saglik:["med","medmiss","seizure"],istek:["request"],rutin:["routine","ok"],kullanim:["limit","battery","call","info","talk"]};
 function viewNotifs(){
   const list=S.notifs.filter(n=>!NGROUP[NF]||NGROUP[NF].includes(n.type));
   const cnt=k=>S.notifs.filter(n=>!NGROUP[k]||NGROUP[k].includes(n.type)).length;
@@ -1595,6 +1606,7 @@ function viewNotifs(){
   const items=list.map(n=>{const [icn,lbl]=NTYPE[n.type]||NTYPE.info;let act="";
     if(n.req&&n.req.status==="pending")act=`<div class="na"><button class="mini okb" onclick="approve('${n.id}',15)">+15 dk ver</button><button class="mini pri" onclick="approve('${n.id}',30)">+30 dk</button><button class="mini danger" onclick="reject('${n.id}')">Reddet</button></div>`;
     else if(n.req)act=`<div class="na"><span class="pill ${n.req.status==="approved"?"ok":"no"}">${n.req.status==="approved"?"Onaylandı · +"+n.req.min+" dk":"Reddedildi"}</span></div>`;
+    if(n.type==="unlock"&&n.req)act=n.req.status==="pending"&&syncRole()==="parent"&&!(n.req.until&&n.req.until<Date.now())?`<div class="na"><button class="mini okb" onclick="event.stopPropagation();decideUnlock('${n.id}',true)">Onayla (10 dk)</button><button class="mini danger" onclick="event.stopPropagation();decideUnlock('${n.id}',false)">Reddet</button></div>`:`<div class="na"><span class="pill ${n.req.status==="approved"?"ok":"no"}">${n.req.status==="approved"?"Onaylandı":n.req.status==="rejected"?"Reddedildi":"Süresi doldu"}</span></div>`;
     if(n.type==="medmiss")act=`<div class="na"><button class="mini okb" onclick="event.stopPropagation();medMarkByName('${n.id}')">Verildi olarak işaretle</button><button class="mini" onclick="setTab('saglik')">Sağlık</button></div>`;
     if(n.type==="sos"||n.type==="need")act=`<div class="na"><button class="mini danger" onclick="toast('Arama başlatılıyor… (örnek)')">${esc(S.userName)}'i ara</button><button class="mini" onclick="markRead('${n.id}')">Gördüm</button></div>`;
     return `<div class="nitem t-${n.type} ${n.read?'':'unread'}" onclick="markRead('${n.id}')"><span class="ni">${ic(icn)}</span><div class="nb"><div class="nt">${esc(n.title)}</div><div class="nx">${esc(n.text)}</div><div class="nm"><span class="pill">${lbl}</span><span>${esc(n.time)}</span></div>${act}</div></div>`;}).join("");
@@ -2014,7 +2026,7 @@ function openArticle(id,child){
   if(child)speak(a.title+". "+easyTxt);
 }
 function speakArticle(id){const a=ARTICLES.find(x=>x.id===id);if(a)speakNow(a.title+'. '+a.easy.join('. '));}
-function askFamily(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;notify("info",`Soru: ${a.title}`,`${S.userName} bu konuyu sizinle konuşmak istiyor.`);logAct("❓",`"${a.title}" hakkında ailesine sordu`);save();speakNow("Ailene haber verdim");toast("Ailene haber verdim");}
+function askFamily(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;notify("info",`Soru: ${a.title}`,`${S.userName} bu konuyu sizinle konuşmak istiyor.`);logAct("❓",`"${a.title}" hakkında ailesine sordu`);save();say("Ailene haber verdim");toast("Ailene haber verdim");}
 function openInfo(){
   speak("Bilgi ve haklarım");
   ov(`<div class="art kid" aria-label="Bilgi ve haklarım"><div class="artin">
@@ -2023,6 +2035,208 @@ function openInfo(){
     <div class="acards2">${ARTICLES.map(a=>{const c=GCATS[a.cat]||GCATS.gunluk;return `<button class="acard2" onclick="openArticle('${a.id}',true)" aria-label="${esc(a.title)}">${artCover(a)}<span class="ab2"><span class="tag" style="color:${c.fg};background:${c.bg}">${c.l}</span><b>${esc(a.title)}</b><small>${esc(a.easy[0])}</small></span></button>`;}).join("")}</div>
     <div class="hots">${[KURUM[0],KURUM[10]].map(k=>`<a class="hot" href="tel:${k.tel}">${klogo(k)}<b>${k.tl}</b><small>${k.h==="112.gov.tr"?"Acil durum":"Bilgi ve destek hattı"}</small></a>`).join("")}</div>
   </div></div>`);
+}
+
+
+/* ================= FAZ E: gerçek cihaz durumu, kiosk, aile üyeleri, güvenli ebeveyn erişimi ================= */
+const APP_VER="2026.11.29";
+function poss(n){n=String(n||"").trim();if(!n)return "";const v=[...n.toLocaleLowerCase("tr-TR")].filter(c=>"aeıioöuü".includes(c)).pop()||"e";const suf={a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v];return n+"'"+("aeıioöuü".includes(n.slice(-1).toLocaleLowerCase("tr-TR"))?"n":"")+suf;}
+/* ---- Otomatik sesli anlatım (varsayılan kapalı; görme profilinde açık) ---- */
+function say(t){if(S.settings.autoSpeak)speakNow(t);}
+function listenOv(){const o=document.querySelector("#overlay > *");if(!o)return;const t=[...o.querySelectorAll(".kicker,h2,p,.healthnote,.fa li")].map(e=>e.innerText.trim()).filter(Boolean).join(". ");speakNow(t||"");}
+
+/* ---- Gerçek cihaz durumu (tablet → ebeveyn) ---- */
+let DEVSTAT={},ST_T=null,ST_LAST=0;
+function uaOS(){const u=navigator.userAgent;let m;if((m=u.match(/Android ([\d.]+)/)))return "Android "+m[1];if((m=u.match(/OS (\d+[_\d]*) like Mac OS X/)))return (/iPad/.test(u)?"iPadOS ":"iOS ")+m[1].replace(/_/g,".");if(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)return "iPadOS";if(/Windows/.test(u))return "Windows";if(/Mac OS X/.test(u))return "macOS";return "";}
+function devKind(){const u=navigator.userAgent;if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return "ipad";if(/iPhone/.test(u))return "iphone";if(/SM-|Samsung/i.test(u))return "samsung";if(/Android/.test(u))return "android";return "other";}
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+async function collectStatus(){
+  const st={id:CanSync.state().deviceId,name:localStorage.getItem("can-devname")||(syncRole()==="device"?poss(S.userName)+" tableti":(S.userName||"")+" · ebeveyn"),role:syncRole(),at:Date.now(),online:navigator.onLine,
+    conn:(navigator.connection&&navigator.connection.effectiveType)||"",standalone:isStandalone(),screen:`${screen.width}×${screen.height}`,os:uaOS(),kind:devKind(),ver:APP_VER,canMin:(S.canTime||{})[dkey()]||0,perms:{}};
+  try{if(BAT){st.bat=Math.round(BAT.level*100);st.chg=!!BAT.charging;}}catch(e){}
+  try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){const h=await navigator.userAgentData.getHighEntropyValues(["model","platformVersion"]);if(h.model)st.model=h.model;}}catch(e){}
+  try{st.perms.notif=("Notification"in window)?Notification.permission:"yok";}catch(e){}
+  if(navigator.permissions&&navigator.permissions.query){for(const [k,n] of [["cam","camera"],["mic","microphone"]]){try{st.perms[k]=(await navigator.permissions.query({name:n})).state;}catch(e){}}}
+  return st;
+}
+async function pushStatus(force){
+  if(!window.CanSync||!syncRole()||!SYNC_ON)return;
+  if(!force&&Date.now()-ST_LAST<60000)return;ST_LAST=Date.now();
+  try{const st=await collectStatus();DEVSTAT["st:"+st.id]=st;await CanSync.push("st:"+st.id,st);}catch(e){}
+  // düşük pil uyarısı (günde bir kez, yalnızca kullanıcı cihazından)
+  try{if(syncRole()==="device"&&BAT&&BAT.level<.2&&!BAT.charging){const k="bat"+dkey();if(!S.medMiss[k]){S.medMiss[k]=1;notify("battery","Tablet şarjı azaldı",`${poss(S.userName)} tableti %${Math.round(BAT.level*100)} — şarja takmayı unutmayın.`);save();}}}catch(e){}
+}
+function startStatus(){clearInterval(ST_T);pushStatus(true);ST_T=setInterval(()=>{if(document.visibilityState==="visible")pushStatus(true);},5*60000);
+  try{if(BAT&&!BAT._can){BAT._can=1;BAT.addEventListener("levelchange",()=>pushStatus());BAT.addEventListener("chargingchange",()=>pushStatus(true));}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pushStatus();});
+/* Can'da geçen süre (yalnızca çocuk ekranı görünürken, dakikada bir) */
+setInterval(()=>{if(document.visibilityState!=="visible"||document.getElementById("home").hidden||!S.onboarded)return;S.canTime=S.canTime||{};const k=dkey();S.canTime[k]=(+S.canTime[k]||0)+1;const keys=Object.keys(S.canTime).sort();while(keys.length>21)delete S.canTime[keys.shift()];save();},60000);
+const realMode=()=>!!syncRole();
+function agoTxt(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return "şimdi";if(m<60)return m+" dk önce";const h=Math.round(m/60);if(h<24)return h+" saat önce";return Math.round(h/24)+" gün önce";}
+function devCards(){
+  const list=Object.values(DEVSTAT).sort((a,b)=>(a.role==="device"?0:1)-(b.role==="device"?0:1)||b.at-a.at);
+  if(!list.length)return `<p class="hint">Henüz cihazdan durum gelmedi. Tablet Can'ı açtığında burada pil, bağlantı ve son görülme bilgisi görünür.</p>`;
+  return list.map(d=>{const live=Date.now()-d.at<7*60000;const bat=d.bat!=null?`<span class="batbar" title="Pil %${d.bat}"><i style="width:${d.bat}%;background:${d.bat<20?"var(--sos)":d.bat<40?"var(--warn)":"var(--ok)"}"></i></span><b class="bp">%${d.bat}${d.chg?" ⚡":""}</b>`:`<span class="pill">Pil bilgisi yok</span>`;
+    return `<div class="devrow"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic(d.role==="device"?"tablet":"phone")}</span><div class="meta"><b>${esc(d.name||"Cihaz")}</b><small>${esc([d.model,d.os].filter(Boolean).join(" · ")||"—")}</small>
+      <div class="devmeta"><span class="pill ${live?"ok":""}">${live?"Çevrimiçi":"Son görülme: "+agoTxt(d.at)}</span>${bat}${d.conn?`<span class="pill">${esc(d.conn.toUpperCase())}</span>`:""}<span class="pill ${d.standalone?"ok":"warn"}">${d.standalone?"Uygulama olarak kurulu":"Tarayıcıda açık"}</span>${d.role==="device"?`<span class="pill info">Bugün Can'da ${fmtMin(d.canMin||0)}</span>`:""}${d.perms&&d.perms.notif==="granted"?`<span class="pill ok">Bildirim açık</span>`:""}</div></div></div>`;}).join("");
+}
+
+/* ---- Kiosk korumaları (Can içinde) ---- */
+(function(){
+  try{history.replaceState({can:1},"");history.pushState({can:2},"");}catch(e){}
+  window.addEventListener("popstate",()=>{try{history.pushState({can:2},"");}catch(e){}
+    if(document.getElementById("modalHost").innerHTML){closeModal();return;}
+    if(document.querySelector("#overlay > *")){const o=document.querySelector("#overlay > *");if(!o.hasAttribute("data-noesc"))closeOv();return;}
+    if(!document.getElementById("parent").hidden&&syncRole()!=="parent"){lockParent();}});
+  document.addEventListener("contextmenu",e=>{if(!/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName||"")&&!document.getElementById("home").hidden)e.preventDefault();});
+  let asked=false;
+  document.addEventListener("pointerdown",()=>{if(asked||!S.settings.kioskFull||isStandalone()||document.fullscreenElement||document.getElementById("home").hidden)return;asked=true;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>{});}catch(e){}setTimeout(()=>asked=false,3000);},true);
+})();
+let WAKE=null;
+async function applyWake(){try{if(S.settings.keepAwake&&"wakeLock"in navigator&&document.visibilityState==="visible"){if(!WAKE)WAKE=await navigator.wakeLock.request("screen");WAKE.addEventListener&&WAKE.addEventListener("release",()=>{WAKE=null;});}else if(WAKE){await WAKE.release();WAKE=null;}}catch(e){}}
+document.addEventListener("visibilitychange",applyWake);
+
+/* ---- Cihazı kilitle sihirbazı ---- */
+const KIOSK={"samsung_pinning": {"steps": ["Ayarlar'ı açın ve Güvenlik ve gizlilik bölümüne girin (doğrulanacak).", "Diğer güvenlik ayarları'na dokunun (İngilizce: Other / More security settings; doğrulanacak).", "Pin windows / Pin app / Allow apps to be pinned anahtarını açın (ada göre sürüm farkı var; doğrulanacak).", "Anahtarın yazısına dokunup, varsa 'Ask for PIN before unpinning' seçeneğini de açın (Samsung resmî sayfasında doğrulanamadı).", "Can uygulamasını açın, sonra Son uygulamalar tuşuna basın (hareketle gezinmede alttan yukarı kaydırıp bekleyin).", "Uygulama penceresinin üstündeki simgeye dokunup 'Pin this app' (Bu uygulamayı sabitle; Türkçe adı doğrulanacak) seçin."], "exit": "Gezinme çubuğundaki Son uygulamalar ve Geri tuşlarına aynı anda basılı tutun; ekranın altında 'App unpinned' mesajı çıkar. Hareketle gezinmede kaldırma yöntemi Samsung resmî sayfalarında yazmıyor (Google'ın genel Android sayfası: alttan yukarı kaydırıp basılı tutun). PIN sorması seçeneği Samsung resmî sayfasında doğrulanamadı; topluluk forumlarında bazı kullanıcılar PIN istenmediğini bildiriyor.", "limits": ["Samsung bunu 'yanlışlıkla kapanmayı önleme' özelliği olarak anlatıyor; tam bir kilit/kiosk garantisi vermiyor.", "Sabitlenmiş uygulamadan YouTube/WhatsApp gibi başka bir uygulamanın açılıp açılamayacağı resmî Samsung/Google sayfalarında yazmıyor (doğrulanamadı).", "Sabitliyken bildirimlerin görünüp görünmediği resmî sayfalarda yazmıyor (doğrulanamadı).", "Menü adı sürüme göre değişiyor: eski sayfalarda 'Pin window(s)', SG sayfasında 'Pin app', ABD sayfasında 'Allow apps to be pinned'. One UI 6/7 ayrımı resmî sayfada belirtilmiyor.", "Samsung topluluk forumunda One UI 8 sonrası sabitlemenin çalışmadığına dair kullanıcı bildirimleri var (resmî değil)."], "sources": ["https://www.samsung.com/us/support/answer/ANS10004865/", "https://www.samsung.com/ae/support/mobile-devices/how-to-keep-an-app-from-closing-on-a-phone-screen-by-pinning-it/", "https://www.samsung.com/sg/support/mobile-devices/pin-an-app-to-your-phone-screen-so-that-it-cant-be-closed", "https://support.google.com/android/answer/9455138?hl=tr"]}, "samsung_kids": {"available": "Samsung Galaxy tabletlerde yerleşik bir çocuk modudur; yetişkin kullanımına engel yoktur. Hızlı panelde yoksa Galaxy Store'dan yüklenebilir. Can'ın (Chrome ile kurulan uygulama olarak) izinli uygulamalara eklenebildiği tablette denenmelidir (doğrulanacak).", "steps": ["İki parmakla ekranın üstünden aşağı kaydırıp Hızlı paneli açın.", "Kids simgesine dokunun; yoksa Düzenle (kalem) ile Kids simgesini panele ekleyin.", "Ekrandaki yönergeleri izleyip bir Samsung Kids PIN'i belirleyin ve istenen izinleri verin.", "Samsung Kids ana ekranında sağ üstteki üç noktaya dokunup 'Add and edit apps' seçin ve PIN'i girin (doğrulanacak).", "Artı (+) düğmesine dokunup izin vereceğiniz uygulamaları seçin, Ekle ve Kaydet'e dokunun.", "Süre için üç nokta > Ebeveyn kontrolleri > Screen time (doğrulanacak) bölümünden günlük oyun süresi ve uyku saati ayarlayın."], "add_apps": "Üç nokta > Add and edit apps > PIN > + > uygulamaları seç > Ekle > Kaydet. Resmî sayfalar seçim listesinin cihazdaki tüm yüklü uygulamalar olduğunu açıkça söylemiyor ama ekleme ile Galaxy Store'dan indirme ayrı adımlar olarak anlatıldığından yüklü uygulamalardan seçildiği anlaşılıyor; herhangi bir kısıt listesi verilmiyor. Chrome ile kurulmuş bir web uygulamasının (WebAPK) eklenip eklenemeyeceği resmî kaynaklarda yok (doğrulanamadı, cihazda denenmeli).", "exit": "Samsung Kids ana ekranında üç nokta > 'Close Samsung Kids' (doğrulanacak) > PIN'i girin. PIN unutulursa: 5 hatalı denemeden sonra kayıtlı e-postadan kidshome.pin@samsung.com adresine boş e-posta gönderilip geçici şifre alınır (ABD sayfası). Kilit türü olarak 'Phone's screen lock' (cihaz ekran kilidi) da seçilebilir.", "adult_use": "Resmî sayfalarda yaş şartı veya yetişkin kullanımına dair bir kısıt yazmıyor. Özellik çocuk için tasarlanmış (arayüz, içerik), ancak yetişkin bir kullanıcı için kullanılmasını engelleyen bir ifade bulunamadı.", "sources": ["https://www.samsung.com/us/support/answer/ANS00082342", "https://www.samsung.com/tr/support/apps-services/how-to-use-samsung-kids/", "https://www.samsung.com/ie/support/apps-services/how-can-i-add-or-delete-apps-in-samsung-kids/", "https://www.samsung.com/tr/support/model/samsung-kids"]}, "android_pinning": {"steps": ["Ayarlar uygulamasını açın.", "Güvenlik (veya Güvenlik ve konum) > Gelişmiş > Uygulama sabitleme'ye dokunun; bulamazsanız Ayarlar'da 'sabitle' diye arayın.", "Uygulama sabitleme'yi açın; açıkken sabitlemeyi kaldırmak için PIN, desen veya şifre gerekir.", "Sabitlenecek uygulamayı (Can) açın.", "Alttan ortaya kaydırıp basılı tutun (3 düğmede Genel Bakış'a dokunun).", "Uygulama önizlemesinin üstündeki simgeye dokunup Sabitle'ye dokunun."], "exit": "Hareketle gezinme: yukarı kaydırıp basılı tutun. 2 düğme: Geri ve Ana Ekran'ı birlikte basılı tutun. 3 düğme: Geri ve Genel Bakış'ı birlikte basılı tutun. Sonra istenirse PIN/desen/şifreyi girin. Not: Google sayfası Android 13-15'teki 'Güvenlik ve gizlilik > Diğer güvenlik ayarları' yolunu vermiyor; bu yol doğrulanamadı.", "sources": ["https://support.google.com/android/answer/9455138?hl=tr"]}, "ios_guided_access": {"steps": ["Ayarlar > Erişilebilirlik > Denetimli Erişim'e gidin ve Denetimli Erişim'i açın.", "Parola Ayarları > Denetimli Erişim Parolası Ayarla'ya dokunup bir parola girin; isterseniz Face ID/Touch ID'yi de açın.", "Kilitlemek istediğiniz uygulamayı (Can) açın.", "Üst düğmeye (Face ID'li iPad), yan düğmeye (iPhone) veya Ana Ekran düğmesine üç kez basın; çıkarsa Denetimli Erişim'i seçin.", "Kapatmak istediğiniz ekran alanlarını parmağınızla daire içine alın.", "Seçenekler'e dokunup düğmeleri, dokunmayı ve gerekirse Süre Sınırı'nı ayarlayın.", "Başlat'a dokunun."], "exit": "Üst/yan/Ana Ekran düğmesine üç kez basın ve Denetimli Erişim parolasını girin (Face ID/Touch ID açıksa iki kez basıp kimlik doğrulayın), sonra Bitir'e dokunun. Sürdür ile devam edilir. Oturum sırasında Acil SOS ve Kaza Algılama çalışmaz.", "sources": ["https://support.apple.com/tr-tr/111795", "https://support.apple.com/tr-tr/guide/ipad/ipada16d1374/18.0/ipados/18.0"]}, "ios_screen_time": {"steps": ["Ayarlar > Ekran Süresi'ne gidin ve bir Ekran Süresi parolası belirleyin (aile üyesi ise Ayarlar > Aile > kişinin adı > Ekran Süresi).", "Uygulama ve Web Sitesi Etkinliği > Atıl Süre'ye dokunun.", "Zamanlanmış'ı seçin, Her Gün'ü işaretleyin ve başlangıç-bitiş saatini tüm günü kapsayacak şekilde ayarlayın.", "Ekran Süresi > Her Zaman İzin Verilen'e gidin.", "Uygulama Seç altından Can, YouTube ve WhatsApp'ı ekleyin; diğerlerini İzin Verilen Uygulamalar listesinden çıkarın.", "İsterseniz Uygulama Sınırları > Sınır Ekle ile belirli uygulamalara günlük süre koyun."], "sources": ["https://support.apple.com/tr-tr/guide/ipad/ipad37239c84/18.0/ipados/18.0", "https://support.apple.com/tr-tr/108806"]}, "android_lock_task": {"summary": "Lock task mode, Android 5.0+ cihazı tek bir uygulamaya veya bir uygulama grubuna kiosk gibi kilitler: bildirimler ve durum çubuğu bilgileri gizlenir, Ana Ekran ve Genel Bakış düğmeleri gizlenir, izin listesinde olmayan uygulamalar açılamaz, kilit ekranı devre dışı kalır. Kullanıcı istediğinde çıkabildiği 'ekran sabitleme'den farkı budur. Yalnızca bir cihaz politika denetleyicisinin (DPC; ör. device owner) setLockTaskPackages() ile izin listesine eklediği uygulamalar bu modda çalışır. İzin listesine birden fazla paket eklenebilir (ör. Can'ın WebAPK paketi + YouTube + WhatsApp); kilitli uygulama izinli bir uygulamayı yeni görev olarak başlatabilir. Android 9+ DPC herhangi bir uygulamanın etkinliğini ActivityOptions.setLockTaskEnabled(true) ile kilitli başlatabilir ve setLockTaskFeatures() ile Ana Ekran, Genel Bakış, bildirimler, sistem bilgisi, güç menüsü, kilit ekranı gibi öğeleri seçerek açabilir. İzin listesinde olmayan bir uygulama startLockTask() çağırırsa cihaz lock task yerine ekran sabitleme moduna geçer. Çıkış: DPC paketi izin listesinden çıkarır veya modu başlatan etkinlik stopLockTask() çağırır (PIN ekranı uygulamanın kendi işi). Bir PWA/web sayfası bunu tek başına yapamaz; ayrı bir yerel DPC/kiosk uygulaması gerekir.", "requirements": ["Cihazda bir DPC uygulaması tam yönetilen cihaz sahibi (device owner) olmalı; Android 9+ ikincil kullanıcıda da mümkün.", "QR ile kurulum (Android 7.0+): yeni veya fabrika ayarlarına döndürülmüş cihazda karşılama ekranında aynı noktaya 6 kez dokunup QR okutulur.", "Diğer kurulum yolları: kurulum sihirbazında afw#setup, NFC (Android 6.0+) veya yetkili satıcıdan zero-touch (Android 8.0+); hepsi yeni/sıfırlanmış cihaz ister.", "Test/el ile kurulum: cihaz sıfırlanır, Ayarlar > Hesaplar'da hiç hesap (Google hesabı dahil) olmamalı, sonra 'adb shell dpm set-device-owner <paket>/<DeviceAdminReceiver>' çalıştırılır.", "İzin verilecek her uygulamanın paket adı setLockTaskPackages() ile listeye eklenmeli.", "Başka uygulamaların üstüne pencere/katman açmasını engellemek için DISALLOW_CREATE_WINDOWS kısıtlaması eklenebilir."], "sources": ["https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode", "https://developers.google.com/android/management/provision-device", "https://source.android.com/docs/devices/admin/testing-setup"]}};
+let KTAB=null;
+function kioskTabs(){const k=devKind();if(k==="samsung")return [["samsung_kids","Samsung Kids"],["samsung_pinning","Uygulama sabitleme"],["native","Can Android (yakında)"]];if(k==="android")return [["android_pinning","Uygulama sabitleme"],["native","Can Android (yakında)"]];if(k==="ipad"||k==="iphone")return [["ios_guided_access","Denetimli Erişim"],["ios_screen_time","Ekran Süresi"]];return [["samsung_kids","Samsung Kids"],["samsung_pinning","Android sabitleme"],["ios_guided_access","iPad Denetimli Erişim"],["native","Can Android (yakında)"]];}
+function openKiosk(){KTAB=KTAB||kioskTabs()[0][0];renderKiosk();}
+function renderKiosk(){
+  const tabs=kioskTabs(),k=KIOSK[KTAB]||{},inst=isStandalone(),kind=devKind();
+  const body=KTAB==="native"?`<p class="alead" style="font-size:15px">${esc(KIOSK.android_lock_task&&KIOSK.android_lock_task.summary||"")}</p><div class="note">${ic("alert")}<span>Can'ın Android uygulaması geliştiriliyor: Can tabletin ana ekranı olur; yalnızca izin verdiğiniz uygulamalar (ör. YouTube, WhatsApp) açılır; ayarlar, bildirim paneli ve diğer uygulamalar kapanır; çıkış yalnızca ebeveyn onayıyla olur. Kurulum için tabletin bir kez sıfırlanması gerekebilir.</span></div>${(KIOSK.android_lock_task&&KIOSK.android_lock_task.requirements||[]).length?`<h3 class="ah">Gereksinimler</h3><ul class="alist">${KIOSK.android_lock_task.requirements.map(r=>`<li>${tbd(r)}</li>`).join("")}</ul>`:""}`
+    :`${k.available?`<p class="alead" style="font-size:14.5px">${tbd(k.available)}</p>`:""}<ol class="asteps">${(k.steps||[]).map((s,i)=>`<li><span class="spic"><b>${i+1}</b></span><div><p style="margin:0;color:var(--ink);font-size:15px">${tbd(s)}</p></div></li>`).join("")}</ol>
+      ${k.add_apps?`<div class="easy"><h3>${ic("apps")}Uygulama eklemek</h3><p style="margin:6px 0 0">${tbd(k.add_apps)}</p></div>`:""}
+      ${k.exit?`<div class="note">${ic("lock")}<span><b>Çıkış:</b> ${tbd(k.exit)}</span></div>`:""}
+      ${(k.limits||[]).length?`<h3 class="ah">Bilmeniz gerekenler</h3><ul class="alist">${k.limits.map(l=>`<li>${tbd(l)}</li>`).join("")}</ul>`:""}
+      ${(k.sources||[]).length?`<h3 class="ah">Kaynaklar</h3><ol class="asrc">${k.sources.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,"").slice(0,70))}</a></li>`).join("")}</ol>`:""}`;
+  ov(`<div class="art" aria-label="Cihazı kilitle"><div class="artin">
+    <div class="arttop"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button></div>
+    <h2>Cihazı yalnızca Can'a kilitle</h2>
+    <p class="alead" style="font-size:15px">${esc(S.userName)} yalnızca Can'ı ve izin verdiğiniz uygulamaları kullansın; cihaz ayarlarına ve diğer uygulamalara erişemesin. Bunu cihazın kendi kilit özelliğiyle yaparsınız; Can bu cihazı algıladı: <b>${{samsung:"Samsung Galaxy",android:"Android",ipad:"iPad",iphone:"iPhone",other:"bilgisayar / diğer"}[kind]}</b>.</p>
+    <div class="kchk"><span class="pill ${inst?"ok":"warn"}">${ic(inst?"check":"alert")}${inst?"Can uygulama olarak kurulu":"Önce Can'ı uygulama olarak kurun"}</span>${!inst?`<small>${kind==="ipad"||kind==="iphone"?"Safari → Paylaş → Ana Ekrana Ekle":"Chrome menüsü (⋮) → Uygulamayı yükle / Ana ekrana ekle"}</small>`:""}</div>
+    <div class="vtabs" role="tablist">${tabs.map(([t,l])=>`<button role="tab" aria-selected="${KTAB===t}" onclick="KTAB='${t}';renderKiosk()">${l}</button>`).join("")}</div>
+    ${body}
+    <h3 class="ah">Can içindeki korumalar</h3>
+    <div class="toggle"><b>Tam ekran<small>Dokununca tam ekrana geçer (tarayıcı çubukları gizlenir)</small></b><button class="sw" aria-pressed="${!!S.settings.kioskFull}" aria-label="Tam ekran" onclick="S.settings.kioskFull=!S.settings.kioskFull;save();renderKiosk()"></button></div>
+    <div class="toggle"><b>Ekran açık kalsın<small>Tablet standında kullanım için (şarjda önerilir)</small></b><button class="sw" aria-pressed="${!!S.settings.keepAwake}" aria-label="Ekran açık kalsın" onclick="S.settings.keepAwake=!S.settings.keepAwake;save();applyWake();renderKiosk()"></button></div>
+    <p class="hint">Geri tuşu Can'dan çıkarmaz, uzun basma menüleri kapalıdır. Can kendini hiçbir zaman gizlemez: bu kilit, kullanıcının bilgisi ve ailesinin kararıyla kurulan şeffaf bir korumadır.</p>
+  </div></div>`);
+}
+
+/* ---- QR kod ---- */
+async function qrSvg(text){try{await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true});}catch(e){return "";}}
+async function scanQR(onCode){
+  if(!("BarcodeDetector"in window)){toast("Bu cihaz QR okumayı desteklemiyor; kodu elle yazın");return;}
+  const det=new BarcodeDetector({formats:["qr_code"]});let st=null,stop=false;
+  ov(`<div class="see" aria-label="QR okut"><div class="top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>QR kodu okut</h2></div><div class="cam"><video id="qrV" autoplay muted playsinline></video><span class="aim" style="width:60%;height:auto;aspect-ratio:1"></span></div><div class="seeres"><b>Ebeveyn telefonundaki QR kodu çerçeveye getirin</b></div></div>`);
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});stream=st;const v=document.getElementById("qrV");v.srcObject=st;
+    const tick=async()=>{if(stop||!document.getElementById("qrV"))return;try{const r=await det.detect(v);if(r.length){stop=true;closeOv();onCode(r[0].rawValue);return;}}catch(e){}setTimeout(tick,350);};tick();
+  }catch(e){toast("Kamera açılamadı; kodu elle yazın");closeOv();}
+}
+function codeFrom(raw){const s=String(raw||"");const m=s.match(/[?&#](?:tablet|davet)=([0-9A-Z-]+)/i);return (m?m[1]:s).toUpperCase().replace(/[^0-9A-Z]/g,"").slice(0,8);}
+function inviteLink(kind,code){return new URL(`./?${kind}=${code}`,location.href).href;}
+
+/* ---- Aile üyeleri ekranı ---- */
+async function openMembers(){
+  try{FAMILY=await CanSync.family();}catch(e){}
+  let me=null;try{me=await CanSync.me();}catch(e){}
+  const parents=(FAMILY&&FAMILY.parents)||[],devices=(FAMILY&&FAMILY.devices)||[];
+  const isMe=o=>me&&o&&(o===me.userId||o.startsWith(me.userId+"::"));
+  ov(`<div class="art" aria-label="Aile üyeleri ve cihazlar"><div class="artin">
+    <div class="arttop"><button class="backbtn" onclick="closeOv();renderParent()">${ic("back")}Geri</button></div>
+    <h2>Aile üyeleri ve cihazlar</h2>
+    <p class="alead" style="font-size:14.5px">Her ebeveyn <b>kendi e-postasıyla</b> giriş yapar ve aileyi birlikte yönetir. Aynı e-postayla telefon, tablet ya da bilgisayardan girilebilir. ${esc(poss(S.userName))} kullandığı cihazlar ise e-posta olmadan, kodla bağlanır.</p>
+    <h3 class="ah">Ebeveynler (${parents.length||1})</h3>
+    <div class="vdocs">${(parents.length?parents:[{email:CanSync.state().email,founder:true}]).map(p=>`<div class="vdoc"><span class="vdi">${ic("user")}</span><div style="flex:1;min-width:0"><b>${esc(p.email||"Ebeveyn")}${isMe(p.owner)?" (siz)":""}</b><small>${p.founder?"Aileyi kuran":"Davetle katıldı"}${p.at?" · "+new Date(p.at).toLocaleDateString("tr-TR"):""}</small></div>${!p.founder&&!isMe(p.owner)&&p.owner?`<button class="mini danger" onclick="removeParentUI('${esc(p.owner)}')">Çıkar</button>`:""}</div>`).join("")}</div>
+    <button class="btn" onclick="openPairing('parent')">${ic("users")}Ebeveyn / bakım veren davet et</button>
+    <h3 class="ah">${esc(poss(S.userName))} cihazları (${devices.length})</h3>
+    <div class="vdocs">${devices.map(d=>{const s=Object.values(DEVSTAT).find(x=>x.role==="device"&&x.name===d.name);return `<div class="vdoc"><span class="vdi">${ic("tablet")}</span><div style="flex:1;min-width:0"><b>${esc(d.name||"Cihaz")}</b><small>Bağlandı ${new Date(d.at).toLocaleDateString("tr-TR")}${s?" · "+(Date.now()-s.at<7*60000?"çevrimiçi":"son görülme "+agoTxt(s.at))+(s.bat!=null?" · pil %"+s.bat:""):""}</small></div><button class="mini danger" onclick="accountRemoveDevice('${esc(d.user)}')">Çıkar</button></div>`;}).join("")||'<p class="hint">Henüz bağlı cihaz yok.</p>'}</div>
+    <button class="btn" onclick="openPairing('tablet')">${ic("tablet")}Tablet / telefon bağla</button>
+    <p class="hint">Akıllı saat ve televizyon gibi cihazlar şimdilik desteklenmiyor; güncel bir tarayıcısı olan her telefon, tablet ve bilgisayar bağlanabilir.</p>
+  </div></div>`);
+}
+function removeParentUI(owner){if(!confirmReset())return;CanSync.removeParent(owner).then(()=>{toast("Ebeveyn aileden çıkarıldı");openMembers();}).catch(e=>toast(e.message));}
+
+/* ---- Bağlantı ile gelen davetler (?tablet=KOD, ?davet=KOD) ---- */
+function handleDeepLink(){
+  const q=new URLSearchParams(location.search);const t=q.get("tablet"),d=q.get("davet");if(!t&&!d)return;
+  try{history.replaceState({can:2},"",location.pathname);}catch(e){}
+  if(t){if(syncRole()){toast("Bu cihaz zaten bir aileye bağlı");return;}setTimeout(()=>{openClaim();const i=document.getElementById("c_c");if(i)i.value=codeFrom(t);},400);}
+  if(d){try{sessionStorage.setItem("can-davet",codeFrom(d));}catch(e){}setTimeout(()=>{if(syncRole()==="parent"&&!CanSync.state().familyId){openJoin();}else if(syncRole()){toast("Bu cihaz zaten bir aileye bağlı");}else{toast("Davet: önce kendi e-postanızla hesap açın ya da giriş yapın; sonra aileye otomatik katılırsınız");openLogin();}},400);}
+}
+async function pendingInvite(){let c="";try{c=sessionStorage.getItem("can-davet")||"";}catch(e){}if(!c||!window.CanSync||CanSync.state().familyId)return false;
+  try{const d=await CanSync.join(c);sessionStorage.removeItem("can-davet");syncMarkClean();SYNC_ON=true;if(d)syncLoad(d);syncFlush();toast("Aileye katıldınız");return true;}catch(e){toast(e.message);sessionStorage.removeItem("can-davet");return false;}}
+
+/* ---- Güvenli ebeveyn erişimi ---- */
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const pinSalt=()=>S.settings.pinSalt||"can-pin";
+function lockState(){try{return JSON.parse(localStorage.getItem("can-lock")||"{}")||{};}catch(e){return {};}}
+function setLock(o){try{localStorage.setItem("can-lock",JSON.stringify(o));}catch(e){}}
+function lockedFor(){const l=lockState();return Math.max(0,(l.until||0)-Date.now());}
+async function checkPin(pin){
+  const h=await sha(pinSalt()+":"+pin);
+  if(S.settings.pinHash)return h===S.settings.pinHash;
+  return pin===(S.settings.pin||"1234");
+}
+async function badAttempt(){
+  const l=lockState();l.fails=(l.fails||0)+1;
+  if(l.fails>=5){const step=Math.min(6,(l.level||0)+1);l.level=step;l.until=Date.now()+[0,1,5,15,30,60,60][step]*60000;l.fails=0;
+    notify("security","Yanlış şifre denemesi",`${syncRole()==="device"?"Tablette":"Bu cihazda"} 5 kez yanlış ebeveyn şifresi girildi; giriş ${[0,1,5,15,30,60,60][step]} dakika kilitlendi.`);logAct("🔒","Ebeveyn şifresi 5 kez yanlış girildi");save();}
+  setLock(l);
+}
+let UNLOCK={code:"",until:0,t:null};
+function askPin(){
+  if(syncRole()==="parent"){openParent();return;}
+  if(syncRole()==="device"){openGate();return;}
+  openPinPad("Ebeveyn paneli");
+}
+function openPinPad(title,onOk){pinBuf="";PIN_OK=onOk||null;const lf=lockedFor();
+  ov(`<div class="pin" id="pinScr">${brand(56)}<h2>${esc(title)}</h2><p class="sub" id="pinSub">${lf?`Çok fazla yanlış deneme. ${Math.ceil(lf/60000)} dk sonra tekrar deneyin.`:S.settings.pinHash&&S.settings.pinLen===6?"6 haneli kodu girin":"Şifreyi girin"}</p><div class="dots" id="dots">${[...Array(pinLen())].map(()=>'<i></i>').join("")}</div>
+    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pinKey('${n}')">${n}</button>`).join("")}<button class="alt" onclick="closeOv()">İptal</button><button onclick="pinKey('0')">0</button><button class="alt" onclick="pinKey('del')">Sil</button></div></div>`);}
+let PIN_OK=null;
+const pinLen=()=>S.settings.pinLen===6?6:4;
+async function pinKey(k){
+  if(lockedFor()){const s=document.getElementById("pinSub");if(s)s.textContent=`Çok fazla yanlış deneme. ${Math.ceil(lockedFor()/60000)} dk sonra tekrar deneyin.`;return;}
+  if(k==='del')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<pinLen())pinBuf+=k;
+  document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));
+  if(pinBuf.length===pinLen()){const v=pinBuf;pinBuf="";
+    if(await checkPin(v)){setLock({});closeOv();if(PIN_OK){const f=PIN_OK;PIN_OK=null;f();}else openParent();}
+    else{await badAttempt();const s=document.getElementById("pinScr");if(s){s.classList.add("err");setTimeout(()=>{s.classList.remove("err");document.querySelectorAll("#dots i").forEach(d=>d.classList.remove("on"));const sb=document.getElementById("pinSub");if(sb&&lockedFor())sb.textContent=`Çok fazla yanlış deneme. ${Math.ceil(lockedFor()/60000)} dk sonra tekrar deneyin.`;},450);}}}
+}
+function openGate(){
+  ov(`<div class="pin" aria-label="Ebeveyn erişimi">${brand(56)}<h2>Ebeveyn erişimi</h2><p class="sub" style="max-width:340px;text-align:center">Bu cihazın ayarları ebeveyn telefonundan yönetilir. Burada ayar yapmak için bir ebeveynin onayı gerekir.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;width:min(100%,340px)">
+      <button class="btn" style="padding:15px" onclick="requestUnlock()">${ic("send")}Ebeveyn telefonundan onay iste</button>
+      ${S.settings.pinHash?`<button class="btn ghost" style="padding:15px" onclick="openPinPad('Yönetim kodu',()=>openParentUnlocked(10))">${ic("lock")}Yönetim koduyla gir</button>`:""}
+      <button class="btn ghost" onclick="closeOv()">Vazgeç</button></div>
+    <p class="hint" id="gateMsg" aria-live="polite" style="text-align:center;max-width:340px"></p></div>`);
+}
+async function requestUnlock(){
+  const m=document.getElementById("gateMsg");if(m)m.textContent="İstek gönderiliyor…";
+  try{const r=await CanSync.unlockRequest(localStorage.getItem("can-devname")||poss(S.userName)+" tableti");UNLOCK.code=r.code;
+    notify("unlock","Ayarlara erişim isteği",`${poss(S.userName)} tabletinde biri ebeveyn ayarlarına girmek istiyor. Siz mi istediniz?`,{req:{code:r.code,status:"pending",until:r.expiresAt}});save();syncFlush();
+    if(m)m.textContent="Ebeveyn telefonuna bildirim gitti. Onay bekleniyor… (5 dk)";
+    clearInterval(UNLOCK.t);UNLOCK.t=setInterval(async()=>{try{const s=await CanSync.unlockStatus(UNLOCK.code);
+      if(s.status==="approved"){clearInterval(UNLOCK.t);closeOv();openParentUnlocked(Math.max(1,Math.round((s.until-Date.now())/60000)),s.until);}
+      else if(s.status==="rejected"||s.status==="expired"){clearInterval(UNLOCK.t);const g=document.getElementById("gateMsg");if(g)g.textContent=s.status==="rejected"?"Ebeveyn isteği reddetti.":"İsteğin süresi doldu.";}}catch(e){}},2500);
+  }catch(e){if(m)m.textContent=e.message;}
+}
+function openParentUnlocked(min,until){UNLOCK.until=until||Date.now()+min*60000;openParent();toast(`Ebeveyn erişimi ${Math.round((UNLOCK.until-Date.now())/60000)} dakika açık`);}
+setInterval(()=>{if(UNLOCK.until&&Date.now()>UNLOCK.until&&!document.getElementById("parent").hidden&&syncRole()==="device"){UNLOCK.until=0;lockParent();toast("Ebeveyn erişim süresi doldu; panel kilitlendi");}},10000);
+function unlockBanner(){if(syncRole()!=="device"||!UNLOCK.until)return "";const m=Math.max(0,Math.ceil((UNLOCK.until-Date.now())/60000));return `<div class="note" style="background:var(--warn-soft)">${ic("lock")}<span>Ebeveyn erişimi açık · ${m} dk kaldı. İşiniz bitince <b>Kilitle</b>'ye dokunun.</span></div>`;}
+function decideUnlock(nid,ok){const n=S.notifs.find(x=>x.id===nid);if(!n||!n.req)return;
+  CanSync.unlockDecide(n.req.code,ok).then(()=>{n.req.status=ok?"approved":"rejected";n.read=true;save();renderParent();toast(ok?"Onaylandı: tablet 10 dakika ayarlara erişebilir":"İstek reddedildi");}).catch(e=>{toast(e.message);n.req.status="expired";save();renderParent();});}
+function unlockAlert(n){
+  if(syncRole()!=="parent"||!n.req||n.req.status!=="pending"||(n.req.until&&n.req.until<Date.now()))return;
+  openModal("Ayarlara erişim isteği",`<p style="margin:0;font-size:15px;color:var(--ink-2)">${esc(n.text)}</p><p class="hint">Onaylarsanız tablet 10 dakika boyunca ebeveyn ayarlarına girebilir. Siz istemediyseniz reddedin.</p>`,()=>{decideUnlock(n.id,true);return true;},"Onayla");
+  const f=document.querySelector("#modalHost .foot .ghost");if(f){f.textContent="Reddet";f.onclick=()=>{decideUnlock(n.id,false);closeModal();};}
+}
+async function savePinNew(){
+  const v=(document.getElementById("pin1").value||"").replace(/\D/g,""),m=document.getElementById("pinMsg");
+  if(v.length!==4&&v.length!==6){m.textContent="Şifre 4 ya da 6 rakam olmalı (6 önerilir).";m.style.color="var(--sos)";return;}
+  if(/^(\d)\1+$/.test(v)||"0123456789".includes(v)||"9876543210".includes(v)){m.textContent="Tahmin edilmesi kolay bir şifre (1111, 1234 gibi). Başka bir şifre seçin.";m.style.color="var(--sos)";return;}
+  S.settings.pinSalt="can-pin:"+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");S.settings.pinHash=await sha(pinSalt()+":"+v);S.settings.pinLen=v.length;delete S.settings.pin;save();document.getElementById("pin1").value="";
+  m.textContent="Şifre kaydedildi ✓ (cihazda yalnızca özeti saklanır)";m.style.color="var(--ok)";
 }
 
 /* ---------- AYARLAR ---------- */
@@ -2046,7 +2260,7 @@ function viewSettings(){
     ${card("alert","Yardım · SOS","Butona basınca kime haber gitsin",`<div class="chips">${helpChips}</div>`)}
     ${card("eye","Erişilebilirlik","Görünüm, ses ve uyarılar",`
       <div class="field"><label>Yazı boyutu</label><div class="seg2"><button aria-pressed="${sz==='normal'}" onclick="setSize('normal')">Normal</button><button aria-pressed="${sz==='big'}" onclick="setSize('big')">Büyük</button><button aria-pressed="${sz==='xl'}" onclick="setSize('xl')">Çok büyük</button></div></div>
-      ${tog("contrast","Yüksek kontrast","")}${tog("readAloud","Sesli okuma","Dokunulan adları, adımları ve taramada seçenekleri okur")}${tog("flash","Görsel ve titreşimli uyarı","İşitme engelliler için: uyarılarda ekran yanıp söner")}${tog("calmBtn","Sakinleş butonu","Ana ekranda nefes egzersizi")}${tog("seeBtn","Ne görüyorum butonu","Kamera nesneyi, yazıyı ve rengi sesli söyler")}
+      ${tog("contrast","Yüksek kontrast","")}${tog("readAloud","Sesli okuma","Dokunulan adları, adımları ve taramada seçenekleri okur")}${tog("flash","Görsel ve titreşimli uyarı","İşitme engelliler için: uyarılarda ekran yanıp söner")}${tog("calmBtn","Sakinleş butonu","Ana ekranda nefes egzersizi")}${tog("autoSpeak","Otomatik sesli anlatım","Hatırlatma, ilaç, yardım gibi ekranlar kendiliğinden konuşur (görme profilinde açık). Kapalıyken her ekranda “Dinle” düğmesi vardır")}${tog("seeBtn","Ne görüyorum butonu","Kamera nesneyi, yazıyı ve rengi sesli söyler")}
       <div class="toggle"><b>Sesle söyle butonu<small>“Anneyi ara”, “YouTube aç”, “İlacımı aldım”, “Yardım” gibi komutlar ve sesli arama</small></b><button class="sw" aria-pressed="${!!S.voice}" onclick="S.voice=!S.voice;save();renderParent()" aria-label="Sesle söyle butonu"></button></div>
       <button class="btn ghost" onclick="cue();toast('Örnek uyarı')">Görsel uyarıyı dene</button>`)}
     ${card("scan","Tarama (switch) erişimi","Dokunmakta zorlananlar için",`
@@ -2059,7 +2273,7 @@ function viewSettings(){
       <p class="hint">ARASAAC, dünyada en yaygın kullanılan ücretsiz AAC sembol kütüphanelerinden biridir ve Türkçe destekler. Görseller ilk açılışta internetten yüklenir; bağlantı yoksa emoji gösterilir.</p>
       <p class="hint">${ARA_CREDIT}. Can ücretsiz ve ticari olmayan bir projedir.</p>`)}
     ${card("mic","İzinler","Mikrofon ve kamera",`<div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("mic")}</span><div class="meta"><b>Mikrofon</b></div><span class="pill" id="permMic">bilinmiyor</span></div><div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("video")}</span><div class="meta"><b>Kamera</b></div><span class="pill" id="permCam">bilinmiyor</span></div><button class="btn ghost" onclick="askPerms()">İzinleri test et</button>`)}
-    ${card("lock","Güvenlik","Panel şifresi (kullanıcı bilmemeli)",`<div class="field"><label for="pin1">4 haneli şifre</label><input id="pin1" type="password" inputmode="numeric" maxlength="4" value="${esc(S.settings.pin)}" placeholder="••••"></div><button class="btn" onclick="savePin()">Şifreyi kaydet</button><p class="hint" id="pinMsg">Varsayılan şifre 1234. Değiştirmenizi öneririz.</p>`)}
+    ${card("lock","Güvenlik",syncRole()==="parent"?"Bağlı cihazlarda ebeveyn onayı + yönetim kodu":"Panel şifresi (kullanıcı bilmemeli)",`${syncRole()?`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Ailenize bağlı cihazlarda ayarlar <b>ebeveyn telefonundan onayla</b> açılır. İnternet yokken kullanmak için 6 haneli bir <b>yönetim kodu</b> belirleyin; 5 yanlış denemede giriş kilitlenir ve size bildirilir.</p>`:""}<div class="field"><label for="pin1">${syncRole()?"Yönetim kodu (6 rakam önerilir)":"Panel şifresi (4 ya da 6 rakam)"}</label><input id="pin1" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password"></div><button class="btn" onclick="savePinNew()">Kaydet</button><p class="hint" id="pinMsg">${S.settings.pinHash?"Şifre belirlenmiş (yalnızca özeti saklanır).":"Varsayılan şifre 1234 — mutlaka değiştirin."}</p>`)}
     ${card("gear","Görünüm ve veri","",`<div class="btnrow"><button class="btn ghost" onclick="toggleTheme()">Koyu / açık tema</button><button class="btn ghost" onclick="if(confirmReset())resetAll()">Örnek veriye dön</button></div>`)}`;
 }
 function tog(k,l,d){return `<div class="toggle"><b>${l}${d?`<small>${d}</small>`:""}</b><button class="sw" aria-pressed="${!!S.settings[k]}" onclick="S.settings['${k}']=!S.settings['${k}'];save();renderParent()" aria-label="${l}"></button></div>`;}
@@ -2162,9 +2376,9 @@ function saveModal(){if(onSave&&onSave()===false)return;closeModal();}
 
 
 /* ================= AİLE HESABI VE EŞİTLEME (Faz C) ================= */
-const SYNC_KEYS=["onboarded","profiles","userName","userPhoto","voice","settings","contacts","apps","routine","helpTo","aacCustom","about","guide","limits","bonus","pending","paused","pendingReminder","childMsg","usage","opens","week","stats","prefs","activity","notifs","meds","medLog","medMiss","seizures","seizurePlan","feedback","consent","records","hp","htimeline"];
+const SYNC_KEYS=["onboarded","profiles","userName","userPhoto","voice","settings","contacts","apps","routine","helpTo","aacCustom","about","guide","limits","bonus","pending","paused","pendingReminder","childMsg","usage","opens","week","stats","prefs","activity","notifs","meds","medLog","medMiss","seizures","seizurePlan","feedback","consent","records","hp","htimeline","canTime"];
 const HEALTH_KEYS=["meds","medLog","medMiss","seizures","seizurePlan","about","records","hp","htimeline"];
-const ALERT_TYPES=["sos","need","medmiss","request","seizure"];
+const ALERT_TYPES=["sos","need","medmiss","request","seizure","unlock","security"];
 const MERGE={
   notifs:(a,b)=>{const m=new Map();[...(b||[]),...(a||[])].forEach(n=>{const o=m.get(n.id);if(!o)m.set(n.id,Object.assign({},n));else{o.read=!!(o.read||n.read);if(n.req&&(!o.req||o.req.status==="pending"))o.req=n.req;}});return [...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,60);},
   activity:(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set((x.ts||0)+"|"+x.t+"|"+x.x,x));return [...m.values()].sort((x,y)=>(x.ts||0)-(y.ts||0)).slice(-40);},
@@ -2198,10 +2412,11 @@ function syncAlerts(news){
   if(syncRole()!=="parent")return;
   const imp=news.filter(n=>ALERT_TYPES.includes(n.type)&&!n.read&&(Date.now()-(n.ts||0))<6*3600e3);
   if(!imp.length)return;
-  const n=imp[0];toast(`${n.title}: ${n.text}`);
+  const n=imp[0];if(n.type!=="unlock")toast(`${n.title}: ${n.text}`);
   try{navigator.vibrate&&navigator.vibrate(n.type==="sos"?[400,150,400,150,400]:[200]);}catch(e){}
   if(n.type==="sos")speakNow(n.title);
   sysNotify(imp);
+  const ul=imp.find(x=>x.type==="unlock");if(ul)setTimeout(()=>unlockAlert(ul),300);
 }
 function sysNotify(list){
   if(!("Notification"in window)||Notification.permission!=="granted")return;
@@ -2210,7 +2425,7 @@ function sysNotify(list){
 }
 function syncLoad(d){
   SYNC_APPLYING=true;
-  try{for(const k of Object.keys(d||{})){if(k==="_family"){FAMILY=d[k];continue;}syncApply(k,d[k]);}}finally{SYNC_APPLYING=false;}
+  try{for(const k of Object.keys(d||{})){if(k==="_family"){FAMILY=d[k];continue;}if(k.startsWith("st:")){DEVSTAT[k]=d[k];continue;}syncApply(k,d[k]);}}finally{SYNC_APPLYING=false;}
   saveLast();save();syncRerender();
 }
 function syncRerender(){
@@ -2225,10 +2440,11 @@ function syncBadge(){if(!syncRole())return "";const m={online:["ok","Eşitlendi"
 function syncInit(){
   if(!window.CanSync)return;
   CanSync.on("status",st=>{SYNC_STATUS=st;document.querySelectorAll("[data-sync-pill]").forEach(p=>p.outerHTML=syncBadge());});
-  CanSync.on("doc",(k,v)=>{SYNC_APPLYING=true;try{syncApply(k,v);}finally{SYNC_APPLYING=false;}saveLast();try{localStorage.setItem("can1",JSON.stringify(S));}catch(e){}syncSchedule();syncRerender();});
+  CanSync.on("doc",(k,v)=>{if(k.startsWith("st:")){DEVSTAT[k]=v;if(!document.getElementById("parent").hidden&&TAB==="ozet")syncRerender();return;}SYNC_APPLYING=true;try{syncApply(k,v);}finally{SYNC_APPLYING=false;}saveLast();try{localStorage.setItem("can1",JSON.stringify(S));}catch(e){}syncSchedule();syncRerender();});
   CanSync.on("family",f=>{FAMILY=f;if(!document.getElementById("parent").hidden&&TAB==="ayar")syncRerender();});
   CanSync.on("resync",d=>syncLoad(d));
-  CanSync.start().then(d=>{if(d){SYNC_ON=true;syncLoad(d);syncFlush();if(syncRole()==="parent"&&document.getElementById("parent").hidden&&S.onboarded)openParent();}}).catch(e=>{if(syncRole()){SYNC_ON=true;toast(e.message);}});
+  CanSync.start().then(async d=>{if(d){SYNC_ON=true;syncLoad(d);syncFlush();startStatus();if(syncRole()==="parent"&&document.getElementById("parent").hidden&&S.onboarded)openParent();}else if(syncRole()==="parent"&&await pendingInvite()){startStatus();renderParentOrOpen();}}).catch(e=>{if(syncRole()){SYNC_ON=true;toast(e.message);}});
+  handleDeepLink();applyWake();
 }
 async function syncEnable(fresh){
   // fresh: bulut verisi bu cihazdakinin yerine geçer (yeni telefonda giriş, aileye katılma)
@@ -2250,7 +2466,9 @@ function viewAccount(){
     <p class="hint">Hesap isteğe bağlıdır; açmazsanız Can yalnızca bu cihazda çalışır.</p>`);
   if(role==="device")return card("cloud","Aile hesabı",`Bu cihaz “${esc(st.name||"Ailem")}” ailesine bağlı`,`
     <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("tablet")}</span><div class="meta"><b>Bu tablet</b><small>Değişiklikler ebeveyn telefonlarıyla anında eşitlenir</small></div>${syncBadge()}</div>
-    <button class="btn ghost" onclick="if(confirmReset())accountLogout()">Bu tabletin bağlantısını kaldır</button>`);
+    <div class="field"><label for="dn">Bu cihazın adı</label><input id="dn" type="text" value="${esc(localStorage.getItem("can-devname")||poss(S.userName)+" tableti")}" onchange="localStorage.setItem('can-devname',this.value.trim());pushStatus(true)"></div>
+    <button class="btn" onclick="openKiosk()">${ic("lock")}Cihazı yalnızca Can'a kilitle</button>
+    <button class="btn ghost" onclick="if(confirmReset())accountLogout()">Bu cihazın bağlantısını kaldır</button>`);
   if(!st.familyId)return card("cloud","Aile hesabı",esc(st.email||""),`
     <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Giriş yaptınız. Yeni bir aile oluşturun ya da eşinizin telefonundan aldığınız kodla mevcut aileye katılın.</p>
     <div class="btnrow"><button class="btn" onclick="accountCreateFamily()">Aile oluştur</button><button class="btn ghost" onclick="openJoin()">Kodla aileye katıl</button></div>
@@ -2259,7 +2477,8 @@ function viewAccount(){
   const perm=("Notification"in window)?Notification.permission:"unsupported";
   return card("cloud","Aile hesabı",`${esc(st.name||"Ailem")} · ${esc(st.email||"")}`,`
     <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("cloud")}</span><div class="meta"><b>Eşitleme</b><small>Bulut: AWS Avrupa (Stockholm)</small></div>${syncBadge()}</div>
-    <div class="btnrow"><button class="btn" onclick="openPairing('tablet')">${ic("tablet")}Tablet bağla</button><button class="btn ghost" onclick="openPairing('parent')">${ic("users")}Eşimi ekle</button></div>
+    <div class="btnrow"><button class="btn" onclick="openPairing('tablet')">${ic("tablet")}Tablet / telefon bağla</button><button class="btn ghost" onclick="openPairing('parent')">${ic("users")}Ebeveyn davet et</button></div>
+    <div class="btnrow"><button class="btn ghost" onclick="openMembers()">${ic("users")}Aile üyeleri ve cihazlar</button><button class="btn ghost" onclick="openKiosk()">${ic("lock")}Cihazı kilitle</button></div>
     <div class="sec-title" style="margin-top:4px">Bağlı tabletler</div>${devs}
     ${perm!=="unsupported"?`<div class="toggle"><b>Bu cihazda bildirim<small>${perm==="granted"?"Açık: SOS ve istekler bildirim olarak görünür":perm==="denied"?"Tarayıcı ayarlarından izin verin":"SOS ve istekleri bildirim olarak göster"}</small></b><button class="sw" aria-pressed="${perm==="granted"}" aria-label="Bildirim izni" ${perm==="granted"?"disabled":""} onclick="askNotify()"></button></div>`:""}
     <div class="toggle"><b>Sağlık verilerini de eşitle<small>İlaçlar, nöbet günlüğü, Beni tanı kartı — açık rıza gerekir</small></b><button class="sw" aria-pressed="${!!(S.consent&&S.consent.health)}" aria-label="Sağlık verilerini eşitle" onclick="toggleHealthConsent()"></button></div>
@@ -2321,19 +2540,23 @@ function renderParentOrOpen(){S.onboarded=true;if(document.getElementById("paren
 async function accountAfterLogin(isNew){
   const st=CanSync.state();
   if(!st.familyId){
+    if(await pendingInvite()){startStatus();renderParentOrOpen();return;}
     if(isNew){await accountCreateFamily(AUTH_TMP.name,AUTH_TMP.health);return;}
     renderParentOrOpen();toast("Giriş yapıldı. Aile oluşturun ya da kodla katılın.");return;
   }
-  try{await syncEnable(true);toast(`${st.name||"Aile"} verisi bu cihaza geldi`);}catch(e){toast(e.message);}
+  try{await syncEnable(true);startStatus();toast(`${st.name||"Aile"} verisi bu cihaza geldi`);}catch(e){toast(e.message);}
   renderParentOrOpen();
 }
 async function accountCreateFamily(name,health){
   try{
     S.consent={cloud:true,health:!!health,at:new Date().toISOString()};
+    // Gerçek aile: tasarım örneği verilerini temizle (kişiler, uygulamalar, rutin ve ayarlar şablon olarak kalır)
+    Object.assign(S,{notifs:[],activity:[],usage:{},opens:{},week:[],bonus:{},pending:{},childMsg:null,seizures:[],medLog:{},medMiss:{},meds:[],records:[],htimeline:[],canTime:{},feedback:{tasks:{},ease:0,note:"",who:""},stats:{calls:0,sos:0,ok:0,routineWeek:0,talk:0}});
+    S.routine.forEach(r=>r.done=false);
     await CanSync.createFamily(name||((S.userName||"")+" ailesi"));
     SYNC_LAST={};saveLast();SYNC_ON=true;S.onboarded=true;save();await syncFlush();
     CanSync.family().then(f=>{FAMILY=f;if(TAB==="ayar")syncRerender();}).catch(()=>{});
-    toast("Aile hesabı hazır — şimdi tableti bağlayabilirsiniz");
+    startStatus();toast("Aile hesabı hazır — şimdi tableti bağlayabilirsiniz");
   }catch(e){toast(e.message);}
   renderParentOrOpen();
 }
@@ -2345,16 +2568,20 @@ function openJoin(){
 function openClaim(){
   openModal("Bu tableti aileye bağla",`<p class="hint" style="font-size:14px;color:var(--ink-2)">Ebeveyn telefonunda Can'ı açın: Ayarlar → Aile hesabı → <b>Tablet bağla</b>. Çıkan 8 haneli kodu buraya yazın.</p>
     <div class="field"><label for="c_c">Kod</label><input id="c_c" type="text" autocapitalize="characters" maxlength="9" placeholder="ABCD-2345" style="font-size:24px;letter-spacing:.2em;text-align:center;text-transform:uppercase"></div>
-    <div class="field"><label for="c_n">Tablete bir ad verin</label><input id="c_n" type="text" value="${esc((S.userName||"")+"'in tableti")}"></div>
+    ${"BarcodeDetector"in window?`<button type="button" class="btn ghost" onclick="const n=document.getElementById('c_n').value;closeModal();scanQR(v=>{openClaim();document.getElementById('c_c').value=codeFrom(v);document.getElementById('c_n').value=n;})">${ic("camera")}QR kodu okut</button>`:""}
+    <div class="field"><label for="c_n">Tablete bir ad verin</label><input id="c_n" type="text" value="${esc(poss(S.userName)+" tableti")}"></div>
     <p class="hint">Bu tabletteki örnek veriler ailenizin verisiyle değiştirilir. Tablet bağlı olduğunu her zaman açıkça gösterir; gizli izleme yapılmaz.</p>${ERRP}`,
     ()=>{const c=document.getElementById("c_c").value,n=document.getElementById("c_n").value.trim();modalBusy(true,"Bağlanıyor…");
-      CanSync.claim(c,n).then(d=>{closeModal();syncMarkClean();SYNC_ON=true;if(d)syncLoad(d);syncFlush();document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;renderHome();toast("Tablet aileye bağlandı");}).catch(err=>{modalBusy(false,"Bağla");modalErr(err.message);});return false;},"Bağla");
+      CanSync.claim(c,n).then(d=>{try{localStorage.setItem("can-devname",n||poss(S.userName)+" tableti");}catch(e){}closeModal();syncMarkClean();SYNC_ON=true;if(d)syncLoad(d);syncFlush();document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;renderHome();toast("Tablet aileye bağlandı");}).catch(err=>{modalBusy(false,"Bağla");modalErr(err.message);});return false;},"Bağla");
 }
 function openPairing(kind){
   openModal(kind==="tablet"?"Tablet bağla":"Eşimi ekle",`<div style="text-align:center"><p class="hint" style="font-size:14px;color:var(--ink-2)">${kind==="tablet"?"Tablette Can'ı açın → <b>Bu tableti aileme bağla</b> (ilk ekranda ya da Ebeveyn → Ayarlar'da) ve bu kodu yazın.":"Eşiniz kendi telefonunda Can'ı açsın, <b>Ebeveyn olarak giriş yap</b> ile kendi e-postasıyla hesap açsın, sonra <b>Kodla aileye katıl</b>'a bu kodu yazsın."}</p>
-    <div id="pcode" style="font:900 40px var(--fh);letter-spacing:.12em;margin:14px 0;font-variant-numeric:tabular-nums">· · · ·</div><p class="hint" id="pexp">Kod hazırlanıyor…</p></div>${ERRP}`,null,null);
+    <div id="pcode" style="font:900 40px var(--fh);letter-spacing:.12em;margin:14px 0;font-variant-numeric:tabular-nums">· · · ·</div><p class="hint" id="pexp">Kod hazırlanıyor…</p><div class="pqr" id="pqr" aria-label="QR kod" hidden></div><div class="btnrow" id="plink" hidden style="justify-content:center;margin-top:10px"></div></div>${ERRP}`,null,null);
   const before=((FAMILY&&FAMILY.devices)||[]).length;
   CanSync.startPairing().then(r=>{const el=document.getElementById("pcode");if(!el)return;el.textContent=r.code.slice(0,4)+"-"+r.code.slice(4);
+    const link=inviteLink(kind==="tablet"?"tablet":"davet",r.code);
+    qrSvg(link).then(svg=>{const q=document.getElementById("pqr");if(q&&svg){q.innerHTML=svg;q.hidden=false;}});
+    const pl=document.getElementById("plink");if(pl){pl.hidden=false;pl.innerHTML=`<button class="btn" onclick='shareText("Can daveti",${JSON.stringify((kind==="tablet"?"Tableti Can ailemize bağlamak için bu bağlantıyı tablette açın: ":"Can ailemize katılmak için bu bağlantıyı açın ve kendi e-postanla hesap oluştur: ")+link).replace(/'/g,"&#39;")})'>${ic("share")}Bağlantıyı gönder</button>`;}
     const tick=()=>{const x=Math.max(0,Math.round((r.expiresAt-Date.now())/1000)),e=document.getElementById("pexp");if(!e){clearInterval(PAIR_T);return;}e.textContent=x?`Kod ${Math.floor(x/60)}:${String(x%60).padStart(2,"0")} dakika geçerli · tek kullanımlık`:"Kodun süresi doldu. Pencereyi kapatıp yeni kod alın.";
       if(x&&x%4===0&&kind==="tablet")CanSync.family().then(f=>{if(f&&(f.devices||[]).length>before){FAMILY=f;closeModal();toast("Tablet bağlandı ✓");renderParent();}}).catch(()=>{});
       if(!x)clearInterval(PAIR_T);};

@@ -513,6 +513,15 @@ const CanSync = {
     const d = check(r);
     cfg.members = (d && d.members) || [];
     known.add('_family');
+    // kurucu ebeveyni ebeveyn listesine yaz (e-posta + sahip kimliği)
+    try {
+      await client.models.Doc.update({
+        familyId,
+        key: '_family',
+        data: JSON.stringify({ name: cfg.name, createdAt: Date.now(), devices: [], parents: [{ owner: cfg.members[0] || '', email: cfg.email || '', at: Date.now(), founder: true }] }),
+        by: cfg.deviceId,
+      });
+    } catch {}
     check(await client.models.MyFamily.create({ familyId, name: cfg.name }));
     cfg.role = 'parent';
     saveCfg();
@@ -579,6 +588,23 @@ const CanSync = {
     cfg.role = 'parent';
     saveCfg();
     return connect();
+  },
+
+  async removeParent(owner: string) {
+    check(await client.mutations.removeParent({ familyId: cfg.familyId, owner }));
+  },
+  async unlockRequest(deviceName: string) {
+    return parse(check(await client.mutations.unlockRequest({ familyId: cfg.familyId, deviceName })));
+  },
+  async unlockDecide(code: string, approve: boolean) {
+    return parse(check(await client.mutations.unlockDecide({ familyId: cfg.familyId, code, approve })));
+  },
+  async unlockStatus(code: string) {
+    return parse(check(await client.mutations.unlockStatus({ familyId: cfg.familyId, code })));
+  },
+  async me() {
+    const u = await currentUser();
+    return u ? { userId: u.userId, username: u.username } : null;
   },
 
   async removeDevice(user: string) {
