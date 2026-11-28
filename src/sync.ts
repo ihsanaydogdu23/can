@@ -34,6 +34,10 @@ let cfg: Cfg = loadCfg();
 let status: 'off' | 'connecting' | 'online' | 'offline' | 'error' = 'off';
 const listeners: Record<string, Listener[]> = {};
 const known = new Set<string>(); // sunucuda var olan anahtarlar
+const seen: Record<string, string> = {}; // anahtar → bildiğimiz son updatedAt (kaçan değişiklikleri yakalamak için)
+let recTimer: any = null;
+let recBusy = false;
+let closing = false; // aile silinirken/çıkış yapılırken yeni yazma yapılmaz
 const raw: Record<string, any> = {}; // son alınan ham değerler (fotoğraf bekleyenler için)
 let media: Record<string, string> = loadMedia();
 let subs: any[] = [];
@@ -165,19 +169,41 @@ function parse(d: any) {
 }
 
 /* ---------- Doc işlemleri ---------- */
+/** Güncel üye listesi (tablet/ebeveyn eklenince sunucuda değişir; yeni kayıtlar bu listeyle açılır). */
+async function refreshMembers(): Promise<boolean> {
+  try {
+    const r = await client.models.Doc.get({ familyId: cfg.familyId, key: '_family' });
+    if (r.data && r.data.members && r.data.members.length) {
+      cfg.members = r.data.members;
+      saveCfg();
+      return true;
+    }
+  } catch {}
+  return false; // aile silinmiş ya da bu cihaz artık üye değil
+}
 async function writeDoc(key: string, value: any) {
   if (!cfg.familyId) return;
   const input = { familyId: cfg.familyId, key, data: JSON.stringify(value), by: cfg.deviceId };
+  const mark = (r: any) => {
+    if (r && r.data && r.data.updatedAt) seen[key] = r.data.updatedAt;
+  };
   if (known.has(key)) {
     const r = await client.models.Doc.update(input);
-    if (!r.errors) return;
+    if (!r.errors) return mark(r);
     // kayıt silinmiş olabilir → oluşturmayı dene
   }
+  if (!(await refreshMembers())) {
+    // Aile silinmiş ya da bu cihaz aileden çıkarılmış: yeni kayıt açma.
+    throw new Error('Bu cihaz artık aileye bağlı değil.');
+  }
+  if (!cfg.role || closing) return;
   const r2 = await client.models.Doc.create({ ...input, members: cfg.members });
   if (r2.errors) {
     // başka cihaz aynı anda oluşturmuş olabilir → güncelle
-    check(await client.models.Doc.update(input));
-  }
+    const r3 = await client.models.Doc.update(input);
+    check(r3);
+    mark(r3);
+  } else mark(r2);
   known.add(key);
 }
 async function pushMedia(hashes: string[]) {
@@ -221,6 +247,10 @@ function refreshMediaUsers() {
 function onRemote(item: any) {
   if (!item || item.familyId !== cfg.familyId) return;
   known.add(item.key);
+  if (item.updatedAt) {
+    if (seen[item.key] && item.updatedAt <= seen[item.key]) return; // zaten işlendi
+    seen[item.key] = item.updatedAt;
+  }
   const d = parse(item.data);
   if (item.key.startsWith('m:')) {
     if (d && d.d && !media[item.key.slice(2)]) {
@@ -254,6 +284,7 @@ async function listAll(): Promise<any[]> {
 }
 
 function unsubscribe() {
+  clearInterval(recTimer);
   subs.forEach((s) => {
     try {
       s.unsubscribe();
@@ -279,6 +310,48 @@ function subscribe() {
     );
   on(client.models.Doc.onCreate({ filter }));
   on(client.models.Doc.onUpdate({ filter }));
+  // Abonelik kurulurken kaçmış olabilecek değişiklikleri yakala; sonra düzenli uzlaştır.
+  setTimeout(reconcile, 3000);
+  clearInterval(recTimer);
+  recTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') reconcile();
+  }, 15000);
+}
+
+/** Hafif uzlaştırma: yalnızca anahtar + updatedAt çekilir; değişen kayıtlar tek tek alınır. */
+async function reconcile() {
+  if (!cfg.familyId || !cfg.role || recBusy) return;
+  recBusy = true;
+  try {
+    const metas: any[] = [];
+    let nextToken: string | null | undefined;
+    do {
+      const r = await client.models.Doc.list({
+        familyId: cfg.familyId,
+        limit: 500,
+        nextToken,
+        selectionSet: ['familyId', 'key', 'updatedAt', 'by'],
+      });
+      check(r);
+      metas.push(...(r.data || []));
+      nextToken = r.nextToken;
+    } while (nextToken);
+    for (const m of metas) {
+      known.add(m.key);
+      if (seen[m.key] && m.updatedAt <= seen[m.key]) continue;
+      if (m.key.startsWith('m:') && media[m.key.slice(2)]) {
+        seen[m.key] = m.updatedAt;
+        continue;
+      }
+      const r = await client.models.Doc.get({ familyId: cfg.familyId, key: m.key });
+      if (r.data) onRemote(r.data);
+    }
+    if (status !== 'online') setStatus('online');
+  } catch {
+    setStatus(navigator.onLine ? 'error' : 'offline');
+  } finally {
+    recBusy = false;
+  }
 }
 
 /** Tüm aile verisini çeker; { key: değer } döndürür (fotoğraflar çözülmüş). */
@@ -287,6 +360,7 @@ async function pull(): Promise<Record<string, any>> {
   const items = await listAll();
   for (const it of items) {
     known.add(it.key);
+    if (it.updatedAt) seen[it.key] = it.updatedAt;
     if (it.key.startsWith('m:')) {
       const d = parse(it.data);
       if (d && d.d) media[it.key.slice(2)] = d.d;
@@ -449,7 +523,7 @@ const CanSync = {
 
   /** Bir bölümü gönderir (fotoğrafları ayırarak). */
   async push(key: string, value: any) {
-    if (!cfg.familyId || !cfg.role) return;
+    if (!cfg.familyId || !cfg.role || closing) return;
     const hashes: string[] = [];
     const packed = pack(value, hashes);
     try {
@@ -513,8 +587,15 @@ const CanSync = {
 
   /** Ailenin bulut verisini tamamen siler; isterse ebeveyn hesabını da. */
   async deleteFamily(alsoAccount: boolean) {
-    check(await client.mutations.deleteFamily({ familyId: cfg.familyId }));
+    closing = true;
     unsubscribe();
+    try {
+      check(await client.mutations.deleteFamily({ familyId: cfg.familyId }));
+    } catch (e) {
+      closing = false;
+      subscribe();
+      throw e;
+    }
     if (alsoAccount) {
       try {
         await deleteUser();
@@ -527,10 +608,14 @@ const CanSync = {
     cfg = { deviceId: cfg.deviceId };
     saveCfg();
     known.clear();
+    closing = false;
     setStatus('off');
   },
 
+  reconcile,
+
   async logout() {
+    closing = true;
     unsubscribe();
     try {
       await signOut();
@@ -538,6 +623,7 @@ const CanSync = {
     cfg = { deviceId: cfg.deviceId };
     saveCfg();
     known.clear();
+    closing = false;
     setStatus('off');
   },
 };
@@ -547,5 +633,8 @@ window.addEventListener('online', () => {
   if (cfg.familyId && cfg.role) connect().then((d) => d && emit('resync', d)).catch(() => {});
 });
 window.addEventListener('offline', () => cfg.role && setStatus('offline'));
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') reconcile();
+});
 emit('ready');
 window.dispatchEvent(new Event('cansync-ready'));

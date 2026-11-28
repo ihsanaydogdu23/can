@@ -25,6 +25,12 @@ tables['Doc'].grantReadWriteData(fn);
 tables['Pairing'].grantReadWriteData(fn);
 tables['MyFamily'].grantReadWriteData(fn);
 
+// Süresi dolan eşleştirme kodları DynamoDB TTL ile kendiliğinden silinir.
+backend.data.resources.cfnResources.amplifyDynamoDbTables['Pairing'].timeToLiveAttribute = {
+  attributeName: 'ttl',
+  enabled: true,
+};
+
 // Ailelere uygun şifre kuralı: en az 8 karakter, harf + rakam (sembol/büyük harf zorunlu değil).
 const { cfnUserPool } = backend.auth.resources.cfnResources;
 cfnUserPool.policies = {
@@ -39,7 +45,12 @@ cfnUserPool.policies = {
 };
 fn.addToRolePolicy(
   new PolicyStatement({
-    actions: ['cognito-idp:AdminCreateUser', 'cognito-idp:AdminSetUserPassword', 'cognito-idp:AdminDeleteUser'],
+    actions: [
+      'cognito-idp:AdminCreateUser',
+      'cognito-idp:AdminSetUserPassword',
+      'cognito-idp:AdminDeleteUser',
+      'cognito-idp:AdminUserGlobalSignOut',
+    ],
     resources: [userPool.userPoolArn],
   }),
 );

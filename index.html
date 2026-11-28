@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Can — her engel türüne uyum sağlayan aile uygulaması (tasarım örneği)"><meta name="robots" content="noindex"><meta name="theme-color" content="#0F766E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Can"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><style>html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Can — her engel türüne uyum sağlayan aile uygulaması (tasarım örneği)"><meta name="robots" content="noindex"><meta name="theme-color" content="#0F766E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Can"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><script type="module" src="sync.js"></script><style>html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Can</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
@@ -630,6 +630,8 @@ const P={
   activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   scan:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
   clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  chat2:'<path d="M4 18l1.3-3.6A7.5 7.5 0 1 1 8 18.8z"/>',
+  cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/>',
   photo2:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5"/>'
 };
 const ic=(n,cls="")=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
@@ -737,6 +739,7 @@ const DEFAULT={
   medLog:seedMedLog(), medMiss:{},
   seizures:seedSeizures(), seizurePlan:{callAfter:5,rescue:""},
   feedback:{tasks:{},ease:0,note:"",who:""},
+  consent:{cloud:false,health:false,at:""},
   about:{birth:"",comm:"Konuşarak, kısa cümlelerle",calm:"Sevdiği müzikler, sessiz bir oda, annesinin sesi",triggers:"Yüksek ses, kalabalık, ani değişiklikler",loves:"Müzik videoları, renkli resimler, ablası",meds:"Örnek: Her sabah 10:00'da ilaç",allergy:"Bilinen alerji yok (örnek)",health:"",blood:"",doctor:""},
   guide:{done:{},mentor:false,care:""},
   limits:{daily:180,app:{yt:60,wa:0,mz:90,ft:0},bedtime:{on:false,from:"21:30",to:"07:30"},requests:true},
@@ -774,7 +777,7 @@ function load(){
   (o.apps||[]).forEach(a=>{if(!a.url&&AU[a.id])a.url=AU[a.id];});
   return o;
 }
-function save(){try{localStorage.setItem("can1",JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem("can1",JSON.stringify(S));}catch(e){}if(typeof syncSchedule==="function")syncSchedule();}
 const uid=()=>"x"+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toLocaleUpperCase("tr-TR");
@@ -836,8 +839,8 @@ document.addEventListener("keydown",e=>{
 
 function toast(t){const h=document.getElementById("toastHost");h.innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(toast._t);toast._t=setTimeout(()=>h.innerHTML="",2600);}
 function cue(){if(!S.settings.flash)return;const f=document.getElementById("flashHost");f.innerHTML='<div class="flash"></div>';setTimeout(()=>f.innerHTML="",1500);try{navigator.vibrate&&navigator.vibrate([220,120,220,120,220]);}catch(e){}}
-function notify(type,title,text,extra){if(type!=="sos"&&S.prefs[type]===false)return;S.notifs.unshift(Object.assign({id:uid(),type,title,text,time:nowHM(),read:false},extra||{}));S.notifs=S.notifs.slice(0,60);}
-function logAct(e,x){S.activity.push({t:nowHM(),e,x});S.activity=S.activity.slice(-40);}
+function notify(type,title,text,extra){if(type!=="sos"&&S.prefs[type]===false)return;S.notifs.unshift(Object.assign({id:uid(),type,title,text,time:nowHM(),read:false,ts:Date.now()},extra||{}));S.notifs=S.notifs.slice(0,60);}
+function logAct(e,x){S.activity.push({t:nowHM(),e,x,ts:Date.now()});S.activity=S.activity.slice(-40);}
 const contactName=id=>(S.contacts.find(c=>c.id===id)||{}).name;
 const appName=id=>(S.apps.find(a=>a.id===id)||{}).name||"Uygulama";
 let BAT=null;
@@ -855,7 +858,9 @@ function renderOnboarding(){
   if(OB.step===0){
     body=`<div class="hello">${brand(112)}<div class="tag">Her can değerli</div><h1>Can'a hoş geldiniz</h1>
       <p class="lead">Can, her engel türüne kendini uyarlayan bir aile uygulaması: iletişim, güvenlik, günlük rutin ve aileye rehberlik. Kurulum 1 dakika sürer.</p></div>
-      <div class="actions"><button class="btn" onclick="OB.step=1;renderOnboarding()">Kuruluma başla</button></div>`;
+      <div class="actions" style="flex-direction:column"><button class="btn" onclick="OB.step=1;renderOnboarding()">Kuruluma başla</button>
+        <button class="btn ghost" onclick="openClaim()">${ic("tablet")}Bu tableti aileme bağla (kodla)</button>
+        <button class="btn ghost" onclick="openLogin()">${ic("user")}Ebeveyn olarak giriş yap</button></div>`;
   }else if(OB.step===1){
     body=`<div><div class="tag">Adım 1 / 3</div><h1 style="margin-top:6px">Can'ı kimin için kuruyoruz?</h1><p class="lead" style="margin-top:8px">Ekranda bu adla selamlanacak.</p></div>
       <div class="field"><label for="obn">Adı</label><input id="obn" type="text" value="${esc(OB.name)}" placeholder="Örn. Elif" oninput="OB.name=this.value"></div>
@@ -1013,6 +1018,8 @@ function calmHelp(){clearInterval(calmT);notify("need","Destek istiyor",`${S.use
 let stream=null,rec=null,SZT=null;
 function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}clearInterval(calmT);clearInterval(SZT);SEE.img=null;}
 function closeOv(){stopMedia();ov("");}
+function telOf(p){const d=String(p||"").replace(/[^\d+]/g,"");return d.length>=7?d:"";}
+function waOf(p){let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="90"+d.slice(1);else if(d.length===10&&d.startsWith("5"))d="90"+d;return d;}
 async function call(id,type){
   const c=S.contacts.find(x=>x.id===id);if(!c)return;speak(c.name);
   S.stats.calls++;logAct("📞",`${c.name}'yi ${type==='video'?'görüntülü ':''}aradı`);notify("call","Arama",`${S.userName} ${c.name}'yi ${type==='video'?'görüntülü ':''}aradı.`);save();
@@ -1020,7 +1027,7 @@ async function call(id,type){
     <div class="big-av pulse" style="background:${c.color}">${avatarInner(c)}</div>
     <h2>${esc(c.name)}</h2><p>${type==='video'?'Görüntülü aranıyor…':'Aranıyor…'}</p>
     <button class="end" onclick="closeOv()" aria-label="Aramayı kapat"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(135deg)">${P.phone}</svg></button>
-    <div style="position:absolute;bottom:22px;color:#9fb8bd;font-size:13px">(örnek arama)</div></div>`);
+    ${c.phone?`<div class="row2">${telOf(c.phone)?`<a class="obtn-main" href="tel:${telOf(c.phone)}">${ic("phone")}Telefonla ara</a>`:""}<a class="obtn-ok" href="https://wa.me/${waOf(c.phone)}" target="_blank" rel="noopener">${ic("chat2")}WhatsApp</a></div>`:`<div style="position:absolute;bottom:22px;color:#9fb8bd;font-size:13px">(örnek arama — gerçek arama için kişiye telefon ekleyin)</div>`}</div>`);
   if(type==='video'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){try{stream=await navigator.mediaDevices.getUserMedia({video:true});const v=document.getElementById("selfcam");if(v){v.srcObject=stream;v.hidden=false;}}catch(e){}}
 }
 function openApp(n){speak(n);ov(`<div class="overlay"><div class="big-av" style="background:#0F766E">▶</div><h2>${esc(n)}</h2><p>Uygulama açılıyor… (örnek)</p><button class="end" style="background:#0F766E" onclick="closeOv()" aria-label="Geri">${ic("back")}</button></div>`);}
@@ -1281,7 +1288,7 @@ function renderParent(){
   const body=TAB==="ozet"?viewOzet():TAB==="bildirim"?viewNotifs():TAB==="saglik"?viewHealth():TAB==="sinir"?viewLimits():TAB==="rehber"?viewGuide():viewSettings();
   const u=unread();
   el.innerHTML=`<div class="pwrap">
-    <div class="pbar"><div class="who">${brand(40)}<div><h1 class="pt">${titles[TAB]}</h1><small>Can · ${esc(S.userName)}</small></div></div><button class="lock" onclick="lockParent()">${ic("lock")}Kilitle</button></div>
+    <div class="pbar"><div class="who">${brand(40)}<div><h1 class="pt">${titles[TAB]}</h1><small>Can · ${esc(S.userName)} ${syncBadge()}</small></div></div><button class="lock" onclick="lockParent()">${ic("lock")}${syncRole()==="parent"?"Çocuk ekranı":"Kilitle"}</button></div>
     <div class="pmain">${body}<p class="demo-tag">Can · tasarım örneği — kullanım süreleri ve örnek kayıtlar temsilidir; aramalar, SOS, Konuş panosu, ilaç onayları, istekler ve rutinler gerçek zamanlı kaydedilir.</p></div>
   </div>
   <nav class="tabbar" role="tablist" aria-label="Ebeveyn sekmeleri">
@@ -1559,6 +1566,7 @@ function viewSettings(){
   const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')">${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
   const sz=S.settings.size,filled=ABOUT_F.filter(([k])=>(S.about[k]||"").trim()).length;
   return `
+    ${viewAccount()}
     ${card("user","Profil","Can bu seçimlere göre ayarlanır",`<div class="plist">${prof}</div><p class="hint">Profil değişince erişilebilirlik ayarları önerilen değerlere döner; aşağıdan tek tek değiştirebilirsiniz.</p><button class="btn ghost" onclick="lockParent();S.onboarded=false;save();renderHome()">Kurulum sihirbazını yeniden aç</button>`)}
     ${card("user","Kullanıcı","Ekranda görünen ad",`<div class="field"><label for="un">Ad</label><input id="un" type="text" value="${esc(S.userName)}" oninput="S.userName=this.value;save()"></div>`)}
     ${card("id","Beni tanı kartı",`${filled}/${ABOUT_F.length} alan dolu · SOS ekranından da açılır`,`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Neyin sakinleştirdiği, neyin zorladığı, ilaçlar ve sağlık notu tek kartta. Okul, bakıcı ve hastaneyle tek dokunuşla paylaşın.</p><div class="btnrow"><button class="btn" onclick="editAbout()">Düzenle</button><button class="btn ghost" onclick="showAbout(false)">Görüntüle ve paylaş</button></div>`)}
@@ -1589,7 +1597,7 @@ function tog(k,l,d){return `<div class="toggle"><b>${l}${d?`<small>${d}</small>`
 function toggleProfile(id){S.profiles=has(id)?S.profiles.filter(x=>x!==id):[...S.profiles,id];applyProfileDefaults();save();renderParent();toast("Profil güncellendi; ayarlar önerilen değerlere döndü");}
 let resetArm=0;
 function confirmReset(){if(Date.now()-resetArm<3000)return true;resetArm=Date.now();toast("Emin misin? Sıfırlamak için tekrar dokun");return false;}
-function resetAll(){S=structuredClone(DEFAULT);save();lockParent();}
+function resetAll(){if(syncRole()){toast("Aile hesabı bağlıyken örnek veriye dönülemez. Önce Aile hesabı kartından çıkış yapın.");return;}S=structuredClone(DEFAULT);save();lockParent();}
 function toggleTheme(){const r=document.documentElement,d=isDark();r.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("can-theme",d?"light":"dark");}catch(e){}renderParent();}
 function setSize(s){S.settings.size=s;save();renderParent();}
 function savePin(){const v=(document.getElementById("pin1").value||"").replace(/\D/g,"").slice(0,4),m=document.getElementById("pinMsg");if(v.length!==4){m.textContent="Şifre 4 rakam olmalı.";m.style.color="var(--sos)";return;}S.settings.pin=v;save();m.textContent="Şifre kaydedildi ✓";m.style.color="var(--ok)";}
@@ -1673,9 +1681,229 @@ function editStep(id){
 
 /* Modal */
 let onSave=null;
-function openModal(title,bodyHTML,save_){onSave=save_;if(!document.getElementById("modalHost").innerHTML)MODALFOCUS=document.activeElement;document.getElementById("app").inert=true;document.getElementById("overlay").inert=true;setTimeout(()=>{const h=document.getElementById("mTitle");if(h)focusEl(h);},0);document.getElementById("modalHost").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle"><header><h3 id="mTitle" tabindex="-1">${esc(title)}</h3><button class="iconbtn" aria-label="Kapat" onclick="closeModal()">${ic("x")}</button></header><div class="cbody">${bodyHTML}</div><div class="foot"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="saveModal()">Kaydet</button></div></div></div>`;}
-function closeModal(){document.getElementById("modalHost").innerHTML="";onSave=null;document.getElementById("overlay").inert=false;document.getElementById("app").inert=!!document.getElementById("overlay").innerHTML;if(MODALFOCUS&&document.contains(MODALFOCUS))focusEl(MODALFOCUS);MODALFOCUS=null;}
+function openModal(title,bodyHTML,save_,okLabel){onSave=save_;if(!document.getElementById("modalHost").innerHTML)MODALFOCUS=document.activeElement;document.getElementById("app").inert=true;document.getElementById("overlay").inert=true;setTimeout(()=>{const h=document.getElementById("mTitle");if(h)focusEl(h);},0);document.getElementById("modalHost").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle"><header><h3 id="mTitle" tabindex="-1">${esc(title)}</h3><button class="iconbtn" aria-label="Kapat" onclick="closeModal()">${ic("x")}</button></header><div class="cbody">${bodyHTML}</div><div class="foot"><button class="btn ghost" onclick="closeModal()">${okLabel===null?"Kapat":"Vazgeç"}</button>${okLabel===null?"":`<button class="btn" id="mOk" onclick="saveModal()">${esc(okLabel||"Kaydet")}</button>`}</div></div></div>`;}
+function closeModal(){clearInterval(PAIR_T);document.getElementById("modalHost").innerHTML="";onSave=null;setTimeout(syncFlushRender,0);document.getElementById("overlay").inert=false;document.getElementById("app").inert=!!document.getElementById("overlay").innerHTML;if(MODALFOCUS&&document.contains(MODALFOCUS))focusEl(MODALFOCUS);MODALFOCUS=null;}
 function saveModal(){if(onSave&&onSave()===false)return;closeModal();}
+
+
+/* ================= AİLE HESABI VE EŞİTLEME (Faz C) ================= */
+const SYNC_KEYS=["onboarded","profiles","userName","voice","settings","contacts","apps","routine","helpTo","aacCustom","about","guide","limits","bonus","pending","paused","pendingReminder","childMsg","usage","opens","week","stats","prefs","activity","notifs","meds","medLog","medMiss","seizures","seizurePlan","feedback","consent"];
+const HEALTH_KEYS=["meds","medLog","medMiss","seizures","seizurePlan","about"];
+const ALERT_TYPES=["sos","need","medmiss","request","seizure"];
+const MERGE={
+  notifs:(a,b)=>{const m=new Map();[...(b||[]),...(a||[])].forEach(n=>{const o=m.get(n.id);if(!o)m.set(n.id,Object.assign({},n));else{o.read=!!(o.read||n.read);if(n.req&&(!o.req||o.req.status==="pending"))o.req=n.req;}});return [...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,60);},
+  activity:(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set((x.ts||0)+"|"+x.t+"|"+x.x,x));return [...m.values()].sort((x,y)=>(x.ts||0)-(y.ts||0)).slice(-40);},
+  medLog:(a,b)=>{const o=JSON.parse(JSON.stringify(a||{}));for(const d of Object.keys(b||{}))o[d]=Object.assign({},o[d]||{},b[d]);return o;},
+  medMiss:(a,b)=>Object.assign({},a||{},b||{})
+};
+let SYNC_ON=false,SYNC_APPLYING=false,SYNC_T=null,SYNC_PENDING=false,SYNC_STATUS="off",FAMILY=null,PAIR_T=null,AUTH_TMP={},SYNC_BUSY=false;
+let SYNC_LAST=(()=>{try{return JSON.parse(localStorage.getItem("can-sync-last")||"{}")||{};}catch(e){return {};}})();
+function h32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+str.length.toString(36);}
+const keyHash=k=>h32(JSON.stringify(S[k]===undefined?null:S[k]));
+function saveLast(){try{localStorage.setItem("can-sync-last",JSON.stringify(SYNC_LAST));}catch(e){}}
+function syncRole(){return window.CanSync?CanSync.state().role||"":"";}
+function syncAllowed(k){return HEALTH_KEYS.includes(k)?!!(S.consent&&S.consent.health):true;}
+function syncSchedule(){if(!SYNC_ON||SYNC_APPLYING)return;clearTimeout(SYNC_T);SYNC_T=setTimeout(syncFlush,700);}
+async function syncFlush(){
+  if(!SYNC_ON||!window.CanSync)return;if(SYNC_BUSY){syncSchedule();return;}SYNC_BUSY=true;
+  try{for(const k of SYNC_KEYS){if(!syncAllowed(k))continue;const h=keyHash(k);if(SYNC_LAST[k]===h)continue;try{await CanSync.push(k,S[k]===undefined?null:S[k]);SYNC_LAST[k]=h;saveLast();}catch(e){setTimeout(syncSchedule,8000);break;}}}
+  finally{SYNC_BUSY=false;}
+}
+function syncMarkClean(){SYNC_KEYS.forEach(k=>SYNC_LAST[k]=keyHash(k));saveLast();}
+function syncApply(k,v){
+  if(!SYNC_KEYS.includes(k))return;
+  const dirty=SYNC_LAST[k]!==undefined&&SYNC_LAST[k]!==keyHash(k);
+  if(dirty&&!MERGE[k])return; // yerel değişiklik henüz gönderilmedi: yerel kazanır, birazdan gönderilir
+  const before=k==="notifs"?new Set((S.notifs||[]).map(n=>n.id)):null;
+  S[k]=MERGE[k]?MERGE[k](S[k],v):v;
+  SYNC_LAST[k]=h32(JSON.stringify(v===undefined?null:v));
+  if(before)syncAlerts(S.notifs.filter(n=>!before.has(n.id)));
+}
+function syncAlerts(news){
+  if(syncRole()!=="parent")return;
+  const imp=news.filter(n=>ALERT_TYPES.includes(n.type)&&!n.read&&(Date.now()-(n.ts||0))<6*3600e3);
+  if(!imp.length)return;
+  const n=imp[0];toast(`${n.title}: ${n.text}`);
+  try{navigator.vibrate&&navigator.vibrate(n.type==="sos"?[400,150,400,150,400]:[200]);}catch(e){}
+  if(n.type==="sos")speakNow(n.title);
+  sysNotify(imp);
+}
+function sysNotify(list){
+  if(!("Notification"in window)||Notification.permission!=="granted")return;
+  list.slice(0,3).forEach(n=>{const opt={body:n.text,icon:"icons/icon-192.png",badge:"icons/icon-192.png",tag:n.id,requireInteraction:n.type==="sos"};
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification("Can · "+n.title,opt)).catch(()=>{});else try{new Notification("Can · "+n.title,opt);}catch(e){}});
+}
+function syncLoad(d){
+  SYNC_APPLYING=true;
+  try{for(const k of Object.keys(d||{})){if(k==="_family"){FAMILY=d[k];continue;}syncApply(k,d[k]);}}finally{SYNC_APPLYING=false;}
+  saveLast();save();syncRerender();
+}
+function syncRerender(){
+  const ae=document.activeElement;
+  if(document.getElementById("modalHost").innerHTML||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&document.getElementById("app").contains(ae))){SYNC_PENDING=true;return;}
+  SYNC_PENDING=false;
+  if(!document.getElementById("parent").hidden)renderParent();else renderHome();
+}
+function syncFlushRender(){if(SYNC_PENDING)syncRerender();}
+document.addEventListener("focusout",()=>setTimeout(syncFlushRender,50));
+function syncBadge(){if(!syncRole())return "";const m={online:["ok","Eşitlendi"],connecting:["","Bağlanıyor…"],offline:["warn","Çevrimdışı"],error:["no","Eşitleme hatası"],off:["","Bağlı değil"]}[SYNC_STATUS]||["",""];return `<span class="pill ${m[0]}" data-sync-pill style="vertical-align:1px">${ic("cloud")}${m[1]}</span>`;}
+function syncInit(){
+  if(!window.CanSync)return;
+  CanSync.on("status",st=>{SYNC_STATUS=st;document.querySelectorAll("[data-sync-pill]").forEach(p=>p.outerHTML=syncBadge());});
+  CanSync.on("doc",(k,v)=>{SYNC_APPLYING=true;try{syncApply(k,v);}finally{SYNC_APPLYING=false;}saveLast();try{localStorage.setItem("can1",JSON.stringify(S));}catch(e){}syncSchedule();syncRerender();});
+  CanSync.on("family",f=>{FAMILY=f;if(!document.getElementById("parent").hidden&&TAB==="ayar")syncRerender();});
+  CanSync.on("resync",d=>syncLoad(d));
+  CanSync.start().then(d=>{if(d){SYNC_ON=true;syncLoad(d);syncFlush();if(syncRole()==="parent"&&document.getElementById("parent").hidden&&S.onboarded)openParent();}}).catch(e=>{if(syncRole()){SYNC_ON=true;toast(e.message);}});
+}
+async function syncEnable(fresh){
+  // fresh: bulut verisi bu cihazdakinin yerine geçer (yeni telefonda giriş, aileye katılma)
+  SYNC_ON=true;
+  const d=await CanSync.start();
+  if(fresh)syncMarkClean();
+  if(d)syncLoad(d);
+  syncFlush();
+}
+
+/* ---- Hesap kartı ---- */
+function viewAccount(){
+  if(!window.CanSync)return card("cloud","Aile hesabı ve eşitleme","",`<p class="hint">Eşitleme modülü yüklenemedi (internet bağlantısı gerekli). Can bu cihazda çalışmaya devam eder.</p>`);
+  const st=CanSync.state(),role=st.role;
+  if(!role)return card("cloud","Aile hesabı ve eşitleme","Ebeveyn telefonu ↔ tablet anlık bağlantı",`
+    <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Aile hesabı açarsanız bu cihazdaki her şey (kişiler, rutin, Konuş kartları, bildirimler…) diğer aile cihazlarıyla <b>anında</b> eşitlenir: SOS ve istekler telefonunuza düşer, ayarları uzaktan değiştirirsiniz.</p>
+    <div class="btnrow"><button class="btn" onclick="openSignup()">${ic("user")}Aile hesabı oluştur</button><button class="btn ghost" onclick="openLogin()">Giriş yap</button></div>
+    <button class="btn ghost" onclick="openClaim()">${ic("tablet")}Bu tableti bir aileye bağla (kodla)</button>
+    <p class="hint">Hesap isteğe bağlıdır; açmazsanız Can yalnızca bu cihazda çalışır.</p>`);
+  if(role==="device")return card("cloud","Aile hesabı",`Bu cihaz “${esc(st.name||"Ailem")}” ailesine bağlı`,`
+    <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("tablet")}</span><div class="meta"><b>Bu tablet</b><small>Değişiklikler ebeveyn telefonlarıyla anında eşitlenir</small></div>${syncBadge()}</div>
+    <button class="btn ghost" onclick="if(confirmReset())accountLogout()">Bu tabletin bağlantısını kaldır</button>`);
+  if(!st.familyId)return card("cloud","Aile hesabı",esc(st.email||""),`
+    <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Giriş yaptınız. Yeni bir aile oluşturun ya da eşinizin telefonundan aldığınız kodla mevcut aileye katılın.</p>
+    <div class="btnrow"><button class="btn" onclick="accountCreateFamily()">Aile oluştur</button><button class="btn ghost" onclick="openJoin()">Kodla aileye katıl</button></div>
+    <button class="btn ghost" onclick="accountLogout()">Çıkış yap</button>`);
+  const devs=((FAMILY&&FAMILY.devices)||[]).map(d=>`<div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("tablet")}</span><div class="meta"><b>${esc(d.name||"Tablet")}</b><small>Bağlandı: ${new Date(d.at).toLocaleDateString("tr-TR")}</small></div><div class="acts"><button class="mini danger" onclick="accountRemoveDevice('${esc(d.user)}')">Çıkar</button></div></div>`).join("")||'<p class="hint">Henüz bağlı tablet yok.</p>';
+  const perm=("Notification"in window)?Notification.permission:"unsupported";
+  return card("cloud","Aile hesabı",`${esc(st.name||"Ailem")} · ${esc(st.email||"")}`,`
+    <div class="row"><span class="av" style="background:var(--primary-soft);color:var(--primary)">${ic("cloud")}</span><div class="meta"><b>Eşitleme</b><small>Bulut: AWS Avrupa (Stockholm)</small></div>${syncBadge()}</div>
+    <div class="btnrow"><button class="btn" onclick="openPairing('tablet')">${ic("tablet")}Tablet bağla</button><button class="btn ghost" onclick="openPairing('parent')">${ic("users")}Eşimi ekle</button></div>
+    <div class="sec-title" style="margin-top:4px">Bağlı tabletler</div>${devs}
+    ${perm!=="unsupported"?`<div class="toggle"><b>Bu cihazda bildirim<small>${perm==="granted"?"Açık: SOS ve istekler bildirim olarak görünür":perm==="denied"?"Tarayıcı ayarlarından izin verin":"SOS ve istekleri bildirim olarak göster"}</small></b><button class="sw" aria-pressed="${perm==="granted"}" aria-label="Bildirim izni" ${perm==="granted"?"disabled":""} onclick="askNotify()"></button></div>`:""}
+    <div class="toggle"><b>Sağlık verilerini de eşitle<small>İlaçlar, nöbet günlüğü, Beni tanı kartı — açık rıza gerekir</small></b><button class="sw" aria-pressed="${!!(S.consent&&S.consent.health)}" aria-label="Sağlık verilerini eşitle" onclick="toggleHealthConsent()"></button></div>
+    <div class="btnrow"><button class="btn ghost" onclick="accountLogout()">Çıkış yap</button><button class="btn ghost" style="color:var(--sos)" onclick="openDeleteFamily()">Bulut verisini sil</button></div>
+    <p class="hint">Veriler aktarımda ve depoda şifrelenir; yalnızca aile üyeleri ve bağlı tabletler erişebilir. Can reklam göstermez, veri satmaz.</p>`);
+}
+function modalErr(m){const e=document.getElementById("mErr");if(e){e.textContent=m||"";e.hidden=!m;}}
+function modalBusy(b,label){const o=document.getElementById("mOk");if(o){o.disabled=b;if(label)o.textContent=label;}}
+const ERRP='<p class="note" id="mErr" role="alert" hidden style="background:var(--crit-soft)"></p>';
+const PRIVACY=`<details class="stage" style="background:var(--surface-2)"><summary><span class="se">🔒</span><span><b>Aydınlatma metni (özet)</b><small>Ne saklanır, nerede, kim görür?</small></span></summary><div class="checks" style="font-size:13px;color:var(--ink-2);gap:6px">
+  <p style="margin:6px 4px">• <b>Ne:</b> e-posta adresiniz; Can'a girdiğiniz aile bilgileri (kişiler, rutin, Konuş kartları, bildirimler, kullanım özetleri) ve onay verirseniz sağlık bilgileri.</p>
+  <p style="margin:6px 4px">• <b>Neden:</b> yalnızca aile cihazları arasında eşitleme ve bildirim. Reklam, profil çıkarma, satış yok.</p>
+  <p style="margin:6px 4px">• <b>Nerede:</b> Amazon Web Services, Avrupa (İsveç, Stockholm) bölgesi — yurt dışına aktarım sayılır. Aktarımda ve depoda şifreli.</p>
+  <p style="margin:6px 4px">• <b>Kim görür:</b> yalnızca aile hesabındaki ebeveynler ve bağladığınız tabletler.</p>
+  <p style="margin:6px 4px">• <b>Haklarınız:</b> istediğiniz an tüm bulut verisini ve hesabınızı Ayarlar'dan silebilirsiniz.</p>
+  <p style="margin:6px 4px;color:var(--muted)">Bu metin taslaktır; KVKK uyumu bir hukukçu tarafından gözden geçirilecektir.</p></div></details>`;
+function openSignup(){
+  openModal("Aile hesabı oluştur",`
+    <div class="field"><label for="a_e">E-posta</label><input id="a_e" type="email" autocomplete="email" inputmode="email" placeholder="ornek@eposta.com"></div>
+    <div class="field"><label for="a_p">Şifre</label><input id="a_p" type="password" autocomplete="new-password" placeholder="En az 8 karakter, harf ve rakam"></div>
+    <div class="field"><label for="a_n">Aile adı</label><input id="a_n" type="text" value="${esc((S.userName||"")+" ailesi")}"></div>
+    ${PRIVACY}
+    <label class="toggle" style="cursor:pointer"><input type="checkbox" id="a_c1" style="width:22px;height:22px;accent-color:var(--primary)"><b style="font-weight:700;font-size:13.5px">Aydınlatma metnini okudum; aile verilerimin eşitleme için AWS Avrupa'da (yurt dışı) saklanmasına <u>açık rıza</u> veriyorum. <small>Zorunlu</small></b></label>
+    <label class="toggle" style="cursor:pointer"><input type="checkbox" id="a_c2" style="width:22px;height:22px;accent-color:var(--primary)"><b style="font-weight:700;font-size:13.5px">Sağlık verilerinin (ilaç, nöbet, Beni tanı) de eşitlenmesine açık rıza veriyorum. <small>İsteğe bağlı; sonra değiştirilebilir</small></b></label>
+    ${ERRP}`,
+    ()=>{const e=document.getElementById("a_e").value.trim(),pw=document.getElementById("a_p").value,n=document.getElementById("a_n").value.trim();
+      if(!/^\S+@\S+\.\S+$/.test(e)){modalErr("Geçerli bir e-posta yazın.");return false;}
+      if(pw.length<8||!/[a-zçğıöşü]/i.test(pw)||!/\d/.test(pw)){modalErr("Şifre en az 8 karakter olmalı, harf ve rakam içermeli.");return false;}
+      if(!document.getElementById("a_c1").checked){modalErr("Devam etmek için açık rıza kutusunu işaretleyin.");return false;}
+      AUTH_TMP={email:e,pw,name:n||"Ailem",health:document.getElementById("a_c2").checked};modalErr("");modalBusy(true,"Gönderiliyor…");
+      CanSync.signUp(e,pw).then(step=>{closeModal();if(step==="DONE")CanSync.login(e,pw).then(()=>accountAfterLogin(true));else openConfirm();}).catch(err=>{modalBusy(false,"Hesap oluştur");modalErr(err.message);});
+      return false;},"Hesap oluştur");
+}
+function openConfirm(){
+  openModal("E-postanızı doğrulayın",`<p class="hint" style="font-size:14px;color:var(--ink-2)"><b>${esc(AUTH_TMP.email)}</b> adresine 6 haneli bir kod gönderdik. Gelen kutusu ve gereksiz klasörüne bakın.</p>
+    <div class="field"><label for="a_k">Doğrulama kodu</label><input id="a_k" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:22px;letter-spacing:.3em;text-align:center"></div>
+    <button type="button" class="btn ghost" onclick="CanSync.resend(AUTH_TMP.email).then(()=>toast('Yeni kod gönderildi')).catch(e=>modalErr(e.message))">Kodu yeniden gönder</button>${ERRP}`,
+    ()=>{const k=document.getElementById("a_k").value.trim();if(k.length<6){modalErr("6 haneli kodu yazın.");return false;}modalBusy(true,"Doğrulanıyor…");
+      CanSync.confirm(AUTH_TMP.email,k).then(()=>CanSync.login(AUTH_TMP.email,AUTH_TMP.pw)).then(()=>{closeModal();accountAfterLogin(true);}).catch(err=>{modalBusy(false,"Doğrula");modalErr(err.message);});return false;},"Doğrula");
+}
+function openLogin(){
+  openModal("Ebeveyn girişi",`
+    <div class="field"><label for="l_e">E-posta</label><input id="l_e" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label for="l_p">Şifre</label><input id="l_p" type="password" autocomplete="current-password"></div>
+    <button type="button" class="btn ghost" onclick="openForgot(document.getElementById('l_e').value)">Şifremi unuttum</button>
+    <p class="hint">Aileniz varsa bu cihazdaki örnek veriler ailenizin bulut verisiyle değiştirilir.</p>${ERRP}`,
+    ()=>{const e=document.getElementById("l_e").value.trim(),pw=document.getElementById("l_p").value;if(!e||!pw){modalErr("E-posta ve şifreyi yazın.");return false;}modalBusy(true,"Giriş yapılıyor…");
+      CanSync.login(e,pw).then(step=>{if(step==="CONFIRM_SIGN_UP"){AUTH_TMP={email:e,pw,name:"Ailem",health:false};closeModal();openConfirm();return;}if(step==="RESET_PASSWORD"){closeModal();openForgot(e);return;}closeModal();accountAfterLogin(false);}).catch(err=>{modalBusy(false,"Giriş yap");modalErr(err.message);});return false;},"Giriş yap");
+}
+function openForgot(email){
+  closeModal();
+  openModal("Şifre sıfırlama",`<div class="field"><label for="f_e">E-posta</label><input id="f_e" type="email" value="${esc(email||"")}"></div>
+    <button type="button" class="btn ghost" onclick="CanSync.forgot(document.getElementById('f_e').value).then(()=>{toast('Kod e-postanıza gönderildi');document.getElementById('f_more').hidden=false;}).catch(e=>modalErr(e.message))">Kod gönder</button>
+    <div id="f_more" hidden><div class="field"><label for="f_k">Kod</label><input id="f_k" type="text" inputmode="numeric" maxlength="6"></div><div class="field"><label for="f_p">Yeni şifre</label><input id="f_p" type="password" autocomplete="new-password"></div></div>${ERRP}`,
+    ()=>{const e=document.getElementById("f_e").value,k=(document.getElementById("f_k")||{}).value||"",pw=(document.getElementById("f_p")||{}).value||"";if(!k||!pw){modalErr("Önce kod isteyin, sonra kodu ve yeni şifreyi yazın.");return false;}
+      CanSync.resetWithCode(e,k,pw).then(()=>{closeModal();toast("Şifre değişti; giriş yapabilirsiniz");openLogin();}).catch(err=>modalErr(err.message));return false;},"Şifreyi değiştir");
+}
+function renderParentOrOpen(){S.onboarded=true;if(document.getElementById("parent").hidden)openParent();TAB="ayar";renderParent();}
+async function accountAfterLogin(isNew){
+  const st=CanSync.state();
+  if(!st.familyId){
+    if(isNew){await accountCreateFamily(AUTH_TMP.name,AUTH_TMP.health);return;}
+    renderParentOrOpen();toast("Giriş yapıldı. Aile oluşturun ya da kodla katılın.");return;
+  }
+  try{await syncEnable(true);toast(`${st.name||"Aile"} verisi bu cihaza geldi`);}catch(e){toast(e.message);}
+  renderParentOrOpen();
+}
+async function accountCreateFamily(name,health){
+  try{
+    S.consent={cloud:true,health:!!health,at:new Date().toISOString()};
+    await CanSync.createFamily(name||((S.userName||"")+" ailesi"));
+    SYNC_LAST={};saveLast();SYNC_ON=true;S.onboarded=true;save();await syncFlush();
+    CanSync.family().then(f=>{FAMILY=f;if(TAB==="ayar")syncRerender();}).catch(()=>{});
+    toast("Aile hesabı hazır — şimdi tableti bağlayabilirsiniz");
+  }catch(e){toast(e.message);}
+  renderParentOrOpen();
+}
+function openJoin(){
+  openModal("Kodla aileye katıl",`<p class="hint" style="font-size:14px;color:var(--ink-2)">Eşinizin telefonunda: Ayarlar → Aile hesabı → <b>Eşimi ekle</b>. Ekranda çıkan 8 haneli kodu yazın.</p>
+    <div class="field"><label for="j_c">Kod</label><input id="j_c" type="text" autocapitalize="characters" maxlength="9" style="font-size:22px;letter-spacing:.2em;text-align:center;text-transform:uppercase"></div>${ERRP}`,
+    ()=>{const c=document.getElementById("j_c").value;modalBusy(true,"Katılıyor…");CanSync.join(c).then(d=>{closeModal();syncMarkClean();SYNC_ON=true;if(d)syncLoad(d);syncFlush();toast("Aileye katıldınız");renderParentOrOpen();}).catch(err=>{modalBusy(false,"Katıl");modalErr(err.message);});return false;},"Katıl");
+}
+function openClaim(){
+  openModal("Bu tableti aileye bağla",`<p class="hint" style="font-size:14px;color:var(--ink-2)">Ebeveyn telefonunda Can'ı açın: Ayarlar → Aile hesabı → <b>Tablet bağla</b>. Çıkan 8 haneli kodu buraya yazın.</p>
+    <div class="field"><label for="c_c">Kod</label><input id="c_c" type="text" autocapitalize="characters" maxlength="9" placeholder="ABCD-2345" style="font-size:24px;letter-spacing:.2em;text-align:center;text-transform:uppercase"></div>
+    <div class="field"><label for="c_n">Tablete bir ad verin</label><input id="c_n" type="text" value="${esc((S.userName||"")+"'in tableti")}"></div>
+    <p class="hint">Bu tabletteki örnek veriler ailenizin verisiyle değiştirilir. Tablet bağlı olduğunu her zaman açıkça gösterir; gizli izleme yapılmaz.</p>${ERRP}`,
+    ()=>{const c=document.getElementById("c_c").value,n=document.getElementById("c_n").value.trim();modalBusy(true,"Bağlanıyor…");
+      CanSync.claim(c,n).then(d=>{closeModal();syncMarkClean();SYNC_ON=true;if(d)syncLoad(d);syncFlush();document.getElementById("parent").hidden=true;document.getElementById("home").hidden=false;renderHome();toast("Tablet aileye bağlandı");}).catch(err=>{modalBusy(false,"Bağla");modalErr(err.message);});return false;},"Bağla");
+}
+function openPairing(kind){
+  openModal(kind==="tablet"?"Tablet bağla":"Eşimi ekle",`<div style="text-align:center"><p class="hint" style="font-size:14px;color:var(--ink-2)">${kind==="tablet"?"Tablette Can'ı açın → <b>Bu tableti aileme bağla</b> (ilk ekranda ya da Ebeveyn → Ayarlar'da) ve bu kodu yazın.":"Eşiniz kendi telefonunda Can'ı açsın, <b>Ebeveyn olarak giriş yap</b> ile kendi e-postasıyla hesap açsın, sonra <b>Kodla aileye katıl</b>'a bu kodu yazsın."}</p>
+    <div id="pcode" style="font:900 40px var(--fh);letter-spacing:.12em;margin:14px 0;font-variant-numeric:tabular-nums">· · · ·</div><p class="hint" id="pexp">Kod hazırlanıyor…</p></div>${ERRP}`,null,null);
+  const before=((FAMILY&&FAMILY.devices)||[]).length;
+  CanSync.startPairing().then(r=>{const el=document.getElementById("pcode");if(!el)return;el.textContent=r.code.slice(0,4)+"-"+r.code.slice(4);
+    const tick=()=>{const x=Math.max(0,Math.round((r.expiresAt-Date.now())/1000)),e=document.getElementById("pexp");if(!e){clearInterval(PAIR_T);return;}e.textContent=x?`Kod ${Math.floor(x/60)}:${String(x%60).padStart(2,"0")} dakika geçerli · tek kullanımlık`:"Kodun süresi doldu. Pencereyi kapatıp yeni kod alın.";
+      if(x&&x%4===0&&kind==="tablet")CanSync.family().then(f=>{if(f&&(f.devices||[]).length>before){FAMILY=f;closeModal();toast("Tablet bağlandı ✓");renderParent();}}).catch(()=>{});
+      if(!x)clearInterval(PAIR_T);};
+    tick();clearInterval(PAIR_T);PAIR_T=setInterval(tick,1000);
+  }).catch(e=>modalErr(e.message));
+}
+function accountRemoveDevice(user){if(!confirmReset())return;CanSync.removeDevice(user).then(()=>CanSync.family()).then(f=>{FAMILY=f;renderParent();toast("Tablet çıkarıldı");}).catch(e=>toast(e.message));}
+async function accountLogout(){SYNC_ON=false;clearTimeout(SYNC_T);await CanSync.logout();SYNC_LAST={};saveLast();FAMILY=null;toast("Çıkış yapıldı; Can bu cihazda yerel olarak çalışmaya devam ediyor");if(!document.getElementById("parent").hidden)renderParent();else renderHome();}
+function openDeleteFamily(){
+  openModal("Bulut verisini sil",`<p style="margin:0;color:var(--ink-2)">Ailenizin <b>buluttaki tüm verisi</b> (tüm bölümler, fotoğraflar) ve bağlı tablet hesapları kalıcı olarak silinir. Bu cihazdaki yerel kopya kalır. Bu işlem geri alınamaz.</p>
+    <label class="toggle" style="cursor:pointer"><input type="checkbox" id="d_a" style="width:22px;height:22px;accent-color:var(--sos)"><b style="font-weight:700;font-size:13.5px">Ebeveyn hesabımı da sil</b></label>
+    <div class="field"><label for="d_c">Onaylamak için <b>SİL</b> yazın</label><input id="d_c" type="text" autocapitalize="characters"></div>${ERRP}`,
+    ()=>{if(document.getElementById("d_c").value.trim().toLocaleUpperCase("tr-TR")!=="SİL"){modalErr("Onay için SİL yazın.");return false;}modalBusy(true,"Siliniyor…");SYNC_ON=false;clearTimeout(SYNC_T);
+      CanSync.deleteFamily(document.getElementById("d_a").checked).then(()=>{SYNC_LAST={};saveLast();FAMILY=null;closeModal();renderParent();toast("Bulut verisi silindi");}).catch(err=>{SYNC_ON=true;modalBusy(false,"Kalıcı olarak sil");modalErr(err.message);});return false;},"Kalıcı olarak sil");
+}
+function toggleHealthConsent(){
+  const on=!(S.consent&&S.consent.health);
+  S.consent=Object.assign({cloud:true},S.consent||{},{health:on,at:new Date().toISOString()});
+  if(on)HEALTH_KEYS.forEach(k=>delete SYNC_LAST[k]);
+  save();renderParent();toast(on?"Sağlık verileri de eşitlenecek":"Sağlık verileri artık eşitlenmeyecek (buluttaki kopya için “Bulut verisini sil”)");
+}
+function askNotify(){if(!("Notification"in window))return;Notification.requestPermission().then(()=>renderParent());}
+if(window.CanSync)syncInit();else window.addEventListener("cansync-ready",syncInit,{once:true});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 renderHome();
 scanRestart();

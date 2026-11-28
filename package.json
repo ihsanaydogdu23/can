@@ -1,9 +1,10 @@
 {
   "name": "can",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "index.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:sync": "esbuild src/sync.ts --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=sync.js",
+    "sandbox": "ampx sandbox --once --identifier canpilot"
   },
   "repository": {
     "type": "git",
@@ -16,7 +17,7 @@
     "url": "https://github.com/ihsanaydogdu23/can/issues"
   },
   "homepage": "https://github.com/ihsanaydogdu23/can#readme",
-  "description": "",
+  "description": "Can — her engel türüne uyum sağlayan, ücretsiz ve şeffaf aile uygulaması",
   "devDependencies": {
     "@aws-amplify/backend": "^1.25.1",
     "@aws-amplify/backend-cli": "^1.10.1",
@@ -32,5 +33,6 @@
   },
   "dependencies": {
     "aws-amplify": "^6.22.2"
-  }
+  },
+  "private": true
 }

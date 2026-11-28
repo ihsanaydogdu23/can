@@ -13,6 +13,7 @@ import {
   AdminCreateUserCommand,
   AdminSetUserPasswordCommand,
   AdminDeleteUserCommand,
+  AdminUserGlobalSignOutCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 
@@ -118,6 +119,20 @@ async function setMembers(item: Item, members: string[]): Promise<void> {
   );
 }
 
+/** Cihaz hesabının oturumlarını kapatır (yenileme jetonu geçersiz olur) ve hesabı siler. */
+async function dropDeviceUser(user: string): Promise<void> {
+  try {
+    await idp.send(new AdminUserGlobalSignOutCommand({ UserPoolId: POOL, Username: user }));
+  } catch {
+    /* hesap zaten yok olabilir */
+  }
+  try {
+    await idp.send(new AdminDeleteUserCommand({ UserPoolId: POOL, Username: user }));
+  } catch {
+    /* hesap zaten silinmiş olabilir */
+  }
+}
+
 function makeCode(): string {
   let s = '';
   for (let i = 0; i < 8; i++) s += ALPHA[randomInt(ALPHA.length)];
@@ -140,6 +155,7 @@ async function startPairing(args: { familyId: string }, id: Identity) {
         code,
         familyId: args.familyId,
         expiresAt,
+        ttl: Math.floor(expiresAt / 1000) + 3600, // DynamoDB TTL: süresi dolan kodlar kendiliğinden silinir
         createdBy: id && id.sub,
         __typename: 'Pairing',
         createdAt: now(),
@@ -238,11 +254,7 @@ async function removeDevice(args: { familyId: string; user: string }, id: Identi
     if (m.includes(dev.owner)) await setMembers(item, m.filter((x) => x !== dev.owner));
   }
   await setFamilyDevices({ ...fam, ...(await getDoc(args.familyId, '_family')) }, devices.filter((d) => d.user !== args.user));
-  try {
-    await idp.send(new AdminDeleteUserCommand({ UserPoolId: POOL, Username: dev.user }));
-  } catch {
-    /* hesap zaten silinmiş olabilir */
-  }
+  await dropDeviceUser(dev.user);
   return { ok: true };
 }
 
@@ -254,11 +266,7 @@ async function deleteFamily(args: { familyId: string }, id: Identity) {
     await ddb.send(new DeleteCommand({ TableName: DOC, Key: { familyId: item.familyId, key: item.key } }));
   }
   for (const d of devices) {
-    try {
-      await idp.send(new AdminDeleteUserCommand({ UserPoolId: POOL, Username: d.user }));
-    } catch {
-      /* yok say */
-    }
+    await dropDeviceUser(d.user);
   }
   // Ebeveynlerin "MyFamily" kayıtlarını da sil (küçük tablo; tarama yeterli).
   let start: Record<string, any> | undefined;
