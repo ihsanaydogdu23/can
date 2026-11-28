@@ -214,7 +214,7 @@
   .overlay p{color:#c3d6da;font-size:17px;margin:0;max-width:340px}
   .overlay .kicker{font:800 12.5px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:#9ff0e2;background:rgba(255,255,255,.1);padding:6px 12px;border-radius:999px}
   .overlay .row2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:min(100%,360px)}
-  .overlay .row2 button,.overlay .row2 a{flex:1;min-width:140px;padding:16px;border-radius:16px;font-family:var(--fh);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .overlay .row2 button,.overlay .row2 a,.overlay .row2 label{flex:1;min-width:140px;padding:16px;border-radius:16px;font-family:var(--fh);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
   .overlay .healthnote{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;max-width:340px;font-size:14.5px;text-align:left;color:#fff}
   .obtn-main{background:#fff;color:#10232A}
   .obtn-ok{background:#16A34A;color:#fff}
@@ -429,7 +429,7 @@
   /* Ortak form/satır */
   .field{display:flex;flex-direction:column;gap:6px}
   .field label{font-weight:700;font-size:12.5px;color:var(--muted)}
-  input[type=text],input[type=email],input[type=tel],input[type=password],input[type=url],input[type=time],input[type=number],input[type=datetime-local],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
+  input[type=text],input[type=email],input[type=search],input[type=date],input[type=tel],input[type=password],input[type=url],input[type=time],input[type=number],input[type=datetime-local],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px}
   textarea{resize:vertical;min-height:72px;line-height:1.45}
   input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
   .row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
@@ -527,6 +527,10 @@
   .see .shoot{flex:1;padding:17px;border-radius:18px;background:#14B8A6;color:#04201C;font:900 19px var(--fh);display:flex;align-items:center;justify-content:center;gap:9px}
   .see .shoot .ico{width:24px;height:24px}
   .see .ghostb{padding:0 16px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;font:800 15px var(--fb);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+  .see .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .see .chips2 span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);font:700 12px var(--fb);color:#dbe9ea}
+  .see .top .backbtn[aria-pressed="true"]{background:#14B8A6;color:#04201C}
+  .see .modes button .ico{width:17px;height:17px;vertical-align:-3px}
   .vhint{font-size:13.5px!important;color:#cbbff5!important}
   .vsApp{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 22px;border-radius:16px;background:#fff;color:#10232A;font:900 18px var(--fh);width:min(100%,300px)}
   /* İlaç + nöbet */
@@ -554,6 +558,118 @@
   .medweek .md.part i{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
   .medweek .md.none i{background:var(--crit-soft);color:var(--sos);border-color:color-mix(in srgb,var(--sos) 40%,var(--line))}
   .medweek small{font-size:11px;color:var(--muted);font-weight:700}
+  /* Emoji yerine sembol/fotoğraf (Faz D) */
+  .hero{display:flex;align-items:center;gap:14px}
+  .me-av{position:relative;width:calc(76px*var(--s));height:calc(76px*var(--s));border-radius:50%;flex:0 0 auto;display:grid;place-items:center;overflow:visible;color:#fff;font:900 calc(28px*var(--s)) var(--fh);background:linear-gradient(140deg,#16A34A,#0EA5A0);box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
+  .me-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .me-av .cam{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--primary);display:grid;place-items:center;box-shadow:var(--shadow)}
+  .me-av .cam .ico{width:16px;height:16px}
+  .step .em .pic,.cbanner .em .pic,.row .av .pic{width:100%;height:100%;padding:3px;border-radius:0}
+  .step .em:has(.pic),.cbanner .em:has(.pic),.row .av:has(.pic){background:#fff}
+  .cbanner .em{overflow:hidden}
+  .cbanner .em img{width:100%;height:100%;object-fit:cover}
+  .cbanner .em .ico{width:26px;height:26px;color:var(--ok)}
+  .big-pic{width:156px;height:156px;border-radius:32px;background:#fff;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+  .big-pic img{width:100%;height:100%;object-fit:cover}
+  .big-pic .pic{width:100%;height:100%;padding:10px;border-radius:0;object-fit:contain}
+  .big-ic{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:0 0 auto}
+  .big-ic .ico{width:62px;height:62px;stroke-width:2.2}
+  .big-ic.ok{background:#16A34A}
+  .cscreen .moon .pic{width:84%;height:84%;padding:6px;border-radius:50%}
+  .qtile .qe .ico{width:28px;height:28px;stroke-width:2.2}
+  .picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+  .picgrid button{border:2px solid var(--line);border-radius:14px;padding:4px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 10.5px var(--fb);color:#10232A}
+  .picgrid button[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .picgrid img{width:100%;aspect-ratio:1;object-fit:contain}
+  /* Rehber v2 */
+  .ghero{border-radius:24px;padding:18px 18px 16px;background:linear-gradient(135deg,#0F766E,#2F6BE4);color:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .ghero h2{font-size:24px;font-weight:900}
+  .ghero p{margin:0;opacity:.92;font-size:14px}
+  .gpics{display:flex;gap:8px;flex-wrap:wrap}
+  .gpics img{width:52px;height:52px;border-radius:14px;background:#fff;padding:4px;object-fit:contain}
+  .gsearch{display:flex;align-items:center;gap:8px;background:#fff;color:#10232A;border-radius:14px;padding:4px 12px;margin-top:4px}
+  .gsearch .ico{color:#5D737C}
+  .gsearch input{border:0!important;background:transparent!important;padding:10px 0!important;color:#10232A!important;outline:0}
+  .hots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hot{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);flex-wrap:wrap}
+  .hot b{font-family:var(--fh);font-size:15px;line-height:1.1}
+  .hot small{width:100%;color:var(--muted);font-size:12px;font-weight:600;margin-top:-4px;padding-left:50px}
+  .klogo{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
+  .klogo img{width:28px;height:28px;object-fit:contain}
+  .klogo b{font:900 18px var(--fh);color:#0F766E}
+  .chip .cpic{width:22px;height:22px;border-radius:6px;background:#fff;object-fit:contain;margin:-3px 0 -3px -6px}
+  .acards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .acard2{display:flex;flex-direction:column;text-align:left;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .acov{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;min-height:96px}
+  .acov img{width:68px;height:68px;border-radius:16px;background:#fff;padding:5px;object-fit:contain;box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
+  .acov.big{border-radius:20px;min-height:130px}
+  .acov.big img{width:92px;height:92px}
+  .ab2{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+  .ab2 b{font-family:var(--fh);font-size:16px;line-height:1.2}
+  .ab2 small{color:var(--ink-2);font-size:13px;line-height:1.4}
+  .tag{align-self:flex-start;font:800 11.5px var(--fb);padding:3px 10px;border-radius:999px;display:inline-block}
+  .meta2{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:700;margin:0}
+  .meta2 .ico{width:14px;height:14px}
+  .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .kcard{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:inherit}
+  .kcard b{font-family:var(--fh);font-size:14.5px;display:block;line-height:1.2}
+  .kcard small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px;line-height:1.35}
+  .kcard .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .kcard .links a{display:inline-flex;align-items:center;gap:5px;font:800 12px var(--fb);color:var(--primary);padding:5px 10px;border-radius:999px;background:var(--primary-soft)}
+  .kcard .links .ico{width:13px;height:13px}
+  .tbd{display:inline-block;font:800 10.5px var(--fb);color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:999px;vertical-align:1px}
+  .art{position:fixed;inset:0;z-index:48;background:var(--bg);overflow:auto}
+  .artin{max-width:720px;margin-inline:auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+  .arttop{display:flex;justify-content:space-between;gap:10px}
+  .art h2{font-size:26px;font-weight:900;line-height:1.15}
+  .alead{margin:0;font-size:16px;color:var(--ink-2)}
+  .easy{background:var(--ok-soft);border-radius:18px;padding:14px 16px}
+  .easy h3{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--ok)}
+  .easy ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15.5px}
+  .ah{font-size:18px;font-weight:900;margin-top:6px}
+  .asteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .asteps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .spic{width:58px;height:58px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
+  .spic img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .asteps b{font-family:var(--fh);font-size:15.5px;display:flex;gap:8px;align-items:baseline}
+  .asteps .sn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:900 12px/22px var(--fb);text-align:center}
+  .asteps p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
+  .kwhere{display:flex;flex-direction:column;gap:8px}
+  .alist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:14.5px}
+  .asrc{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:5px}
+  .asrc a{color:var(--primary);text-decoration:underline;overflow-wrap:anywhere}
+  .art.kid h2{font-size:30px}
+  .art.kid .easy ul{font-size:20px;gap:10px}
+  .art.kid .alead{font-size:18px}
+  details.more{border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--surface)}
+  details.more summary{cursor:pointer;font:800 15px var(--fh);padding:4px 0}
+  details.more[open]{display:flex;flex-direction:column;gap:12px}
+  .vsearch.info{background:linear-gradient(120deg,#B45309,#DB2777)}
+  /* Sağlık kasası */
+  .vaultcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(130deg,#0E7490,#16A34A);color:#fff;box-shadow:var(--shadow);width:100%;text-align:left}
+  .vaultcard .vk{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto}
+  .vaultcard .vk .ico{width:26px;height:26px}
+  .vaultcard b{font:900 17px var(--fh);display:block}
+  .vaultcard small{opacity:.92;font-size:12.5px;font-weight:600}
+  .vaultcard .go{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:800;font-size:13px}
+  .vtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .vtabs button{padding:9px 14px;border-radius:999px;font:800 13.5px var(--fb);color:var(--muted);white-space:nowrap}
+  .vtabs button[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .vf{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .vf h4{margin:0;font:800 11.5px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .vf p{margin:4px 0 0;white-space:pre-line;font-size:14.5px}
+  .vyear{font:900 18px var(--fh);color:var(--primary);margin-top:6px}
+  .vev{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .vev b{font-family:var(--fh);font-size:14.5px;display:block}
+  .vev small{color:var(--muted);font-size:12.5px}
+  .vdot{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;overflow:hidden;color:var(--primary)}
+  .vdot img,.vdi img{width:100%;height:100%;object-fit:contain;padding:3px}
+  .vdocs{display:flex;flex-direction:column;gap:8px}
+  .vdoc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .vdoc b{font-family:var(--fh);font-size:14.5px;display:block;overflow-wrap:anywhere}
+  .vdoc small{color:var(--muted);font-size:12.5px}
+  .vdi{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;overflow:hidden;color:var(--primary)}
   /* Kullanıcı testi */
   .trow{display:flex;flex-direction:column;gap:8px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
   .trow b{font-family:var(--fh);font-size:14.5px}
@@ -584,6 +700,13 @@ const brand=(px)=>`<span class="brandmark" style="width:${px}px;height:${px}px">
 /* ---------- Sabitler ---------- */
 const SW_COLORS=["#D1477A","#2F76C9","#E0893B","#1E9E6A","#7C5CD6","#C9452F","#0E8AA8","#5B6B82"];
 const EMOJIS=["🍳","💊","🍽️","📺","🌙","🚶","🎵","📞","🧩","☀️","🛁","👟","📖","💧","🦷","🎨","🌳","🏫"];
+/* Rutin/ilaç resimleri: emoji yerine ARASAAC sembolü ya da ailenin çektiği fotoğraf */
+const EMO2ARA={"🍳":4626,"💊":2855,"🍽️":4611,"📺":2782,"🌙":2369,"🚶":3251,"🎵":2746,"📞":4691,"🧩":2439,"☀️":6944,"🛁":2272,"👟":2781,"📖":7141,"💧":4768,"🦷":2326,"🎨":2348,"🌳":2859,"🏫":3082};
+const ROUTINE_PICS=[[6944,"Günaydın"],[4626,"Kahvaltı"],[4611,"Öğle yemeği"],[4592,"Akşam yemeği"],[2855,"İlaç"],[4768,"Su içme"],[2326,"Diş"],[2272,"Banyo"],[2371,"Duş"],[2781,"Giyinme"],[3251,"Yürüyüş"],[2859,"Park"],[2439,"Oyun"],[2746,"Müzik"],[2782,"Televizyon"],[7141,"Okuma"],[2348,"Resim"],[4691,"Telefon"],[3082,"Okul"],[29562,"Terapi"],[8986,"Alışveriş"],[3299,"Dinlenme"],[2369,"Uyku"]];
+function visOf(x,defA){if(x&&x.photo)return `<img src="${x.photo}" alt="">`;const a=(x&&x.a)||EMO2ARA[x&&x.icon]||defA;if(a&&useSym())return picImg(a,(x&&x.icon)||"•");return (x&&x.icon)||"•";}
+const medVis=m=>visOf(m,2855);
+function bigVis(x,defA){const v=visOf(x,defA);return (x&&x.photo)||((x&&(x.a||EMO2ARA[x.icon]))||defA)&&useSym()?`<div class="big-pic" aria-hidden="true">${v}</div>`:`<div class="big-em" aria-hidden="true">${v}</div>`;}
+function meAvatar(){return S.userPhoto?`<img src="${S.userPhoto}" alt="">`:esc(initials(S.userName||"?"));}
 const ICONS={
   play:'<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="rgba(255,255,255,.28)"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg>',
   chat:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10H9l-4 3.5V15H4z" fill="rgba(255,255,255,.28)"/><path d="M8 9h8M8 12h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -632,6 +755,7 @@ const P={
   clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
   chat2:'<path d="M4 18l1.3-3.6A7.5 7.5 0 1 1 8 18.8z"/>',
   cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/>',
+  breath:'<circle cx="9" cy="10" r="4.6"/><circle cx="16.6" cy="15.4" r="3.2"/><circle cx="16" cy="6" r="1.8"/>',
   photo2:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5"/>'
 };
 const ic=(n,cls="")=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
@@ -710,8 +834,8 @@ function seedSeizures(){const at=(n,hm)=>`${dkey(daysAgo(n))}T${hm}`;return [
 
 const DEFAULT={
   onboarded:false, profiles:[],
-  userName:"Elif", voice:true,
-  settings:{pin:"1234",size:"normal",contrast:false,readAloud:false,flash:false,calmBtn:false,symbols:"arasaac",scan:false,scanSpeed:2.5,scanInput:"tap",seeBtn:false,seizureOn:false},
+  userName:"Elif", userPhoto:"", voice:true,
+  settings:{pin:"1234",size:"normal",infoChild:false,contrast:false,readAloud:false,flash:false,calmBtn:false,symbols:"arasaac",scan:false,scanSpeed:2.5,scanInput:"tap",seeBtn:false,seizureOn:false},
   contacts:[
     {id:"c1",name:"Anne",rel:"Annen",phone:"",color:"#D1477A",call:"both",photo:""},
     {id:"c2",name:"Baba",rel:"Baban",phone:"",color:"#2F76C9",call:"both",photo:""},
@@ -740,6 +864,7 @@ const DEFAULT={
   seizures:seedSeizures(), seizurePlan:{callAfter:5,rescue:""},
   feedback:{tasks:{},ease:0,note:"",who:""},
   consent:{cloud:false,health:false,at:""},
+  records:[], hp:{diagnoses:"",disability:"",surgeries:"",devices:"",vaccines:"",doctors:""}, htimeline:[],
   about:{birth:"",comm:"Konuşarak, kısa cümlelerle",calm:"Sevdiği müzikler, sessiz bir oda, annesinin sesi",triggers:"Yüksek ses, kalabalık, ani değişiklikler",loves:"Müzik videoları, renkli resimler, ablası",meds:"Örnek: Her sabah 10:00'da ilaç",allergy:"Bilinen alerji yok (örnek)",health:"",blood:"",doctor:""},
   guide:{done:{},mentor:false,care:""},
   limits:{daily:180,app:{yt:60,wa:0,mz:90,ft:0},bedtime:{on:false,from:"21:30",to:"07:30"},requests:true},
@@ -895,7 +1020,7 @@ function renderHome(){
   if(S.paused||inBedtime()){
     const sleep=!S.paused;
     el.innerHTML=`${statusBar()}<div class="cscreen">
-      <div class="moon">${sleep?"🌙":"☕"}</div>
+      <div class="moon">${useSym()?picImg(sleep?2369:3299,sleep?"🌙":"☕"):ic(sleep?"moon":"pause")}</div>
       <h1>${sleep?"İyi geceler, "+esc(S.userName):"Mola zamanı"}</h1>
       <p>${sleep?`Uyku saati. Sabah ${esc(S.limits.bedtime.to)}'da uygulamaların açılacak.`:"Biraz dinlenelim. Ailen istediği zaman molayı bitirir."}</p>
       <p style="font-size:14px">Birini aramak ya da konuşmak istersen:</p>
@@ -926,30 +1051,32 @@ function renderHome(){
   }).join("");
   const steps=S.routine.map(r=>`
     <button class="step ${r.done?'done':''} ${r===now?'now':''}" onclick="${r.done?`speakStep('${r.id}')`:`reminder('${r.id}')`}" aria-label="${esc(r.title)}, saat ${esc(r.time)}${r.done?', tamamlandı':r===now?', şimdi':''}">
-      <span class="em" aria-hidden="true">${r.icon||'•'}</span>
+      <span class="em" aria-hidden="true">${visOf(r)}</span>
       <span><span class="tt">${esc(r.title)}</span><br><span class="tm">${esc(r.time)}</span></span>
       ${r.done?`<span class="chk">${ic("check")}</span>`:r===now?'<span class="next">şimdi</span>':''}
     </button>`).join("");
   let banner="";
-  if(S.childMsg){banner=`<button class="cbanner good" onclick="S.childMsg=null;save();renderHome()"><span class="em" aria-hidden="true">🎉</span><span><b>${esc(S.childMsg)}</b><small>Ailenden mesaj</small></span><span class="go">Tamam</span></button>`;}
-  else if(now){banner=`<button class="cbanner" onclick="reminder('${now.id}')"><span class="em" aria-hidden="true">${now.icon}</span><span><b>Sıradaki: ${esc(now.title)}</b><small>Saat ${esc(now.time)}</small></span><span class="go">Aç</span></button>`;}
+  if(S.childMsg){banner=`<button class="cbanner good" onclick="S.childMsg=null;save();renderHome()"><span class="em" aria-hidden="true">${ic("heart")}</span><span><b>${esc(S.childMsg)}</b><small>Ailenden mesaj</small></span><span class="go">Tamam</span></button>`;}
+  else if(now){banner=`<button class="cbanner" onclick="reminder('${now.id}')"><span class="em" aria-hidden="true">${visOf(now)}</span><span><b>Sıradaki: ${esc(now.title)}</b><small>Saat ${esc(now.time)}</small></span><span class="go">Aç</span></button>`;}
   const talkBig=has("konusma")||has("otizm");
   const calm=!!S.settings.calmBtn,see=!!S.settings.seeBtn,nT=1+(calm?1:0)+(see?1:0);
-  const quick=`<div class="quick2 ${nT===1?'one':''} ${see&&nT>1?'col':''}" role="group" aria-label="Hızlı" data-sg><button class="qtile talk ${talkBig?'big':''} ${nT===3?'full':''}" onclick="openAAC()" aria-label="Konuş: resimlerle söyle"><span class="qe" aria-hidden="true">💬</span><span><b>Konuş</b><small>Resimlerle söyle</small></span></button>${calm?`<button class="qtile calm" onclick="openCalm()" aria-label="Sakinleş: birlikte nefes alalım"><span class="qe" aria-hidden="true">🫧</span><span><b>Sakinleş</b><small>Birlikte nefes alalım</small></span></button>`:''}${see?`<button class="qtile see-t" onclick="openSee()" aria-label="Ne görüyorum: kamerayla bak, sesli söylesin"><span class="qe" aria-hidden="true">👁️</span><span><b>Ne görüyorum?</b><small>Kamera sesli söyler</small></span></button>`:''}</div>`;
+  const quick=`<div class="quick2 ${nT===1?'one':''} ${see&&nT>1?'col':''}" role="group" aria-label="Hızlı" data-sg><button class="qtile talk ${talkBig?'big':''} ${nT===3?'full':''}" onclick="openAAC()" aria-label="Konuş: resimlerle söyle"><span class="qe" aria-hidden="true">${ic("talk")}</span><span><b>Konuş</b><small>Resimlerle söyle</small></span></button>${calm?`<button class="qtile calm" onclick="openCalm()" aria-label="Sakinleş: birlikte nefes alalım"><span class="qe" aria-hidden="true">${ic("breath")}</span><span><b>Sakinleş</b><small>Birlikte nefes alalım</small></span></button>`:''}${see?`<button class="qtile see-t" onclick="openSee()" aria-label="Ne görüyorum: kamerayla bak, sesli söylesin"><span class="qe" aria-hidden="true">${ic("eye")}</span><span><b>Ne görüyorum?</b><small>Kamera sesli söyler</small></span></button>`:''}</div>`;
+  const info=S.settings.infoChild?`<button class="vsearch info" onclick="openInfo()" aria-label="Bilgi ve haklarım"><span class="vm">${ic("compass")}</span><span><b>Bilgi ve haklarım</b><small>Kısa, resimli ve sesli anlatım</small></span></button>`:'';
   const vs=S.voice?`<button class="vsearch" onclick="voiceSearch()" aria-label="Sesle söyle: ara, aç ya da yardım iste"><span class="vm">${ic("mic")}</span><span><b>Sesle söyle</b><small>Ara, aç ya da yardım iste</small></span></button>`:'';
   const meds=S.meds.map(m=>{const st=medState(m),l=medToday(m.id);const lab=st==="taken"?`alındı ${l.t}`:st==="missed"?"gecikti":st==="due"?"şimdi":"saat "+m.time;
     return `<button class="step ${st==='taken'?'done':''} ${st==='due'||st==='missed'?'now':''}" onclick="${st==='taken'?`speakMed('${m.id}')`:`medReminder('${m.id}')`}" aria-label="${esc(m.name)}, ${esc(m.dose)}, ${lab}">
-      <span class="em" aria-hidden="true">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||'💊')}</span>
+      <span class="em" aria-hidden="true">${medVis(m)}</span>
       <span><span class="tt">${esc(m.name)}</span><br><span class="tm">${esc(m.time)} · ${esc(m.dose)}</span></span>
       ${st==='taken'?`<span class="chk">${ic("check")}</span>`:st==='due'?'<span class="next">şimdi</span>':st==='missed'?'<span class="next late">gecikti</span>':''}
     </button>`;}).join("");
   el.innerHTML=`
     ${statusBar()}
-    <div class="hero"><h1>Merhaba,<br><span>${esc(S.userName||'')}</span> 👋</h1><p>${dateStr}</p></div>
+    <div class="hero"><button class="me-av" onclick="openMyPhoto()" aria-label="${S.userPhoto?"Fotoğrafım. Değiştirmek için dokun":"Fotoğrafını ekle"}">${meAvatar()}<span class="cam">${ic("camera")}</span></button><div><h1>Merhaba,<br><span>${esc(S.userName||'')}</span></h1><p>${dateStr}</p></div></div>
     <div class="home-inner">
       ${banner}
       ${quick}
       ${vs}
+      ${info}
       <h2 class="lbl">Birini ara</h2>
       <div class="people" role="group" aria-label="Birini ara" data-sg>${people||'<p class="hint">Ebeveyn panelinden kişi ekleyin.</p>'}</div>
       ${apps?`<h2 class="lbl">Uygulamalarım</h2><div class="apps" role="group" aria-label="Uygulamalarım" data-sg>${apps}</div>`:''}
@@ -960,6 +1087,14 @@ function renderHome(){
     <div class="home-actions" role="group" aria-label="Güvenlik" data-sg><button class="bigbtn ok" onclick="imOk()">${ic("check")}İyiyim</button><button class="bigbtn sos" onclick="sos()">${ic("alert")}Yardım · SOS</button></div>`;
   if(S.pendingReminder){const id=S.pendingReminder;S.pendingReminder=null;save();setTimeout(()=>reminder(id),350);}
 }
+/* Kullanıcının kendi fotoğrafı (çocuk ekranından da eklenebilir) */
+function openMyPhoto(){
+  speak("Fotoğrafını ekle");
+  ov(`<div class="overlay ov-rem" aria-label="Fotoğrafım"><div class="big-av" style="background:linear-gradient(140deg,#16A34A,#0EA5A0)">${meAvatar()}</div><h2>${S.userPhoto?"Fotoğrafın":"Fotoğrafını ekle"}</h2><p>Kendini çekebilir ya da galeriden bir fotoğraf seçebilirsin.</p>
+    <div class="row2"><label class="obtn-main" style="cursor:pointer" data-af tabindex="0">${ic("camera")}Kamerayla çek<input type="file" accept="image/*" capture="user" hidden onchange="pickMyPhoto(this)"></label><label class="obtn-ghost" style="cursor:pointer" tabindex="0">${ic("photo2")}Galeriden seç<input type="file" accept="image/*" hidden onchange="pickMyPhoto(this)"></label></div>
+    <div class="row2">${S.userPhoto?`<button class="obtn-ghost" onclick="S.userPhoto='';save();renderHome();openMyPhoto()">Fotoğrafı kaldır</button>`:""}<button class="obtn-ghost" onclick="closeOv()">Kapat</button></div></div>`);
+}
+function pickMyPhoto(inp,fromParent){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,360,d=>{if(!d){toast("Fotoğraf okunamadı");return;}S.userPhoto=d;logAct("📷","Kendi fotoğrafını ekledi");save();if(fromParent){renderParent();toast("Fotoğraf kaydedildi");return;}renderHome();speakNow("Çok güzel! Fotoğrafın eklendi.");openMyPhoto();});}
 function speakMed(id){const m=S.meds.find(x=>x.id===id);if(m)speak(`${m.name} alındı`);}
 function speakStep(id){const r=S.routine.find(x=>x.id===id);if(r)speak(r.title);}
 function readPlan(){speakNow("Bugünkü planın. "+S.routine.map(r=>r.time+" "+r.title).join(". "));}
@@ -1016,7 +1151,7 @@ function calmHelp(){clearInterval(calmT);notify("need","Destek istiyor",`${S.use
 
 /* ---------- Kaplamalar ---------- */
 let stream=null,rec=null,SZT=null;
-function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}clearInterval(calmT);clearInterval(SZT);SEE.img=null;}
+function stopMedia(){try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}try{if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.stop();rec=null;}}catch(e){}try{if("speechSynthesis"in window)speechSynthesis.cancel();}catch(e){}clearInterval(calmT);clearInterval(SZT);SEE.img=null;if(typeof stopSeeLive==="function")stopSeeLive();}
 function closeOv(){stopMedia();ov("");}
 function telOf(p){const d=String(p||"").replace(/[^\d+]/g,"");return d.length>=7?d:"";}
 function waOf(p){let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="90"+d.slice(1);else if(d.length===10&&d.startsWith("5"))d="90"+d;return d;}
@@ -1046,17 +1181,17 @@ function imOk(){S.stats.ok++;logAct("✅","\"İyiyim\" gönderdi");notify("ok","
   ov(`<div class="overlay ov-ok"><div class="big-av" style="background:#16A34A"><svg class="ico" viewBox="0 0 24 24" style="width:56px;height:56px;stroke-width:2.6">${P.check}</svg></div><h2>Teşekkürler</h2><p>Ailene "iyiyim" mesajı gönderildi.</p><button class="end" style="background:#16A34A" onclick="closeOv()" aria-label="Tamam">${ic("check")}</button></div>`);}
 function reminder(id){
   const r=S.routine.find(x=>x.id===id);if(!r||r.done)return;speakNow(`${r.title} zamanı`);cue();
-  ov(`<div class="overlay ov-rem"><span class="kicker">Hatırlatma · ${esc(r.time)}</span><div class="big-em">${r.icon}</div><h2>${esc(r.title)}</h2><p>Hazır olduğunda "Yaptım"a dokun.</p>
+  ov(`<div class="overlay ov-rem"><span class="kicker">Hatırlatma · ${esc(r.time)}</span>${bigVis(r)}<h2>${esc(r.title)}</h2><p>Hazır olduğunda "Yaptım"a dokun.</p>
     <div class="row2"><button class="obtn-ok" onclick="doneStep('${r.id}')">${ic("check")}Yaptım</button><button class="obtn-ghost" onclick="snooze('${r.id}')">10 dk sonra</button></div></div>`);
 }
 function doneStep(id){const r=S.routine.find(x=>x.id===id);if(!r)return;r.done=true;logAct(r.icon,`"${r.title}" adımını tamamladı`);notify("routine",`${r.title} tamamlandı`,`${S.userName} ${nowHM()}'de "${r.title}" adımını tamamladı.`);save();speakNow("Harika!");
-  ov(`<div class="overlay ov-ok"><div class="big-em">🌟</div><h2>Harika!</h2><p>"${esc(r.title)}" tamamlandı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
+  ov(`<div class="overlay ov-ok"><div class="big-ic ok" aria-hidden="true">${ic("check")}</div><h2>Harika!</h2><p>"${esc(r.title)}" tamamlandı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
 function snooze(id){const r=S.routine.find(x=>x.id===id);notify("routine","Hatırlatma ertelendi",`"${r?r.title:""}" 10 dakika ertelendi.`);logAct("⏰",`"${r?r.title:""}" ertelendi`);save();closeOv();toast("10 dakika sonra tekrar hatırlatacağım");}
 function limitScreen(id){
   const a=S.apps.find(x=>x.id===id);if(!a)return;
   const daily=dailyLeft()<=0;const lim=daily?S.limits.daily+totalBonus():appEff(id);const used=daily?totalUsage():(+S.usage[id]||0);const pend=!!S.pending[id];
   speakNow(daily?"Bugünkü ekran süren doldu":`${a.name} süren bugünlük doldu`);cue();
-  ov(`<div class="overlay ov-limit"><span class="kicker">Süre sınırı</span><div class="big-em">⏳</div>
+  ov(`<div class="overlay ov-limit"><span class="kicker">Süre sınırı</span><div class="big-ic" aria-hidden="true">${ic("hourglass")}</div>
     <h2>${daily?"Bugünkü ekran süren doldu":esc(a.name)+" süren bugünlük doldu"}</h2>
     <div class="meter" role="img" aria-label="${fmtMin(used)} / ${fmtMin(lim)}"><i style="width:100%"></i></div>
     <p>${fmtMin(used)} kullandın · sınır ${fmtMin(lim)}</p>
@@ -1065,7 +1200,7 @@ function limitScreen(id){
     <div class="row2"><button class="obtn-ghost" onclick="closeOv()">Ana ekrana dön</button></div></div>`);
 }
 function askMore(id){S.pending[id]=true;notify("request","Ek süre isteği",`${S.userName} ${appName(id)} için biraz daha süre istiyor.`,{req:{app:id,status:"pending"}});logAct("⏳",`${appName(id)} için ek süre istedi`);save();
-  ov(`<div class="overlay ov-rem"><div class="big-em">📨</div><h2>Ailene sordum</h2><p>Cevap gelince buraya yazacağım.</p><button class="end" style="background:#0F766E" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
+  ov(`<div class="overlay ov-rem"><div class="big-ic" aria-hidden="true">${ic("send")}</div><h2>Ailene sordum</h2><p>Cevap gelince buraya yazacağım.</p><button class="end" style="background:#0F766E" onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);}
 
 /* Sesli arama */
 function searchUI(){return `<a class="vsApp" id="vsApp" target="_blank" rel="noopener" hidden></a><div class="searchlinks" id="vsRes" hidden><a id="vsG" target="_blank" rel="noopener">Google'da ara</a><a id="vsY" class="yt" target="_blank" rel="noopener">▶ YouTube'da ara</a></div>
@@ -1115,7 +1250,7 @@ function medToday(id){return (S.medLog[dkey()]||{})[id];}
 function medState(m){const l=medToday(m.id);if(l&&l.st==="taken")return"taken";const n=toMin(nowHM()),t=toMin(m.time);if(n<t)return"later";if(n>=t+60)return"missed";return"due";}
 function medReminder(id){
   const m=S.meds.find(x=>x.id===id);if(!m||medState(m)==="taken")return;speakNow(`İlaç zamanı. ${m.name}. ${m.dose}`);cue();
-  ov(`<div class="overlay ov-rem"><span class="kicker">İlaç zamanı · ${esc(m.time)}</span>${m.photo?`<div class="big-av" style="border-radius:30px;background:#fff"><img src="${m.photo}" alt="${esc(m.name)} fotoğrafı"></div>`:`<div class="big-em" aria-hidden="true">${m.icon||"💊"}</div>`}
+  ov(`<div class="overlay ov-rem"><span class="kicker">İlaç zamanı · ${esc(m.time)}</span>${bigVis(m,2855)}
     <h2>${esc(m.name)}</h2><p>${esc(m.dose)}${m.note?` · ${esc(m.note)}`:""}</p><p style="font-size:15px">İlacını aldıktan sonra "Aldım"a dokun.</p>
     <div class="row2"><button class="obtn-ok" data-af onclick="medTaken('${m.id}')">${ic("check")}Aldım</button><button class="obtn-ghost" onclick="medSnooze('${m.id}')">10 dk sonra</button></div></div>`);
 }
@@ -1125,7 +1260,7 @@ function medTaken(id,by){
   notify("med",`${m.name} alındı`,by?`${m.name} (${m.dose}) ${nowHM()}'de verildi olarak işaretlendi.`:`${S.userName} ${nowHM()}'de "${m.name}" (${m.dose}) ilacını aldığını onayladı.`);save();
   if(by)return;
   speakNow("Aferin!");
-  ov(`<div class="overlay ov-ok"><div class="big-em" aria-hidden="true">🌟</div><h2>Aferin!</h2><p>"${esc(m.name)}" alındı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" data-af onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);
+  ov(`<div class="overlay ov-ok"><div class="big-ic ok" aria-hidden="true">${ic("check")}</div><h2>Aferin!</h2><p>"${esc(m.name)}" alındı. Ailene haber verdim.</p><button class="end" style="background:#16A34A" data-af onclick="closeOv();renderHome()" aria-label="Tamam">${ic("check")}</button></div>`);
 }
 function medSnooze(id){const m=S.meds.find(x=>x.id===id);if(!m)return;MEDSNOOZE[id]=Date.now()+10*60000;notify("med","İlaç ertelendi",`"${m.name}" 10 dakika ertelendi.`);logAct("⏰",`"${m.name}" ilacı ertelendi`);save();closeOv();renderHome();toast("10 dakika sonra tekrar hatırlatacağım");}
 function medTick(){
@@ -1139,45 +1274,133 @@ function medTick(){
 function medAdherence(days){let tot=0,ok=0;for(let i=0;i<days;i++){const d=daysAgo(i),k=dkey(d),log=S.medLog[k]||{};S.meds.forEach(m=>{if(m.since&&k<m.since)return;if(i===0&&medState(m)!=="taken"&&medState(m)!=="missed")return;tot++;if(log[m.id]&&log[m.id].st==="taken")ok++;});}return tot?Math.round(ok/tot*100):null;}
 
 /* ---------- Ne görüyorum (cihaz üzerinde görüntü tanıma) ---------- */
-let SEE={mode:"obj",busy:false,img:null},COCO=null,TESS=null;const LOADS={};
+let SEE={mode:"all",busy:false,img:null},COCO=null,TESS=null;const LOADS={};
 const COCO_TR={person:"kişi",bicycle:"bisiklet",car:"araba",motorcycle:"motosiklet",airplane:"uçak",bus:"otobüs",train:"tren",truck:"kamyon",boat:"tekne","traffic light":"trafik ışığı","fire hydrant":"yangın musluğu","stop sign":"dur tabelası","parking meter":"otopark sayacı",bench:"bank",bird:"kuş",cat:"kedi",dog:"köpek",horse:"at",sheep:"koyun",cow:"inek",elephant:"fil",bear:"ayı",zebra:"zebra",giraffe:"zürafa",backpack:"sırt çantası",umbrella:"şemsiye",handbag:"el çantası",tie:"kravat",suitcase:"bavul",frisbee:"frizbi",skis:"kayak",snowboard:"kar kayağı","sports ball":"top",kite:"uçurtma","baseball bat":"sopa","baseball glove":"eldiven",skateboard:"kaykay",surfboard:"sörf tahtası","tennis racket":"raket",bottle:"şişe","wine glass":"kadeh",cup:"bardak",fork:"çatal",knife:"bıçak",spoon:"kaşık",bowl:"kase",banana:"muz",apple:"elma",sandwich:"sandviç",orange:"portakal",broccoli:"brokoli",carrot:"havuç","hot dog":"sosisli",pizza:"pizza",donut:"halka tatlı",cake:"pasta",chair:"sandalye",couch:"kanepe","potted plant":"saksı çiçeği",bed:"yatak","dining table":"masa",toilet:"klozet",tv:"televizyon",laptop:"dizüstü bilgisayar",mouse:"fare",remote:"kumanda",keyboard:"klavye","cell phone":"telefon",microwave:"mikrodalga",oven:"fırın",toaster:"tost makinesi",sink:"lavabo",refrigerator:"buzdolabı",book:"kitap",clock:"saat",vase:"vazo",scissors:"makas","teddy bear":"oyuncak ayı","hair drier":"saç kurutma makinesi",toothbrush:"diş fırçası"};
 function loadScript(src){if(LOADS[src])return LOADS[src];LOADS[src]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.async=true;sc.crossOrigin="anonymous";sc.onload=()=>res();sc.onerror=()=>{delete LOADS[src];rej(new Error("yüklenemedi"));};document.head.appendChild(sc);});return LOADS[src];}
 async function getCoco(){if(COCO)return COCO;await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js");await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js");COCO=await cocoSsd.load({base:"lite_mobilenet_v2"});return COCO;}
 async function getTess(){if(TESS)return TESS;await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");TESS=await Tesseract.createWorker("tur");return TESS;}
+function seeFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{SEE.img=img;try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}const c=document.getElementById("seeCam");if(c){c.innerHTML="";const im=document.createElement("img");im.src=r.result;im.alt="Seçilen fotoğraf";c.appendChild(im);const a=document.createElement("span");a.className="aim";a.id="seeAim";a.hidden=SEE.mode!=="color";c.appendChild(a);}seeShoot();};img.src=r.result;};r.readAsDataURL(f);}
+function frameCanvas(){const v=document.getElementById("seeV");let src=null,w=0,h=0;if(SEE.img){src=SEE.img;w=src.naturalWidth;h=src.naturalHeight;}else if(v&&v.videoWidth){src=v;w=v.videoWidth;h=v.videoHeight;}if(!src||!w)return null;const sc=Math.min(1,1280/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext("2d").drawImage(src,0,0,c.width,c.height);return c;}
+const listTr=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" ve "+a[a.length-1];
+/* ---- Ne görüyorum v2: ortam + eşyalar + konum + ışık + yazı/para ipucu (tamamı cihazda) ---- */
+const CLIP_MODEL="Xenova/mobileclip_s0";let CLIP=null,CLIP_P=null,SEE_LIVE=null,SEE_LAST="";
+function clipDecode(b64,n,dim){const bin=atob(b64),u=new Uint16Array(bin.length/2);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);const out=[];for(let r=0;r<n;r++){const v=new Float32Array(dim);for(let j=0;j<dim;j++)v[j]=u[r*dim+j]/32767.5-1;out.push(v);}return out;}
+function getClip(){
+  if(CLIP)return Promise.resolve(CLIP);if(CLIP_P)return CLIP_P;
+  CLIP_P=(async()=>{
+    const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2");
+    T.env.allowLocalModels=false;
+    const lab=await (await fetch("clip-tr.json")).json();
+    const proc=await T.AutoProcessor.from_pretrained(CLIP_MODEL);
+    let vm=null;for(const dtype of ["fp16","fp32"]){try{vm=await T.CLIPVisionModelWithProjection.from_pretrained(CLIP_MODEL,{dtype});break;}catch(e){vm=null;}}
+    if(!vm)throw new Error("model yüklenemedi");
+    CLIP={T,proc,vm,scenes:lab.scenes,objects:lab.objects,S:clipDecode(lab.S,lab.scenes.length,lab.dim),O:clipDecode(lab.O,lab.objects.length,lab.dim)};
+    return CLIP;
+  })().catch(e=>{CLIP_P=null;throw e;});
+  return CLIP_P;
+}
+function softmaxT(xs,t){const m=Math.max(...xs),e=xs.map(x=>Math.exp((x-m)*t)),s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s);}
+async function clipAnalyze(canvas){
+  const C=await getClip();const img=C.T.RawImage.fromCanvas(canvas);
+  const {image_embeds}=await C.vm(await C.proc(img));const v=Array.from(image_embeds.data);let n=0;for(const x of v)n+=x*x;n=Math.sqrt(n)||1;
+  const sims=E=>E.map(e=>{let s=0;for(let i=0;i<e.length;i++)s+=e[i]*v[i];return s/n;});
+  const ps=softmaxT(sims(C.S),100),po=softmaxT(sims(C.O),100);
+  const rank=(p,names)=>p.map((x,i)=>({name:names[i],p:x})).sort((a,b)=>b.p-a.p);
+  return {scenes:rank(ps,C.scenes),objects:rank(po,C.objects)};
+}
+function lumOf(c){const ctx=c.getContext("2d"),w=Math.min(64,c.width),h=Math.min(64,c.height),t=document.createElement("canvas");t.width=w;t.height=h;t.getContext("2d").drawImage(c,0,0,w,h);const d=t.getContext("2d").getImageData(0,0,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];return s/(d.length/4)/255;}
+const TEXTY=["tabela","yazılı kağıt","ilaç prospektüsü","menü","fatura","kitap","defter","takvim"];
+const MONEY=["para","bozuk para"];
+function sceneSentence(sc){
+  const a=sc[0],b=sc[1];if(!a)return "";
+  if(a.p>=.6)return `Burası bir ${a.name}.`;
+  if(a.p>=.35)return `Burası bir ${a.name} gibi görünüyor.`;
+  if(a.p+b.p>=.55)return `Burası ${a.name} ya da ${b.name} olabilir.`;
+  return "";
+}
+async function describeAll(c){
+  const res={say:[],chips:[],text:false,money:false,key:""};
+  const lum=lumOf(c);
+  const [cr,kr]=await Promise.allSettled([clipAnalyze(c),getCoco().then(m=>m.detect(c))]);
+  const W=c.width;
+  if(cr.status==="fulfilled"){const s=sceneSentence(cr.value.scenes);if(s)res.say.push(s);res.chips.push(...cr.value.scenes.slice(0,2).filter(x=>x.p>=.2).map(x=>`${x.name} %${Math.round(x.p*100)}`));}
+  const dets=kr.status==="fulfilled"?kr.value.filter(x=>x.score>=(x.class==="person"?.5:.6)):[];
+  const people=dets.filter(x=>x.class==="person");
+  if(people.length===1)res.say.push("Önünde bir kişi var.");else if(people.length>1)res.say.push(`${people.length} kişi var.`);
+  const pos={Solunda:[],Önünde:[],Sağında:[]},seen=new Set();
+  const cnt={};dets.filter(x=>x.class!=="person").forEach(x=>{const n=COCO_TR[x.class]||x.class;const cx=(x.bbox[0]+x.bbox[2]/2)/W;const p=cx<.34?"Solunda":cx>.66?"Sağında":"Önünde";const k=p+"|"+n;cnt[k]=(cnt[k]||0)+1;seen.add(n);});
+  Object.entries(cnt).forEach(([k,c2])=>{const [p,n]=k.split("|");pos[p].push(c2>1?`${c2} ${n}`:`bir ${n}`);});
+  Object.entries(pos).forEach(([p,l])=>{if(l.length)res.say.push(`${p} ${listTr(l)} var.`);});
+  if(cr.status==="fulfilled"){
+    const objs=cr.value.objects;
+    res.text=objs.slice(0,4).some(o=>TEXTY.includes(o.name)&&o.p>=.2);
+    res.money=objs.slice(0,3).some(o=>MONEY.includes(o.name)&&o.p>=.25);
+    const extra=objs.filter(o=>o.p>=.2&&!seen.has(o.name)&&!TEXTY.includes(o.name)&&!MONEY.includes(o.name)).slice(0,3).map(o=>o.name);
+    if(extra.length)res.say.push(`${dets.length?"Ayrıca ":""}${listTr(extra.map(x=>"bir "+x))} görüyorum.`.replace(/^b/,"B"));
+    res.chips.push(...objs.slice(0,5).filter(o=>o.p>=.1).map(o=>`${o.name} %${Math.round(o.p*100)}`));
+  }
+  if(res.money)res.say.push("Para görüyorum. Değerini öğrenmek için Yazı düğmesine dokun.");
+  else if(res.text)res.say.push("Burada yazı var gibi. Okumamı istersen Yazı düğmesine dokun.");
+  if(lum<.16)res.say.push("Ortam çok karanlık; ışığı açarsan daha iyi görürüm.");
+  if(!res.say.length)res.say.push(cr.status==="rejected"&&kr.status==="rejected"?"Tanıma modelleri indirilemedi. İnternet bağlantısını kontrol et.":"Emin olamadım. Biraz uzaklaş ya da yaklaş ve tekrar dene.");
+  res.key=res.say.join(" ").replace(/\d+ kişi/,"k");
+  return res;
+}
+function moneyFrom(text){
+  const t=trl(text).replace(/\s+/g," ");if(!/lira|merkez bankas/.test(t))return "";
+  const words={"beş":5,"on":10,"yirmi":20,"elli":50,"yüz":100,"iki yüz":200};
+  for(const [w,v] of Object.entries(words).sort((a,b)=>b[0].length-a[0].length))if(new RegExp(`(^|\\s)${w} türk lira`).test(t))return `${v} Türk lirası`;
+  const m=t.match(/\b(200|100|50|20|10|5)\b/);return m?`${m[1]} Türk lirası`:"";
+}
 async function openSee(){
-  SEE.busy=false;SEE.img=null;
+  SEE.busy=false;SEE.img=null;stopSeeLive();
   ov(`<div class="see" aria-label="Ne görüyorum">
-    <div class="top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>Ne görüyorum?</h2></div>
+    <div class="top"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button><h2>Ne görüyorum?</h2><button class="backbtn" id="seeLiveBtn" aria-pressed="false" onclick="toggleSeeLive()">${ic("play")}Canlı</button></div>
     <div class="cam" id="seeCam"><video id="seeV" autoplay muted playsinline aria-label="Kamera görüntüsü"></video><span class="aim" id="seeAim" hidden></span></div>
-    <div class="modes" role="group" aria-label="Neye bakalım" data-sg>${[["obj","🧸 Nesne"],["text","📝 Yazı"],["color","🎨 Renk"]].map(([k,l])=>`<button data-m="${k}" aria-pressed="${SEE.mode===k}" onclick="seeMode('${k}')">${l}</button>`).join("")}</div>
-    <div class="seeres" id="seeRes" aria-live="polite"><b>Kamerayı tut, sonra “Bak ve söyle”ye dokun</b><p>Görüntü yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</p></div>
-    <div class="acts"><label class="ghostb">${ic("photo2")}<input type="file" accept="image/*" hidden onchange="seeFile(this)">Fotoğraf</label><button class="shoot" data-af onclick="seeShoot()">${ic("eye")}Bak ve söyle</button></div></div>`);
-  speakNow("Ne görüyorum. Kamerayı tut, sonra Bak ve söyle düğmesine dokun.");
+    <div class="modes" role="group" aria-label="Neye bakalım" data-sg>${[["all","eye","Anlat"],["text","clip","Yazı · para"],["color","scan","Renk"]].map(([k,i,l])=>`<button data-m="${k}" aria-pressed="${SEE.mode===k}" onclick="seeMode('${k}')">${ic(i)} ${l}</button>`).join("")}</div>
+    <div class="seeres" id="seeRes" aria-live="polite"><b>Kamerayı çevirip “Bak ve anlat”a dokun</b><p>Ortamı, eşyaları ve nerede olduklarını söylerim. Görüntü yalnızca bu cihazda işlenir; hiçbir yere gönderilmez.</p></div>
+    <div class="acts"><label class="ghostb">${ic("photo2")}<input type="file" accept="image/*" hidden onchange="seeFile(this)">Fotoğraf</label><button class="shoot" data-af onclick="seeShoot()">${ic("eye")}<span id="shootL">Bak ve anlat</span></button></div></div>`);
+  speakNow("Ne görüyorum. Kamerayı çevir ve Bak ve anlat düğmesine dokun.");
   seeMode(SEE.mode,true);logAct("👁️","Ne görüyorum'u açtı");save();
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("yok");
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
     const v=document.getElementById("seeV");if(!v||SEE.img){st.getTracks().forEach(t=>t.stop());return;}stream=st;v.srcObject=st;
   }catch(e){const c=document.getElementById("seeCam");if(c&&!SEE.img)c.innerHTML=`<div class="nocam">${ic("camera")}<br>Kamera açılamadı${e&&e.name==="NotAllowedError"?" (izin verilmedi)":""}.<br>“Fotoğraf” ile bir resim seçebilirsin.</div>`;}
 }
-function seeMode(k,quiet){SEE.mode=k;document.querySelectorAll(".see .modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));const a=document.getElementById("seeAim");if(a)a.hidden=k!=="color";
-  if(!quiet)speakNow(k==="obj"?"Nesne":k==="text"?"Yazı":"Renk");
-  if(k==="obj")getCoco().catch(()=>{});}
-function seeFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{SEE.img=img;try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}catch(e){}const c=document.getElementById("seeCam");if(c){c.innerHTML="";const im=document.createElement("img");im.src=r.result;im.alt="Seçilen fotoğraf";c.appendChild(im);const a=document.createElement("span");a.className="aim";a.id="seeAim";a.hidden=SEE.mode!=="color";c.appendChild(a);}seeShoot();};img.src=r.result;};r.readAsDataURL(f);}
-function frameCanvas(){const v=document.getElementById("seeV");let src=null,w=0,h=0;if(SEE.img){src=SEE.img;w=src.naturalWidth;h=src.naturalHeight;}else if(v&&v.videoWidth){src=v;w=v.videoWidth;h=v.videoHeight;}if(!src||!w)return null;const sc=Math.min(1,1280/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext("2d").drawImage(src,0,0,c.width,c.height);return c;}
-function seeSay(h,p,quiet){const r=document.getElementById("seeRes");if(!r)return;r.innerHTML=`<b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:""}`;if(!quiet)speakNow(h+(p&&h==="Okudum:"?" "+p:""));}
-const listTr=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" ve "+a[a.length-1];
+function seeMode(k,quiet){
+  if(!["all","text","color"].includes(k))k="all";SEE.mode=k;
+  document.querySelectorAll(".see .modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));
+  const a=document.getElementById("seeAim");if(a)a.hidden=k!=="color";
+  const l=document.getElementById("shootL");if(l)l.textContent=k==="all"?"Bak ve anlat":k==="text"?"Yazıyı oku":"Rengi söyle";
+  if(!quiet)speakNow(k==="all"?"Anlat":k==="text"?"Yazı ve para":"Renk");
+  if(k==="all"){getClip().catch(()=>{});getCoco().catch(()=>{});}
+  if(k==="text")getTess().catch(()=>{});
+}
+function seeSay(h,p,quiet,chips){const r=document.getElementById("seeRes");if(!r)return;r.innerHTML=`<b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:""}${chips&&chips.length?`<div class="chips2" aria-label="Tahminler">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}`;if(!quiet)speakNow(h+(p&&(h==="Okudum:"||h.endsWith("banknot gibi görünüyor."))?" "+p:""));}
 async function seeShoot(){
   if(SEE.busy)return;const c=frameCanvas();if(!c){seeSay("Görüntü yok","Kamera açılmadıysa “Fotoğraf” ile bir resim seç.");return;}SEE.busy=true;
   try{
     if(SEE.mode==="color"){seeSay(`Bu renk: ${colorName(c)}`,"Ortadaki çerçeveye bakıyorum.");}
-    else if(SEE.mode==="obj"){seeSay("Bakıyorum…","İlk kullanımda tanıma modeli indirilir (internet gerekli).",true);const m=await getCoco();const pr=(await m.detect(c)).filter(x=>x.score>=.5);
-      if(!pr.length)seeSay("Emin olamadım","Biraz yaklaştır, ışığı artır ve tekrar dene.");
-      else{const cnt={};pr.forEach(x=>{const n=COCO_TR[x.class]||x.class;cnt[n]=(cnt[n]||0)+1;});const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,k])=>k>1?`${k} ${n}`:`bir ${n}`);seeSay(listTr(parts)+" görüyorum","");logAct("👁️",`Ne görüyorum: ${listTr(parts)}`);}}
+    else if(SEE.mode==="all"){
+      if(!CLIP)seeSay("Bakıyorum…","İlk kullanımda tanıma modelleri indirilir (yaklaşık 30 MB, internet gerekli). Sonra internetsiz de çalışır.",true);
+      const r=await describeAll(c);SEE_LAST=r.key;seeSay(r.say.join(" "),"",false,r.chips);logAct("👁️",`Ne görüyorum: ${r.say[0]}`);}
     else{seeSay("Okuyorum…","İlk kullanımda Türkçe yazı modeli indirilir (internet gerekli, biraz sürebilir).",true);const w=await getTess();const r=await w.recognize(c);const tx=(r.data.text||"").replace(/[ \t]+/g," ").replace(/\n{2,}/g,"\n").trim();
-      if(tx.replace(/\W/g,"").length<2)seeSay("Yazı bulamadım","Yazıyı kameraya düz tut, yaklaştır ve tekrar dene.");else seeSay("Okudum:",tx);}
+      const money=moneyFrom(tx);
+      if(money)seeSay(`Bu bir ${money} banknot gibi görünüyor.`,"Emin olmak için banknotu düz tut ve bir kez daha dene.");
+      else if(tx.replace(/\W/g,"").length<2)seeSay("Yazı bulamadım","Yazıyı kameraya düz tut, yaklaştır ve tekrar dene.");else seeSay("Okudum:",tx);}
   }catch(e){seeSay("Şu an yapılamadı","İnternet bağlantısını kontrol edip tekrar dene.");}
   SEE.busy=false;save();
 }
+function stopSeeLive(){clearInterval(SEE_LIVE);SEE_LIVE=null;const b=document.getElementById("seeLiveBtn");if(b){b.setAttribute("aria-pressed","false");b.innerHTML=ic("play")+"Canlı";}}
+function toggleSeeLive(){
+  if(SEE_LIVE){stopSeeLive();speakNow("Canlı anlatım durdu");return;}
+  if(SEE.mode!=="all")seeMode("all",true);
+  const b=document.getElementById("seeLiveBtn");if(b){b.setAttribute("aria-pressed","true");b.innerHTML=ic("pause")+"Durdur";}
+  speakNow("Canlı anlatım açık. Değişiklik olunca söyleyeceğim.");SEE_LAST="";
+  SEE_LIVE=setInterval(async()=>{if(!document.getElementById("seeV")){stopSeeLive();return;}if(SEE.busy||(window.speechSynthesis&&speechSynthesis.speaking))return;const c=frameCanvas();if(!c)return;SEE.busy=true;
+    try{const r=await describeAll(c);if(r.key!==SEE_LAST){SEE_LAST=r.key;seeSay(r.say.join(" "),"",false,r.chips);}}catch(e){}SEE.busy=false;},3500);
+}
+
 function colorName(c){
   const ctx=c.getContext("2d"),z=Math.max(4,Math.round(Math.min(c.width,c.height)*.12)),x=Math.round(c.width/2-z/2),y=Math.round(c.height/2-z/2),d=ctx.getImageData(x,y,z,z).data;
   let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}r/=n*255;g/=n*255;b/=n*255;
@@ -1243,7 +1466,7 @@ function showAbout(fromChild){
   const ec=S.contacts.map(c=>`${esc(c.name)} — ${esc(c.rel||"")}${c.phone?` · ${esc(c.phone)}`:""}`).join("<br>");
   ov(`<div class="about" role="dialog" aria-label="Beni tanı kartı"><div class="in">
     <div style="display:flex;align-items:center;gap:10px"><button class="backbtn" onclick="${fromChild?'sosBack()':'closeOv()'}">${ic("back")}Geri</button><span style="margin-left:auto">${brand(34)}</span></div>
-    <div class="idcard"><div class="head"><span class="avatar">${esc(initials(S.userName))}</span><div><b>${esc(S.userName)}</b><small>Beni tanı kartı${a.birth?" · "+esc(a.birth):""}</small></div></div>
+    <div class="idcard"><div class="head"><span class="avatar">${meAvatar()}</span><div><b>${esc(S.userName)}</b><small>Beni tanı kartı${a.birth?" · "+esc(a.birth):""}</small></div></div>
       ${secs||'<div class="sec"><p class="hint">Kart henüz doldurulmadı.</p></div>'}
       <div class="sec"><h4>📞 Acil durumda arayın</h4><p>${ec||"—"}</p></div></div>
     <div class="btnrow"><button class="btn" onclick="shareAbout()">${ic("share")}Paylaş</button><button class="btn ghost" onclick="copyAbout()">${ic("copy")}Kopyala</button></div>
@@ -1360,7 +1583,7 @@ function wireWeek(){
   host.querySelectorAll(".hit").forEach(h=>{const i=+h.dataset.i;h.addEventListener("pointerenter",()=>show(i));h.addEventListener("pointerdown",()=>show(i));h.addEventListener("focus",()=>show(i));h.addEventListener("pointerleave",hide);h.addEventListener("blur",hide);});
 }
 function togglePause(){S.paused=!S.paused;notify("info",S.paused?"Mola verildi":"Mola bitti",S.paused?"Tablet molada: yalnızca arama, Konuş ve SOS açık.":"Tablet yeniden kullanılabilir.");logAct(S.paused?"☕":"▶️",S.paused?"Ebeveyn mola verdi":"Ebeveyn molayı bitirdi");save();renderParent();toast(S.paused?"Mola verildi":"Mola bitti");}
-function sendReminder(){const r=S.routine.find(x=>!x.done);if(!r){toast("Bugünkü tüm rutin adımları tamamlandı 🎉");return;}S.pendingReminder=r.id;logAct("🔔",`"${r.title}" hatırlatması gönderildi`);save();toast(`"${r.title}" hatırlatması gönderildi — kilitleyince ekranda açılır`);}
+function sendReminder(){const r=S.routine.find(x=>!x.done);if(!r){toast("Bugünkü tüm rutin adımları tamamlandı");return;}S.pendingReminder=r.id;logAct("🔔",`"${r.title}" hatırlatması gönderildi`);save();toast(`"${r.title}" hatırlatması gönderildi — kilitleyince ekranda açılır`);}
 
 /* ---------- BİLDİRİMLER ---------- */
 const NTYPE={med:["pill","İlaç"],medmiss:["pill","İlaç"],seizure:["activity","Nöbet"],sos:["alert","Acil"],need:["alert","İhtiyaç"],ok:["check","İyiyim"],request:["hourglass","İstek"],limit:["timer","Süre"],routine:["calendar","Rutin"],battery:["battery","Şarj"],call:["phone","Arama"],talk:["talk","Konuş"],info:["bell","Bilgi"]};
@@ -1398,11 +1621,11 @@ function medMarkByName(nid){const n=S.notifs.find(x=>x.id===nid);if(!n)return;n.
 function viewHealth(){
   const rows=S.meds.map(m=>{const st=medState(m),l=medToday(m.id);
     const pill=st==="taken"?`<span class="pill ok">${ic("check")}${esc(l.t)}${l.by?" · verildi":""}</span>`:st==="missed"?`<span class="pill no">Onay yok</span>`:st==="due"?`<span class="pill warn">Şimdi</span>`:`<span class="pill">${esc(m.time)}</span>`;
-    return `<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||"💊")}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.note?" · "+esc(m.note):""}</small></div><div class="acts">${pill}${st!=="taken"&&st!=="later"?`<button class="mini okb" onclick="medMark('${m.id}')">Verildi</button>`:""}</div></div>`;}).join("")||'<p class="hint">Henüz ilaç eklenmedi.</p>';
+    return `<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${medVis(m)}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.note?" · "+esc(m.note):""}</small></div><div class="acts">${pill}${st!=="taken"&&st!=="later"?`<button class="mini okb" onclick="medMark('${m.id}')">Verildi</button>`:""}</div></div>`;}).join("")||'<p class="hint">Henüz ilaç eklenmedi.</p>';
   const a7=medAdherence(7),a30=medAdherence(30);
   const days=[...Array(7)].map((_,i)=>{const d=daysAgo(6-i),k=dkey(d),log=S.medLog[k]||{};const due=S.meds.filter(m=>!(m.since&&k<m.since)&&!(i===6&&["later","due"].includes(medState(m))));const ok=due.filter(m=>log[m.id]&&log[m.id].st==="taken").length;return {l:i===6?"Bugün":d.toLocaleDateString("tr-TR",{weekday:"short"}).replace(".",""),ok,n:due.length};});
   const dots=`<div class="medweek" role="img" aria-label="Son 7 gün ilaç uyumu">${days.map(d=>`<span class="md ${!d.n?'':d.ok===d.n?'full':d.ok?'part':'none'}" title="${d.l}: ${d.ok}/${d.n}"><i>${d.n?d.ok+"/"+d.n:"—"}</i><small>${d.l}</small></span>`).join("")}</div><table class="sr"><caption>Son 7 gün ilaç uyumu</caption>${days.map(d=>`<tr><td>${d.l}</td><td>${d.ok}/${d.n}</td></tr>`).join("")}</table>`;
-  const medList=S.meds.map(m=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${m.photo?`<img src="${m.photo}" alt="">`:(m.icon||"💊")}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.photo?" · 📷":""}</small></div><div class="acts"><button class="mini" onclick="editMed('${m.id}')">Düzenle</button><button class="mini danger" onclick="delItem('meds','${m.id}')">Sil</button></div></div>`).join("")||'<p class="hint">İlaç ekleyin; saatinde büyük, resimli bir hatırlatma çıkar ve "Aldım" onayı size bildirilir.</p>';
+  const medList=S.meds.map(m=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:22px">${medVis(m)}</span><div class="meta"><b>${esc(m.name)}</b><small>${esc(m.time)} · ${esc(m.dose)}${m.photo?" · 📷":""}</small></div><div class="acts"><button class="mini" onclick="editMed('${m.id}')">Düzenle</button><button class="mini danger" onclick="delItem('meds','${m.id}')">Sil</button></div></div>`).join("")||'<p class="hint">İlaç ekleyin; saatinde büyük, resimli bir hatırlatma çıkar ve "Aldım" onayı size bildirilir.</p>';
   let sz="";
   if(szOn()){const st=szStats(),pl=S.seizurePlan;
     const list=S.seizures.slice(0,8).map(z=>`<div class="row"><span class="av" style="background:var(--crit-soft);color:var(--sos)">${ic("activity")}</span><div class="meta"><b>${esc(fmtDT(z.at))} · ${esc(fmtSec(z.dur))}</b><small>${esc(z.type)}${z.trig&&z.trig.length?" · "+esc(z.trig.join(", ")):""}${z.rescue?" · acil ilaç verildi":""}${z.note?" · "+esc(z.note):""}</small></div><div class="acts"><button class="mini" onclick="editSeizure('${z.id}')">Düzenle</button><button class="mini danger" onclick="delItem('seizures','${z.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kayıt yok.</p>';
@@ -1417,6 +1640,7 @@ function viewHealth(){
     sz=card("activity","Nöbet günlüğü","Epilepsi / kronik profili için",`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Nöbet anında süre tutan zamanlayıcı, ilk yardım adımları, tetikleyici ve sonrası notları; doktora tek dokunuşla özet.</p><button class="btn ghost" onclick="S.settings.seizureOn=true;save();renderParent()">Nöbet günlüğünü aç</button>`);
   }
   return `
+    ${viewVaultCard()}
     ${card("pill","Bugünkü ilaçlar",a7===null?"Onaylar burada görünür":`Son 7 gün uyum %${a7}${a30!==null?` · 30 gün %${a30}`:""}`,`${rows}${S.meds.length?dots:""}`)}
     ${card("pill","İlaç listesi","Saat, doz ve kutunun fotoğrafı",medList,`<button class="btn add" onclick="editMed()">${ic("plus")}Ekle</button>`)}
     ${sz}
@@ -1464,10 +1688,10 @@ function editSeizure(id,pre){
       S.seizures.sort((a,b)=>String(b.at).localeCompare(String(a.at)));save();TAB="saglik";renderParent();toast("Nöbet kaydedildi");return true;});
 }
 function editMed(id){
-  const m=id?S.meds.find(x=>x.id===id):{name:"",dose:"",time:"09:00",icon:"💊",photo:"",note:""};if(!m)return;MP=m.photo||"";ME=m.icon||"💊";
+  const m=id?S.meds.find(x=>x.id===id):{name:"",dose:"",time:"09:00",icon:"💊",a:2855,photo:"",note:""};if(!m)return;MP=m.photo||"";ME=m.icon||"💊";MAE=ME;MAA=+(m.a||2855);
   openModal(id?"İlacı düzenle":"İlaç ekle",`
-    <div class="field"><label>Fotoğraf — kutusu ya da ilacın kendisi (tanımak için)</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:var(--surface-2);color:var(--ink)">${MP?`<img src="${MP}" alt="">`:ME}</span>
-      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickMedPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';document.getElementById('m_pv').innerHTML=ME">Kaldır</button></div></div>
+    <div class="field"><label>Fotoğraf — kutusu ya da ilacın kendisi (tanımak için)</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:#fff;color:var(--ink);border-radius:16px">${aacPrev()}</span>
+      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickMedPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';document.getElementById('m_pv').innerHTML=aacPrev()">Kaldır</button></div></div>
     <div class="field"><label for="md_n">İlaç adı</label><input id="md_n" type="text" maxlength="40" value="${esc(m.name)}" placeholder="Örn. Sabah ilacı"></div>
     <div class="field"><label for="md_d">Doz</label><input id="md_d" type="text" maxlength="40" value="${esc(m.dose)}" placeholder="Örn. 1 tablet"></div>
     <div class="field"><label for="md_t">Saat</label><input id="md_t" type="time" value="${esc(m.time)}"></div>
@@ -1476,7 +1700,173 @@ function editMed(id){
     ()=>{const n=document.getElementById("md_n").value.trim();if(!n)return false;const data={name:n,dose:document.getElementById("md_d").value.trim()||"1 doz",time:document.getElementById("md_t").value||"09:00",note:document.getElementById("md_x").value.trim(),photo:MP,icon:ME};
       if(id)Object.assign(m,data);else S.meds.push({id:uid(),since:dkey(),...data});S.meds.sort((a,b)=>toMin(a.time)-toMin(b.time));save();renderParent();toast("İlaç kaydedildi");return true;});
 }
-function pickMedPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,320,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=MP?`<img src="${MP}" alt="">`:ME;});}
+function pickMedPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,320,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=aacPrev();});}
+
+/* ================= SAĞLIK KASASI (E-Nabız benzeri aile sağlık dosyası) ================= */
+const RCATS=[["rapor","Rapor / ÇÖZGER",39927],["epikriz","Epikriz",3116],["tahlil","Tahlil",36591],["goruntu","Görüntüleme (MR, röntgen)",2467],["recete","Reçete",2855],["asi","Aşı",2467],["ameliyat","Ameliyat / yatış",3116],["resmi","Resmî belge (vesayet, kimlik)",21802],["diger","Diğer",4729]];
+const TCATS=[["tani","Tanı"],["ameliyat","Ameliyat"],["yatis","Hastane yatışı"],["asi","Aşı"],["kontrol","Kontrol / muayene"],["rapor","Rapor"],["terapi","Terapi / eğitim"],["diger","Diğer"]];
+const HP_F=[["diagnoses","Tanılar","Örn. Serebral palsi (doğuştan), hafif zihinsel yetersizlik"],["disability","Engel durumu","Örn. Engel türü, oranı, rapor tarihi ve geçerlilik"],["surgeries","Ameliyatlar / yatışlar","Örn. 2010 kalça ameliyatı"],["devices","Cihazlar / yardımcı araçlar","Örn. Tekerlekli sandalye, ortez, gözlük"],["vaccines","Aşılar","Örn. Çocukluk aşıları tam; 2025 grip aşısı"],["doctors","Doktorları","Örn. Nöroloji: Dr. … (… Hastanesi)"]];
+let VT="ozet",VCAT="all",VQ="";
+const rcatL=k=>(RCATS.find(c=>c[0]===k)||RCATS[RCATS.length-1])[1];
+const rcatP=k=>(RCATS.find(c=>c[0]===k)||RCATS[RCATS.length-1])[2];
+const vaultCloud=()=>window.CanSync&&CanSync.state().familyId&&CanSync.state().role&&S.consent&&S.consent.health;
+function fmtSize(b){b=+b||0;return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function fmtD(d){if(!d)return "—";const x=new Date(d);return isNaN(x)?d:x.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});}
+function vaultSummary(){
+  const a=S.about||{},hp=S.hp||{};
+  const out={name:S.userName,birth:a.birth,blood:a.blood,allergy:a.allergy,diagnoses:hp.diagnoses,disability:hp.disability,surgeries:hp.surgeries,devices:hp.devices,vaccines:hp.vaccines,doctors:hp.doctors||a.doctor,health:a.health,comm:a.comm,calm:a.calm,triggers:a.triggers,
+    meds:(S.meds||[]).map(m=>({name:m.name,dose:m.dose,time:m.time})),
+    timeline:vaultTimeline().slice(0,40).map(e=>({date:e.date,title:e.title,note:e.note||""}))};
+  if(typeof szOn==="function"&&szOn()&&S.seizures&&S.seizures.length){const st=szStats();out.seizures=`Son 30 günde ${st.n30} nöbet, ortalama ${fmtSec(st.avg)}. Son: ${fmtDT(S.seizures[0].at)} (${S.seizures[0].type}).`;}
+  return out;
+}
+function vaultTimeline(){
+  const ev=(S.htimeline||[]).map(e=>Object.assign({kind:"olay"},e));
+  (S.records||[]).forEach(r=>{if(r.date)ev.push({id:"r_"+r.id,date:r.date,title:r.name,cat:r.cat,note:rcatL(r.cat),kind:"belge",rec:r.id});});
+  return ev.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+}
+function viewVaultCard(){
+  const n=(S.records||[]).length,last=(S.records||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  return `<button class="vaultcard" onclick="openVault()"><span class="vk">${ic("id")}</span><span style="flex:1"><b>Sağlık kasası</b><small>${n} belge${last?` · son: ${esc(last.name)}`:""} · özet, zaman çizelgesi, doktora paylaşım</small></span><span class="go">Aç</span></button>`;
+}
+function openVault(tab){VT=tab||VT||"ozet";renderVault();}
+function renderVault(){
+  const tabs=[["ozet","Özet"],["zaman","Zaman çizelgesi"],["belge","Belgeler"],["paylas","Paylaşımlar"]];
+  let body="";
+  if(VT==="ozet")body=vaultOzet();else if(VT==="zaman")body=vaultZaman();else if(VT==="belge")body=vaultBelge();else body=vaultPaylas();
+  ov(`<div class="art vault" aria-label="Sağlık kasası"><div class="artin">
+    <div class="arttop"><button class="backbtn" onclick="closeOv();renderParent()">${ic("back")}Geri</button><span class="pill ${vaultCloud()?"ok":""}">${ic("lock")}${vaultCloud()?"Bulutta şifreli":"Yalnızca bu cihazda"}</span></div>
+    <h2>Sağlık kasası · ${esc(S.userName)}</h2>
+    <div class="vtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${VT===k}" onclick="VT='${k}';renderVault()">${l}</button>`).join("")}</div>
+    ${body}
+  </div></div>`);
+  if(VT==="paylas")vaultLoadShares();
+}
+function vaultOzet(){
+  const s=vaultSummary();
+  const f=(t,v)=>`<div class="vf"><h4>${t}</h4><p>${v&&String(v).trim()?esc(v):'<span class="hint">—</span>'}</p></div>`;
+  const meds=(s.meds||[]).map(m=>`${m.name} — ${m.dose} (${m.time})`).join("\n");
+  return `<div class="vgrid">${f("Kan grubu",s.blood)}${f("Doğum yılı",s.birth)}${f("Tanılar",s.diagnoses)}${f("Alerjiler",s.allergy)}${f("Engel durumu",s.disability)}${f("Kullandığı ilaçlar",meds)}${f("Cihazlar / yardımcı araçlar",s.devices)}${f("Ameliyatlar / yatışlar",s.surgeries)}${f("Aşılar",s.vaccines)}${f("Doktorları",s.doctors)}${s.seizures?f("Nöbetler",s.seizures):""}${f("Sağlık notu",s.health)}</div>
+    <div class="btnrow"><button class="btn" onclick="editHp()">${ic("clip")}Özeti düzenle</button><button class="btn ghost" onclick="printVault()">Yazdır / PDF</button><button class="btn ghost" onclick="VT='paylas';renderVault();setTimeout(newShare,50)">${ic("share")}Doktora paylaş</button></div>
+    <p class="hint">İlaçlar Sağlık sekmesinden, iletişim ve alerji bilgileri Beni tanı kartından gelir. Bu özet tanı ya da tedavi önerisi değildir; doktorunuzun kayıtları esastır.</p>`;
+}
+function editHp(){
+  const hp=S.hp||{},a=S.about||{};
+  openModal("Sağlık özeti",`
+    <div class="field"><label for="hp_blood">Kan grubu</label><input id="hp_blood" type="text" value="${esc(a.blood||"")}" placeholder="Örn. A Rh+"></div>
+    <div class="field"><label for="hp_allergy">Alerjiler</label><textarea id="hp_allergy" rows="2">${esc(a.allergy||"")}</textarea></div>
+    ${HP_F.map(([k,l,ph])=>`<div class="field"><label for="hp_${k}">${l}</label><textarea id="hp_${k}" rows="2" placeholder="${esc(ph)}">${esc(hp[k]||"")}</textarea></div>`).join("")}
+    <p class="hint">Kişisel sağlık bilgisidir. Aile hesabında sağlık rızası açıksa yalnızca aile cihazlarıyla şifreli eşitlenir.</p>`,
+    ()=>{S.hp=S.hp||{};HP_F.forEach(([k])=>S.hp[k]=document.getElementById("hp_"+k).value.trim());S.about.blood=document.getElementById("hp_blood").value.trim();S.about.allergy=document.getElementById("hp_allergy").value.trim();save();setTimeout(renderVault,0);toast("Özet kaydedildi");return true;});
+}
+function printVault(){
+  const s=vaultSummary(),w=window.open("","_blank");if(!w){toast("Açılır pencere engellendi");return;}
+  const row=(t,v)=>v&&String(v).trim()?`<tr><th>${esc(t)}</th><td>${esc(v).replace(/\n/g,"<br>")}</td></tr>`:"";
+  w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Sağlık özeti — ${esc(s.name)}</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#111}h1{font-size:22px;margin:0 0 4px}th{text-align:left;vertical-align:top;padding:6px 12px 6px 0;width:200px;color:#444}td{padding:6px 0}tr{border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%}ul{padding-left:18px}</style></head><body>
+    <h1>Sağlık özeti — ${esc(s.name)}</h1><p style="color:#666">Can uygulamasından ${new Date().toLocaleDateString("tr-TR")} tarihinde yazdırıldı. Kişisel sağlık bilgisidir.</p>
+    <table>${row("Doğum yılı",s.birth)}${row("Kan grubu",s.blood)}${row("Tanılar",s.diagnoses)}${row("Alerjiler",s.allergy)}${row("Engel durumu",s.disability)}${row("İlaçlar",(s.meds||[]).map(m=>`${m.name} — ${m.dose} (${m.time})`).join("\n"))}${row("Cihazlar",s.devices)}${row("Ameliyatlar / yatışlar",s.surgeries)}${row("Aşılar",s.vaccines)}${row("Nöbetler",s.seizures)}${row("Doktorları",s.doctors)}${row("İletişim şekli",s.comm)}${row("Sakinleştirenler",s.calm)}${row("Zorlayanlar",s.triggers)}${row("Not",s.health)}</table>
+    ${s.timeline.length?`<h2 style="font-size:16px;margin-top:20px">Zaman çizelgesi</h2><ul>${s.timeline.map(e=>`<li><b>${esc(e.date)}</b> — ${esc(e.title)}${e.note?" ("+esc(e.note)+")":""}</li>`).join("")}</ul>`:""}
+    <script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+function vaultZaman(){
+  const ev=vaultTimeline();let year="",html="";
+  ev.forEach(e=>{const y=String(e.date).slice(0,4);if(y!==year){year=y;html+=`<div class="vyear">${esc(y||"Tarihsiz")}</div>`;}
+    html+=`<div class="vev ${e.kind}"><span class="vdot">${e.kind==="belge"?`<img src="${ARA(rcatP(e.cat))}" alt="">`:ic("calendar")}</span><div style="flex:1"><b>${esc(e.title)}</b><small>${fmtD(e.date)}${e.kind==="olay"?" · "+esc((TCATS.find(c=>c[0]===e.cat)||["",""])[1]):" · belge"}${e.note&&e.kind==="olay"?" · "+esc(e.note):""}</small></div>${e.kind==="olay"?`<button class="mini" onclick="editEvent('${e.id}')">Düzenle</button>`:`<button class="mini" onclick="openRecord('${e.rec}')">Aç</button>`}</div>`;});
+  return `<div class="btnrow"><button class="btn" onclick="editEvent()">${ic("plus")}Olay ekle</button></div>
+    ${html||'<p class="empty">Henüz kayıt yok. Doğumdan bugüne önemli tanıları, ameliyatları, yatışları ve aşıları ekleyerek 24 yıllık sağlık öyküsünü tek yerde toplayın.</p>'}`;
+}
+function editEvent(id){
+  const e=id?(S.htimeline||[]).find(x=>x.id===id):{date:new Date().toISOString().slice(0,10),title:"",cat:"kontrol",note:""};if(!e)return;
+  openModal(id?"Olayı düzenle":"Olay ekle",`
+    <div class="field"><label for="ev_d">Tarih (yalnızca yıl da yazabilirsiniz)</label><input id="ev_d" type="text" value="${esc(e.date)}" placeholder="2010-05-14 ya da 2010"></div>
+    <div class="field"><label for="ev_t">Ne oldu?</label><input id="ev_t" type="text" maxlength="120" value="${esc(e.title)}" placeholder="Örn. Kalça ameliyatı"></div>
+    <div class="field"><label for="ev_c">Tür</label><select id="ev_c">${TCATS.map(([k,l])=>`<option value="${k}" ${e.cat===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="field"><label for="ev_n">Not</label><textarea id="ev_n" rows="2">${esc(e.note||"")}</textarea></div>
+    ${id?`<button type="button" class="btn ghost" style="color:var(--sos)" onclick="S.htimeline=S.htimeline.filter(x=>x.id!=='${id}');save();closeModal();renderVault()">Bu olayı sil</button>`:""}`,
+    ()=>{const t=document.getElementById("ev_t").value.trim(),d=document.getElementById("ev_d").value.trim();if(!t||!d)return false;const data={date:d,title:t,cat:document.getElementById("ev_c").value,note:document.getElementById("ev_n").value.trim()};S.htimeline=S.htimeline||[];if(id)Object.assign(e,data);else S.htimeline.push({id:uid(),...data});save();setTimeout(renderVault,0);return true;});
+}
+function vaultBelge(){
+  const q=trl(VQ);const list=(S.records||[]).filter(r=>(VCAT==="all"||r.cat===VCAT)&&(!q||trl(r.name+" "+(r.note||"")).includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const chips=[["all","Tümü"],...RCATS.map(c=>[c[0],c[1]])].map(([k,l])=>`<button class="chip" aria-pressed="${VCAT===k}" onclick="VCAT='${k}';renderVault()">${l}</button>`).join("");
+  const cloud=vaultCloud();
+  return `${cloud?`<div class="btnrow"><button class="btn" onclick="addRecords()">${ic("plus")}Belge ekle</button></div>`:`<div class="note">${ic("lock")}<span>Belgeleri saklamak ve doktorla paylaşmak için <b>aile hesabı</b> ve <b>sağlık verisi rızası</b> gerekir (Ayarlar → Aile hesabı). Belgeler AWS Avrupa'da (Stockholm) şifreli, kapalı bir alanda tutulur; yalnızca aile üyeleri açabilir.</span></div><button class="btn" onclick="closeOv();setTab('ayar')">Aile hesabına git</button>`}
+    <div class="filters">${chips}</div>
+    <input type="search" placeholder="Belgelerde ara" value="${esc(VQ)}" oninput="VQ=this.value;clearTimeout(window._vq);window._vq=setTimeout(renderVault,350)" aria-label="Belgelerde ara">
+    <div class="vdocs">${list.map(r=>`<div class="vdoc"><span class="vdi"><img src="${ARA(rcatP(r.cat))}" alt=""></span><div style="flex:1;min-width:0"><b>${esc(r.name)}</b><small>${rcatL(r.cat)} · ${fmtD(r.date)} · ${fmtSize(r.size)}${r.note?" · "+esc(r.note):""}</small></div><div class="acts"><button class="mini pri" onclick="openRecord('${r.id}')">Aç</button><button class="mini danger" onclick="delRecord('${r.id}')">Sil</button></div></div>`).join("")||'<p class="empty">Bu filtrede belge yok.</p>'}</div>
+    <div class="res"><span class="re">${klogo(KURUM[2])}</span><div><b>e-Nabız'daki kayıtlarınızı da ekleyin</b><p>e-Nabız'a e-Devlet ile girip raporları, tahlilleri ve epikrizleri PDF olarak indirebilir, sonra buraya yükleyebilirsiniz. e-Nabız'la doğrudan bağlantı için resmî izin gerekir (doğrulanacak).</p><div class="links"><a href="https://enabiz.gov.tr/" target="_blank" rel="noopener">e-Nabız'a git</a></div></div></div>`;
+}
+function addRecords(){
+  openModal("Belge ekle",`
+    <div class="field"><label>Dosyalar (PDF ya da fotoğraf, her biri en çok 20 MB)</label><label class="btn ghost" style="cursor:pointer">${ic("photo2")}Dosya seç / fotoğraf çek<input id="rf" type="file" accept="application/pdf,image/*" multiple hidden onchange="document.getElementById('rfn').textContent=[...this.files].map(f=>f.name).join(', ')||'Seçilmedi'"></label><small class="hint" id="rfn">Seçilmedi</small></div>
+    <div class="field"><label for="rc">Tür</label><select id="rc">${RCATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></div>
+    <div class="field"><label for="rd">Belge tarihi</label><input id="rd" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div class="field"><label for="rt">Başlık (boş bırakılırsa dosya adı)</label><input id="rt" type="text" maxlength="120" placeholder="Örn. 2024 sağlık kurulu raporu"></div>
+    <div class="field"><label for="rn">Not</label><input id="rn" type="text" maxlength="200" placeholder="Örn. Nöroloji kontrolü"></div>
+    <p class="hint" id="rp" aria-live="polite"></p>${ERRP}`,
+    ()=>{const files=[...(document.getElementById("rf").files||[])];if(!files.length){modalErr("Önce dosya seçin.");return false;}
+      const meta={cat:document.getElementById("rc").value,date:document.getElementById("rd").value,title:document.getElementById("rt").value.trim(),note:document.getElementById("rn").value.trim()};
+      modalBusy(true,"Yükleniyor…");uploadRecords(files,meta).then(n=>{closeModal();toast(`${n} belge kasaya eklendi`);VT="belge";renderVault();}).catch(e=>{modalBusy(false,"Yükle");modalErr(e.message);});return false;},"Yükle");
+}
+async function uploadRecords(files,meta){
+  let n=0;
+  for(const f of files){
+    if(f.size>20*1024*1024)throw new Error(`${f.name}: dosya 20 MB'tan büyük.`);
+    const p=document.getElementById("rp");
+    const key=await CanSync.healthUpload(f,x=>{if(p)p.textContent=`${f.name}: %${Math.round(x*100)}`;});
+    S.records=S.records||[];S.records.push({id:uid(),key,name:files.length>1||!meta.title?(meta.title?meta.title+" — ":"")+f.name:meta.title,cat:meta.cat,date:meta.date,note:meta.note,type:f.type,size:f.size,at:Date.now()});
+    logAct("📄",`Sağlık kasasına belge eklendi (${rcatL(meta.cat)})`);save();n++;
+  }
+  return n;
+}
+async function openRecord(id){
+  const r=(S.records||[]).find(x=>x.id===id);if(!r)return;
+  if(!vaultCloud()){toast("Belgeyi açmak için aile hesabı ve sağlık rızası gerekli");return;}
+  const w=window.open("about:blank","_blank");
+  try{const url=await CanSync.healthUrl(r.key);if(w)w.location=url;else location.href=url;}catch(e){if(w)w.close();toast(e.message);}
+}
+function delRecord(id){
+  const r=(S.records||[]).find(x=>x.id===id);if(!r||!confirmReset())return;
+  CanSync.healthDelete(r.key).catch(()=>{}).finally(()=>{S.records=S.records.filter(x=>x.id!==id);save();renderVault();toast("Belge silindi");});
+}
+let SHARES=null;
+function vaultPaylas(){
+  if(!vaultCloud())return `<div class="note">${ic("lock")}<span>Doktorla paylaşım için aile hesabı ve sağlık verisi rızası gerekir.</span></div><button class="btn" onclick="closeOv();setTab('ayar')">Aile hesabına git</button>`;
+  return `<p class="alead" style="font-size:14.5px">Seçtiğiniz belgeler ve özet için <b>süreli bir bağlantı</b> ve <b>4 haneli PIN</b> oluşturulur. Doktor uygulama kurmadan bağlantıyı açar, PIN'i girer. Bağlantıyı istediğiniz an kapatabilirsiniz.</p>
+    <div class="btnrow"><button class="btn" onclick="newShare()">${ic("share")}Yeni paylaşım</button></div>
+    <div id="shareList" class="vdocs"><p class="hint">Paylaşımlar yükleniyor…</p></div>`;
+}
+function vaultLoadShares(){
+  if(!vaultCloud())return;
+  CanSync.shareList().then(list=>{SHARES=list;const el=document.getElementById("shareList");if(!el)return;
+    el.innerHTML=list.length?list.map(s=>{const live=s.expiresAt>Date.now();return `<div class="vdoc"><span class="vdi">${ic("share")}</span><div style="flex:1;min-width:0"><b>${esc(s.label||"Doktor paylaşımı")}</b><small>${s.docs} belge${s.summary?" + özet":""} · ${live?"geçerli: "+new Date(s.expiresAt).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"süresi doldu"} · ${s.views.length} kez açıldı${s.views.length?" (son: "+new Date(s.views[s.views.length-1]).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")":""}${s.locked?" · PIN kilidi":""}</small></div>${live?`<button class="mini danger" onclick="revokeShare('${s.token}')">Kapat</button>`:""}</div>`;}).join(""):'<p class="empty">Henüz paylaşım yok.</p>';
+  }).catch(e=>{const el=document.getElementById("shareList");if(el)el.innerHTML=`<p class="hint">${esc(e.message)}</p>`;});
+}
+function revokeShare(t){CanSync.shareRevoke(t).then(()=>{toast("Paylaşım kapatıldı; bağlantı artık açılmaz");vaultLoadShares();}).catch(e=>toast(e.message));}
+let SH_SEL=new Set();
+function newShare(){
+  SH_SEL=new Set();
+  const recs=(S.records||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  openModal("Doktora paylaş",`
+    <div class="field"><label for="sh_l">Kime / ne için? (yalnızca sizin listenizde görünür)</label><input id="sh_l" type="text" maxlength="80" placeholder="Örn. Nöroloji kontrolü — Dr. A"></div>
+    <label class="toggle" style="cursor:pointer"><input type="checkbox" id="sh_s" checked style="width:22px;height:22px;accent-color:var(--primary)"><b style="font-weight:700;font-size:14px">Sağlık özetini ve zaman çizelgesini ekle</b></label>
+    <div class="field"><label>Belgeler</label><div class="vdocs" style="max-height:260px;overflow:auto">${recs.map(r=>`<label class="vdoc" style="cursor:pointer"><input type="checkbox" onchange="this.checked?SH_SEL.add('${r.id}'):SH_SEL.delete('${r.id}')" style="width:20px;height:20px;accent-color:var(--primary)"><div style="flex:1;min-width:0"><b>${esc(r.name)}</b><small>${rcatL(r.cat)} · ${fmtD(r.date)}</small></div></label>`).join("")||'<p class="hint">Kasada henüz belge yok; yalnızca özet paylaşılabilir.</p>'}</div></div>
+    <div class="field"><label>Geçerlilik</label><div class="seg2" id="sh_h">${[[1,"1 saat"],[24,"24 saat"],[168,"7 gün"]].map(([h,l])=>`<button type="button" data-h="${h}" aria-pressed="${h===24}" onclick="document.querySelectorAll('#sh_h button').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))">${l}</button>`).join("")}</div></div>
+    <p class="hint">Bağlantı ve PIN'i ayrı kanallardan iletin (ör. bağlantıyı mesajla, PIN'i sözlü). Her açılış size görünür.</p>${ERRP}`,
+    ()=>{const docs=(S.records||[]).filter(r=>SH_SEL.has(r.id)).map(r=>({key:r.key,name:r.name,cat:rcatL(r.cat),date:r.date,type:r.type}));const inc=document.getElementById("sh_s").checked;
+      if(!docs.length&&!inc){modalErr("En az bir belge seçin ya da özeti ekleyin.");return false;}
+      const h=+(document.querySelector('#sh_h button[aria-pressed="true"]')||{dataset:{h:24}}).dataset.h;const label=document.getElementById("sh_l").value.trim();
+      modalBusy(true,"Hazırlanıyor…");
+      CanSync.shareCreate(docs,inc?vaultSummary():null,h,label).then(r=>{closeModal();logAct("🔗",`Doktora paylaşım oluşturuldu (${docs.length} belge)`);save();showShare(r);vaultLoadShares();}).catch(e=>{modalBusy(false,"Bağlantı oluştur");modalErr(e.message);});return false;},"Bağlantı oluştur");
+}
+function shareLink(token){return new URL("paylas.html#t="+token,location.href).href;}
+function showShare(r){
+  const link=shareLink(r.token);
+  openModal("Paylaşım hazır",`<p style="margin:0;color:var(--ink-2)">Bağlantı <b>${new Date(r.expiresAt).toLocaleString("tr-TR")}</b> tarihine kadar geçerli.</p>
+    <div class="field"><label>Bağlantı</label><input type="text" readonly value="${esc(link)}" onclick="this.select()"></div>
+    <div style="text-align:center"><div class="hint">PIN</div><div style="font:900 40px var(--fh);letter-spacing:.3em">${esc(r.pin)}</div><p class="hint">PIN bir daha gösterilmez; şimdi not alın ya da doktora söyleyin.</p></div>
+    <div class="btnrow"><button type="button" class="btn" onclick="shareText('Can sağlık paylaşımı',${esc(JSON.stringify("Can üzerinden paylaşılan sağlık bilgileri: "+link+" (PIN ayrıca iletilecektir)"))})">${ic("share")}Bağlantıyı gönder</button><button type="button" class="btn ghost" onclick="copyText(${esc(JSON.stringify(link))},'Bağlantı kopyalandı')">${ic("copy")}Kopyala</button></div>`,null,null);
+}
 
 /* ---------- SINIRLAR ---------- */
 const STEPS=[0,15,30,45,60,90,120,150,180,240,300];
@@ -1509,17 +1899,7 @@ function viewGuide(){
     return `<details class="stage"><summary><span class="se">${s.e}</span><span><b>${s.t}</b><small>${s.d}</small></span><span class="prog pill ${n===s.items.length?'ok':''}">${n}/${s.items.length}</span></summary>
       <div class="checks">${s.items.map((it,i)=>`<label class="${g.done[s.id+i]?'done':''}"><input type="checkbox" ${g.done[s.id+i]?'checked':''} onchange="S.guide.done['${s.id}${i}']=this.checked;save();renderParent()"><span>${esc(it)}</span></label>`).join("")}</div></details>`;}).join("");
   return `
-    ${card("compass","Resmi uygulamalar ve destek hatları","Hak ve başvurular için doğru kapı",`
-      <div class="res"><span class="re">📱</span><div><b>Engelsiz Mobil — Aile ve Sosyal Hizmetler Bakanlığı</b><p>Dijital engelli kimlik kartı, haklar ve avantajlar; erişim sorunlarını fotoğraf ve konumla bildirmek için Engelsiz Harita.</p>
-        <div class="links"><a href="https://aile.gov.tr/btgmd/e-hizmetler-yeni/engelsiz-mobil-uygulamasi/" target="_blank" rel="noopener">Bakanlık sayfası</a><a href="https://apps.apple.com/tr/app/engelsiz-mobil/id6752897967" target="_blank" rel="noopener">App Store</a></div></div></div>
-      <div class="res"><span class="re">☎️</span><div><b>ALO 183</b><p>Bakanlığın 7/24 ücretsiz hattı; aile, engelli ve yaşlı hizmetlerinde rehberlik. İşitme ve konuşma engelliler için işaret dili bilen personel ve 183'e SMS ile başvuru imkânı. Saatler değişebilir.</p>
-        <div class="links"><a href="https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/alo-183-sosyal-destek/" target="_blank" rel="noopener">Sık sorulan sorular</a></div></div></div>
-      <div class="res"><span class="re">🤟</span><div><b>İşitme engelliler için acil sağlık iletişimi</b><p>İşaret dili tercümanlı görüntülü iletişimle 112'ye ulaşma hizmeti (ESİM). Güncel uygulamayı Bakanlıktan doğrulayın.</p>
-        <div class="links"><a href="https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/saglik-hizmetleri/q-0006/" target="_blank" rel="noopener">Bakanlık bilgisi</a></div></div></div>
-      <div class="res"><span class="re">🏛️</span><div><b>e-Devlet</b><p>Rapor, ödeme ve başvuru sorgulamaları için resmi kapı.</p><div class="links"><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">turkiye.gov.tr</a></div></div></div>`)}
-    ${card("heart","Haklar ve başvurular","Sade anlatım",`
-      <p class="hint" style="font-size:13.5px;color:var(--ink-2)">Engelli bireyler ve aileleri için evde bakım ödemesi, sosyal yardımlar, özel eğitim ve rehabilitasyon desteği, istihdam ve vergi kolaylıkları gibi haklar bulunur. Her birinin şartları (rapor oranı, hane geliri vb.) farklıdır.</p>
-      <div class="note">${ic("alert")}<span>Şartlar ve tutarlar sık değişir. Başvurmadan önce güncel bilgiyi <b>ALO 183</b>, <b>Engelsiz Mobil</b> ya da <b>e-Devlet</b>'ten alın. Can, tutar ve şart bilgisi vermez; yalnızca doğru kapıyı gösterir.</span></div>`)}
+    ${viewGuideTop()}
     <div class="sec-title">Yaşam evresi yol haritası</div>
     ${stages}
     ${card("users","Bakım verenin iyiliği","Siz iyiyseniz o da iyi",`
@@ -1556,19 +1936,108 @@ function feedbackText(){const f=S.feedback,L=["CAN — AİLE DENEME GERİ BİLD�
   L.push("",`Kolaylık: ${f.ease?f.ease+"/5 "+EASE[f.ease-1]:"—"}`);if(f.note)L.push("",`Notlar: ${f.note}`);
   L.push("","— Can uygulamasından paylaşıldı");return L.join("\n");}
 
+/* ================= REHBER v2: resimli yazılar, kurumlar, kullanıcı ekranında Bilgi ================= */
+const ARTICLES=[{"id": "engelli-raporu-cozger", "cat": "saglik", "title": "Engelli sağlık kurulu raporu ve ÇÖZGER nasıl alınır?", "lead": "Pek çok hak ve hizmetin ilk adımı bir sağlık kurulu raporudur. 18 yaş ve üstü için engellilik sağlık kurulu raporu, 18 yaş altındaki çocuklar için ÇÖZGER (Çocuklar İçin Özel Gereksinim Raporu) düzenlenir. Bu rehber, başvurudan itiraza kadar yolu adım adım anlatıyor.", "easy": ["18 yaş ve üstü için engelli sağlık kurulu raporu alınır.", "18 yaş altı çocuklar için ÇÖZGER alınır.", "Rapor, Sağlık Bakanlığının yetki verdiği hastanelerden alınır.", "Önce e-Devlet'te kişisel sağlık bilgi formunu doldurursunuz.", "Rapora katılmıyorsanız 30 gün içinde itiraz edebilirsiniz."], "steps": [{"t": "Hangi raporun gerektiğini belirleyin", "d": "Kişi 18 yaşını doldurmuşsa Erişkinler İçin Engellilik Sağlık Kurulu Raporu, doldurmamışsa ÇÖZGER alınır. Çocuklar için düzenlenen raporda engel oranı yerine özel gereksinim düzeyi yazılır.", "icon": "belge"}, {"t": "e-Devlet'te sağlık bilgi formunu doldurun", "d": "Rapor istemeden önce e-Devlet'teki Kişisel Sağlık Bilgi Formu doldurulur ya da güncellenir. Çocuklar için bu formu anne-baba (veli) veya vasi doldurur.", "icon": "form"}, {"t": "Yetkili bir hastaneye başvurun", "d": "Bu raporları yalnızca Sağlık Bakanlığının yetki verdiği hastaneler düzenleyebilir. Hastanenin sağlık kurulu birimine, raporu neden istediğinizi yazan bir dilekçeyle başvurursunuz. 18 yaş altındaki çocukla veli veya vasi birlikte gelir.", "icon": "hastane"}, {"t": "Muayeneleri tamamlayın", "d": "Kurul sizi ilgili bölümlerin muayenesine yönlendirir; gerekirse tahlil ve görüntüleme de yapılır. Fotoğraf hastanede çekilir. Rapor, başvurudan sonra en geç 30 gün içinde tamamlanır.", "icon": "doktor"}, {"t": "Raporu e-Devlet'ten görün", "d": "Raporlar elektronik sistemde (e-Rapor) düzenlenir. Hazır olduğunda e-Devlet'teki 'e-İmzalı Çocuk Özel Gereksinim Raporları Sorgulama' veya 'e-İmzalı Erişkinler için Engellilik Sağlık Kurulu Raporları Sorgulama' hizmetinden görebilirsiniz.", "icon": "telefon"}, {"t": "Gerekirse itiraz edin", "d": "Rapora katılmıyorsanız, raporun e-Devlet'e geçtiği tarihten başlayarak 30 gün içinde il sağlık müdürlüğüne dilekçeyle itiraz edebilirsiniz. Raporun alındığı ilin ya da oturduğunuz ilin il sağlık müdürlüğüne başvurabilirsiniz. Müdürlük sizi bir hakem hastaneye yönlendirir.", "icon": "itiraz"}, {"t": "Rapor süresini takip edin", "d": "Rapor 'sürekli' ya da belirli bir süre için ('süreli') verilir; süresi raporda yazar. Süreli raporun bitmesine altı aydan az kaldığında yenileme için başvurabilirsiniz. Durum değişirse süre beklemeden yeniden değerlendirme istenebilir.", "icon": "takvim"}], "where": [{"name": "Rapor vermeye yetkili hastaneler (Sağlık Bakanlığı)", "url": "https://www.saglik.gov.tr/", "what": "Engelli sağlık kurulu raporu ve ÇÖZGER başvurusu, muayeneler ve raporun düzenlenmesi."}, {"name": "İl Sağlık Müdürlüğü", "url": "https://www.saglik.gov.tr/", "what": "Rapora itiraz başvurusu ve hakem hastaneye yönlendirme."}, {"name": "e-Devlet Kapısı (Sağlık Bakanlığı hizmetleri)", "url": "https://www.turkiye.gov.tr/saglik-bakanligi", "what": "Kişisel sağlık bilgi formunu doldurma ve e-imzalı raporları görüntüleme."}, {"name": "Aile ve Sosyal Hizmetler Bakanlığı (ALO 183)", "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/engelliler-icin-saglik-kurulu-raporlari/", "what": "Raporun hangi hak ve hizmetlerde kullanıldığı hakkında bilgi ve yönlendirme."}], "tips": ["Başvurmadan önce hastaneyi arayıp engelli sağlık kurulu raporu veya ÇÖZGER düzenlemeye yetkili olup olmadığını sorun. Yetkili hastanelerin güncel listesini il sağlık müdürlüğünüzden de öğrenebilirsiniz (doğrulanacak).", "Çocuğunuzun eski raporlarını, epikrizlerini, tahlil ve tedavi belgelerini bir dosyada toplayıp yanınızda götürün.", "Raporun e-Devlet'e geçtiği tarihi bir yere not edin; itiraz için 30 günlük süre o günden başlar.", "İtirazdan sonra il sağlık müdürlüğü size hakem hastaneyi bildirdiğinde, 20 gün içinde MHRS'den ya da hastaneye giderek randevu almanız gerekir.", "Çocuğunuz 18 yaşına yaklaşıyorsa, 18'ine üç aydan az kaldığında erişkin raporu için başvurabilirsiniz; böylece haklarınızda boşluk oluşmaz."], "careful": ["ÇÖZGER, çocuk 18 yaşını doldurduğu gün geçerliliğini yitirir (terör, kaza ve yaralanma raporları hariç). Erişkin raporunu zamanında almayı unutmayın.", "30 günlük itiraz süresi geçtikten sonra yapılan kişisel itirazlar kabul edilmez.", "Hakem hastane süreci sonunda kesinleşen bir rapor için aynı alanda yeni başvuru, en erken altı ay sonra yapılabilir.", "Islak imzalı (elektronik sisteme girilmemiş) raporlar, istisnalar dışında geçerli sayılmaz.", "Bu rehber genel bilgi verir, hukuki danışmanlık değildir. Kesin bilgi için hastanenize, il sağlık müdürlüğüne veya ALO 183'e danışın."], "sources": [{"title": "Sağlık Raporları Yönetmeliği (Resmî Gazete, 19.05.2026, Sayı 33258)", "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260519-12.pdf"}, {"title": "Erişkinler İçin Engellilik Değerlendirmesi Hakkında Yönetmelik (Resmî Gazete, 20.02.2019)", "url": "https://www.resmigazete.gov.tr/eskiler/2019/02/20190220-2.htm"}, {"title": "Çocuklar İçin Özel Gereksinim Değerlendirmesi Hakkında Yönetmelik (Resmî Gazete, 20.02.2019)", "url": "https://www.resmigazete.gov.tr/eskiler/2019/02/20190220-1.htm"}, {"title": "Erişkinler İçin Engellilik Değerlendirmesi Hakkında Yönetmelik (Aile ve Sosyal Hizmetler Bakanlığı)", "url": "https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/eriskinler-icin-engellilik-degerlendirmesi-hakkinda-yonetmelik/"}, {"title": "Çocuklar İçin Özel Gereksinim Değerlendirmesi Hakkında Yönetmelik (Aile ve Sosyal Hizmetler Bakanlığı)", "url": "https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/cocuklar-icin-ozel-gereksinim-degerlendirmesi-hakkinda-yonetmelik/"}, {"title": "Sıkça Sorulan Sorular: Engelliler İçin Sağlık Kurulu Raporları", "url": "https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/engelliler-icin-saglik-kurulu-raporlari/"}, {"title": "e-Devlet: Sağlık Bakanlığı hizmetleri", "url": "https://www.turkiye.gov.tr/saglik-bakanligi"}], "checked": "2026-11-28", "minutes": 5}, {"id": "evde-bakim-yardimi", "cat": "bakim", "title": "Evde bakım yardımı nedir, nasıl başvurulur?", "lead": "Evde bakım yardımı, bakıma ihtiyacı olan engelli bireyin ailesinin yanında bakılabilmesi için Aile ve Sosyal Hizmetler Bakanlığının bakım veren yakına her ay yaptığı bir destektir. Halk arasında 'evde bakım maaşı' olarak da bilinir. Kimlerin yararlanabileceğini ve başvurunun nasıl ilerlediğini sade bir dille anlattık.", "easy": ["Bu yardım, engelli bireye evde bakan yakına ödenir.", "Raporda belirli ifadelerin yazması gerekir.", "Evdeki kişi başı gelir belli bir sınırın altında olmalıdır.", "İl müdürlüğüne, sosyal hizmet merkezine ya da e-Devlet'ten başvurulur.", "Bir ekip evinize gelir ve durumu yerinde inceler."], "steps": [{"t": "Raporunuzu kontrol edin", "d": "Engelli bireyin geçerli ve en son tarihli bir sağlık kurulu raporu olmalıdır. 18 yaş ve üstü için raporda 'tam bağımlı' (eski mevzuata göre alınmış raporlarda 'ağır engelli') ifadesi aranır. 18 yaş altı için ÇÖZGER'de 'Çok ileri düzeyde özel gereksinimi vardır', 'Belirgin özel gereksinimi vardır' veya 'Özel koşul gereksinimi vardır' ifadelerinden biri yazmalıdır.", "icon": "belge"}, {"t": "Hane gelirini gözden geçirin", "d": "Aynı adreste kayıtlı kişilerin toplam geliri, kişi sayısına bölünür. Çıkan kişi başı aylık gelir, net asgari ücretin üçte ikisinden az olmalıdır. Hanede başka bir engelli birey varsa bu hesapta iki kişi gibi sayılır.", "icon": "aile"}, {"t": "Bakım verecek kişiyi belirleyin", "d": "Bakım veren kişi, 18 yaşını doldurmuş bir akraba ya da vasi olmalıdır. Kural olarak engelli bireyle aynı adreste yaşar. Bu yardımdan yararlanan bir engelli birey, başka bir engelliye bakım verip yardım alamaz; bakım veren kişi de aynı anda kendisi için evde bakım yardımı alamaz.", "icon": "aile"}, {"t": "Başvurunuzu yapın", "d": "Engelli bireyin nüfus kaydının bulunduğu yerdeki Aile ve Sosyal Hizmetler İl Müdürlüğüne veya Sosyal Hizmet Merkezine başvurabilirsiniz. e-Devlet'teki 'Bakım İhtiyacı Olan Engellilerin Evde Bakım Taleplerinin Ön Başvurusu' hizmeti de kullanılabilir; ön başvurudan sonra belgeler için il müdürlüğü sizinle iletişime geçer (doğrulanacak). Başvuruyu engelli birey, bakım vermek isteyen kişi, bir akraba ya da vasi yapabilir.", "icon": "form"}, {"t": "Belgeleri tamamlayın", "d": "Başvurudan sonra 30 gün içinde istenen belgeler teslim edilir: kimlik bilgisi, sağlık raporu, evde yaşayanların gelir ve varlıklarına dair yazılı beyan, açık rıza formu ve gerekiyorsa diğer belgeler.", "icon": "belge"}, {"t": "Ev ziyareti ve değerlendirme", "d": "Bakım hizmetleri değerlendirme heyeti evinizi ziyaret eder. Gelir durumunu, engelli bireyin ve ailenin genel durumunu inceleyip bir bakım raporu hazırlar. Heyet, kişinin başkasının yardımı olmadan hayatını sürdüremeyeceğine karar verirse yardım bağlanır.", "icon": "ev"}, {"t": "Sonucu ve kontrolleri takip edin", "d": "Başvuru kabul edilmezse karar size yazılı bildirilir ve 30 gün içinde itiraz edebilirsiniz. İtirazı, ilk kararda görev almamış ikinci bir heyet inceler. Yardım başladıktan sonra en az yılda bir kez kontrol ve rehberlik ziyareti yapılır.", "icon": "takvim"}], "where": [{"name": "Aile ve Sosyal Hizmetler İl Müdürlüğü / Sosyal Hizmet Merkezi", "url": "https://www.aile.gov.tr/", "what": "Evde bakım yardımı başvurusu, belge teslimi, ev ziyareti ve değerlendirme."}, {"name": "e-Devlet: Evde Bakım Talebi Ön Başvurusu", "url": "https://www.turkiye.gov.tr/aile-ve-sosyal-hizmetler-bakim-ihtiyaci-olan-engellilerin-evde-bakim-taleplerinin-on-basvurusu", "what": "Bakım ihtiyacı olan engelli birey için internetten ön başvuru."}, {"name": "ALO 183 Sosyal Destek Hattı", "url": "https://alo183.aile.gov.tr/", "what": "Başvuru koşulları ve güncel yardım tutarı hakkında bilgi ve yönlendirme."}], "tips": ["Başvurudan önce raporunuzda gerekli ifadenin yazıp yazmadığına bakın; yazmıyorsa önce hastanenizle konuşun.", "Evde yaşayan herkesin gelir bilgilerini (maaş, emekli aylığı, kira geliri gibi) önceden bir kâğıda yazın; ev ziyaretinde işiniz kolaylaşır.", "Güncel yardım tutarını ALO 183'ten veya il müdürlüğünden öğrenebilirsiniz.", "Bakım veren yakınınız kısa süreliğine bakamayacaksa, başka bir akraba yılda belirli bir süre geçici olarak bakımı üstlenebilir; bunu önceden il müdürlüğüne bildirin.", "Taşınırsanız yeni adresinize nakil işlemini 90 gün içinde başlatın; aksi hâlde yardım sona erebilir."], "careful": ["Gelirde, adreste veya bakım veren kişide bir değişiklik olursa bunu bir ay içinde il müdürlüğüne bildirin. Fazladan yapılan ödemeler faiziyle geri istenebilir.", "Sağlık raporunun süresi biterse yardım durdurulur. Altı ay içinde yeni rapor getirilirse yardım yeniden başlatılabilir.", "Engelli birey kalıcı olarak bir bakım merkezine yerleşirse veya bakım verenle birlikte yurt dışında kalma süresi altı ayı geçerse yardım sona erer.", "Süresi biten rapor yenilendiğinde, yeni raporda gerekli ifade (yetişkinlerde 'tam bağımlı') yer almazsa yardım sona erer.", "Gerçeğe aykırı belge veya beyan vermek hem yardımın kesilmesine hem de yasal işleme yol açabilir.", "Bu rehber genel bilgi verir, hukuki danışmanlık değildir. Kesin bilgi için il müdürlüğünüze veya ALO 183'e danışın."], "sources": [{"title": "Evde Bakım Yardımı Yönetmeliği (Aile ve Sosyal Hizmetler Bakanlığı, güncel metin)", "url": "https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/evde-bakim-yardimi-yonetmeligi-1/"}, {"title": "Evde Bakım Yardımı Yönetmeliği (Resmî Gazete, 26.05.2023, Sayı 32202)", "url": "https://www.resmigazete.gov.tr/eskiler/2023/05/20230526-2.htm"}, {"title": "Evde Bakım Yardımı Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (Resmî Gazete, 16.01.2026, Sayı 33139)", "url": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260116-1.htm"}, {"title": "Sıkça Sorulan Sorular: Evde Bakım Yardımı ve Gündüz Hizmetleri", "url": "https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/evde-bakim-yardimi-ve-gunduz-hizmetleri/"}, {"title": "e-Devlet: Bakım İhtiyacı Olan Engellilerin Evde Bakım Taleplerinin Ön Başvurusu", "url": "https://www.turkiye.gov.tr/aile-ve-sosyal-hizmetler-bakim-ihtiyaci-olan-engellilerin-evde-bakim-taleplerinin-on-basvurusu"}, {"title": "ALO 183 Sosyal Destek Hattı", "url": "https://alo183.aile.gov.tr/"}], "checked": "2026-11-28", "minutes": 5}, {"id": "ozel-egitim-ram-bep", "cat": "egitim", "title": "Özel eğitim: RAM değerlendirmesi, BEP ve destek eğitim", "lead": "Her çocuk öğrenebilir; bazı çocuklar bunun için ek desteğe ihtiyaç duyar. Özel eğitimin kapısı, Millî Eğitim Bakanlığına bağlı Rehberlik ve Araştırma Merkezi'nden (RAM) geçer. Bu rehberde RAM başvurusunu, çocuğa özel eğitim planı olan BEP'i ve destek eğitim hakkını anlatıyoruz.", "easy": ["RAM, çocuğunuzun eğitim ihtiyacını belirler.", "Başvuruyu anne-baba ya da okul yapabilir.", "RAM bir rapor hazırlar ve uygun eğitim ortamını önerir.", "BEP, çocuğunuza özel hazırlanan eğitim planıdır.", "Destek eğitim için özel eğitim ve rehabilitasyon merkezlerinden yararlanılabilir."], "steps": [{"t": "RAM'a başvurun", "d": "Başvuruyu veli, okul yönetimi ya da zihinsel engeli olmayan 18 yaş üstü birey yapabilir. Çocuk okula kayıtlıysa okulun bağlı olduğu bölgedeki RAM'a, kayıtlı değilse oturduğunuz yerin RAM'ına başvurulur. e-Devlet'teki 'Rehberlik ve Araştırma Merkezi Randevu Sistemi' ile randevu alabilirsiniz.", "icon": "okul"}, {"t": "Belgeleri hazırlayın", "d": "Yazılı başvuru talebi gerekir. Okula giden çocuklar için okul, Eğitsel Değerlendirme İstek Formu'nu doldurur. Özel eğitim ve rehabilitasyon merkezinde destek eğitim almak için çocuklarda ÇÖZGER, yetişkinlerde engelli sağlık kurulu raporu istenir.", "icon": "belge"}, {"t": "Eğitsel değerlendirme yapılır", "d": "RAM'daki Özel Eğitim Değerlendirme Kurulu, çocuğunuzun gelişimini ve öğrenme becerilerini ona uygun araçlarla ve uygun bir ortamda değerlendirir. Veli de kurulda yer alır; çocuğunuzu en iyi siz tanıdığınız için görüşünüzü paylaşın.", "icon": "aile"}, {"t": "Rapor ve eğitim ortamı belirlenir", "d": "Özel eğitime ihtiyaç varsa Özel Eğitim Değerlendirme Kurulu Raporu düzenlenir. Çocuk; genel okulda akranlarıyla birlikte (kaynaştırma/bütünleştirme), özel eğitim sınıfında veya özel eğitim okulunda eğitim alabilir. Gerekiyorsa destek eğitim de önerilir.", "icon": "okul"}, {"t": "Okulda BEP hazırlanır", "d": "BEP (Bireyselleştirilmiş Eğitim Programı), çocuğunuzun ihtiyaçlarına göre hazırlanan özel eğitim planıdır. Okuldaki BEP geliştirme biriminde okul yöneticisi, rehberlik öğretmeni, sınıf ve ders öğretmenleriyle birlikte veli ve öğrenci de yer alır. BEP'te yıllık ve kısa dönemli hedefler, verilecek destek eğitim ve sınıftaki düzenlemeler yazılır.", "icon": "plan"}, {"t": "Destek eğitime başlayın", "d": "RAM raporunda destek eğitim kararı varsa, özel eğitim ve rehabilitasyon merkezlerinden birine başvurabilirsiniz. Eğitim için en fazla bir yıllık plan hazırlanır. Eğitim giderinin Bakanlıkça belirlenen kısmı Millî Eğitim Bakanlığı tarafından merkeze ödenir.", "icon": "egitim"}, {"t": "Raporu zamanında yenileyin", "d": "Destek eğitim planının süresi bittiğinde rapor yenilenebilir. Yenilemede, merkezin doldurduğu Dönem Sonu Bireysel Performans Değerlendirme Formu istenir. Raporunuzu e-Devlet'teki 'Özel Eğitim Değerlendirme Kurul Raporu (Destek Eğitim Raporu) Sorgulama' hizmetinden görebilirsiniz.", "icon": "takvim"}], "where": [{"name": "Rehberlik ve Araştırma Merkezi (RAM) – Millî Eğitim Bakanlığı", "url": "https://orgm.meb.gov.tr/", "what": "Eğitsel değerlendirme ve tanılama, Özel Eğitim Değerlendirme Kurulu Raporu, yönlendirme."}, {"name": "e-Devlet: Millî Eğitim Bakanlığı hizmetleri", "url": "https://www.turkiye.gov.tr/milli-egitim-bakanligi", "what": "RAM randevusu alma, destek eğitim raporunu sorgulama ve doğrulama."}, {"name": "Çocuğunuzun okulu (BEP geliştirme birimi)", "url": "https://www.meb.gov.tr/", "what": "Eğitsel değerlendirme istek formunun gönderilmesi, BEP'in hazırlanması ve izlenmesi."}, {"name": "Aile ve Sosyal Hizmetler Bakanlığı (ALO 183)", "url": "https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/egitim/", "what": "Engelli bireylerin eğitim hakları hakkında bilgi ve yönlendirme."}], "tips": ["RAM'a giderken çocuğunuzun raporlarını, varsa okul karnelerini ve öğretmen görüşlerini yanınıza alın.", "BEP toplantılarına katılmak sizin hakkınızdır; evde gözlemlediğiniz güçlü yanları ve zorlukları anlatın.", "BEP'in bir kopyasını isteyip evde de aynı hedefler üzerinde çalışabilirsiniz.", "Destek eğitim raporunun bitiş tarihini takviminize yazın; yenilemeyi son güne bırakmayın.", "Rehabilitasyon merkezi seçerken çocuğunuzun ihtiyacına uygun programı olup olmadığını ve ulaşımın kolay olup olmadığını sorun."], "careful": ["RAM'ın değerlendirme veya yerleştirme kararına katılmıyorsanız, kararın size bildirildiği tarihten itibaren 30 iş günü içinde itiraz edebilirsiniz.", "Destek eğitim için hastaneden alınan rapor (çocuklarda ÇÖZGER) ile RAM'ın düzenlediği eğitim raporu farklı belgelerdir; ikisi de gerekebilir.", "Destek eğitim giderinin devlet tarafından karşılanması için ÇÖZGER'de belirli bir özel gereksinim düzeyinin yazması gerekebilir; koşulu başvurmadan önce RAM'a sorun (doğrulanacak).", "Kaç saat destek eğitim verileceği ve devletin karşıladığı tutar Bakanlıkça belirlenir ve değişebilir. Güncel bilgi için RAM'a veya ALO 183'e danışın.", "Bu rehber genel bilgi verir, hukuki danışmanlık değildir. Kesin bilgi için RAM'a, okulunuza veya il/ilçe millî eğitim müdürlüğüne danışın."], "sources": [{"title": "Özel Eğitim Hizmetleri Yönetmeliği (Resmî Gazete, 07.07.2018, Sayı 30471)", "url": "https://www.resmigazete.gov.tr/eskiler/2018/07/20180707-8.htm"}, {"title": "Özel Eğitim Hizmetleri Yönetmeliği (Aile ve Sosyal Hizmetler Bakanlığı)", "url": "https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/ozel-egitim-hizmetleri-yonetmeligi/"}, {"title": "Sıkça Sorulan Sorular: Eğitim (Engelli ve Yaşlı Hizmetleri Genel Müdürlüğü)", "url": "https://aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/egitim/"}, {"title": "e-Devlet: Millî Eğitim Bakanlığı hizmetleri", "url": "https://www.turkiye.gov.tr/milli-egitim-bakanligi"}, {"title": "e-Devlet: Özel Eğitim Değerlendirme Kurul Raporu (Destek Eğitim Raporu) Sorgulama", "url": "https://www.turkiye.gov.tr/milli-egitim-ozel-egitim-degerlendirme-kurul-raporu-destek-egitim-raporu-sorgulama"}, {"title": "MEB Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü", "url": "https://orgm.meb.gov.tr/"}], "checked": "2026-11-28", "minutes": 5}, {"id": "18-yas-vesayet-vasi", "cat": "haklar", "title": "18 yaş ve vesayet: vasi atanması nasıl olur?", "lead": "Çocuğunuz 18 yaşına girince kanunun gözünde yetişkin sayılır ve bazı işleri kendi adına yapması beklenir. Zihinsel engeli nedeniyle bu işleri tek başına yürütemeyecekse, mahkeme ona destek olacak bir kişi atayabilir; bu yazı süreci adım adım ve sade bir dille anlatıyor.", "easy": ["18 yaşında çocuğunuz yasal olarak yetişkin olur.", "Kendi işlerini yapamıyorsa mahkeme destek kararı verebilir.", "Başvuru yeri sulh hukuk mahkemesidir.", "Resmî sağlık kurulu raporu gerekir.", "Çoğu zaman anne ve baba görevine devam eder.", "Bu yazı genel bilgidir. Bir hukukçuya da danışın."], "steps": [{"t": "Durumu birlikte değerlendirin", "d": "Türk Medeni Kanunu'na göre kişi 18 yaşını doldurunca ergin olur. Akıl hastalığı veya akıl zayıflığı nedeniyle işlerini göremeyen ya da sürekli bakım ve yardıma ihtiyacı olan yetişkin için mahkeme kısıtlama kararı verebilir. Bu karar kişiyi cezalandırmak için değil, onu ve haklarını korumak içindir.", "icon": "aile"}, {"t": "18 yaşını beklemeden başvurabilirsiniz", "d": "Kanun, gerekirse henüz 18 yaşına girmemiş bir genç için de kısıtlama kararı verilebileceğini söyler. Bu karar, genç 18 yaşını doldurduğu gün geçerli olur. Böylece 18. doğum gününden sonra işlemlerde boşluk oluşmasının önüne geçebilirsiniz.", "icon": "takvim"}, {"t": "Doğru mahkemeyi bulun", "d": "Vesayet işlerine sulh hukuk mahkemesi bakar. Başvuru, kısıtlanması istenen kişinin yerleşim yerindeki (ikamet ettiği yerdeki) adliyede yapılır. Adliyedeki ön büro veya yazı işleri birimi dilekçeyi nereye vereceğinizi gösterebilir.", "icon": "mahkeme"}, {"t": "Dilekçe ve belgeleri hazırlayın", "d": "Kısa bir dilekçede kişinin durumunu ve kimin vasi ya da destek olmasını istediğinizi yazın. Kimlik bilgilerini ve elinizdeki sağlık raporlarını ekleyin. Adliyeler başka belge de isteyebilir; listeyi önceden mahkemeye sorun (doğrulanacak).", "icon": "belge"}, {"t": "Sağlık kurulu raporu süreci", "d": "Akıl hastalığı veya akıl zayıflığı nedeniyle kısıtlama kararı ancak resmî sağlık kurulu raporuna dayanarak verilebilir. Mahkeme çoğu zaman kişiyi rapor için yetkili bir devlet hastanesine yönlendirir (doğrulanacak). Hâkim, karar vermeden önce kişiyi dinleyebilir.", "icon": "hastane"}, {"t": "Mahkeme kararı ve vasinin seçimi", "d": "Mahkeme haklı bir engel yoksa öncelikle eşi veya yakın akrabalardan birini vasi olarak atar. Anne ya da babanın gösterdiği kişi de seçilebilir. Kanuna göre kısıtlanan yetişkin çocuk kural olarak vesayete değil, anne ve babasının velayetine bırakılır; yani çoğu zaman siz görevinize devam edersiniz.", "icon": "aile"}, {"t": "Karardan sonra yapılacaklar", "d": "Karar kesinleşince ilan edilir ve vasi göreve başlar. Vasi kişinin mallarının bir listesini (defter) çıkarır, hesap tutar ve hesabı her yıl en az bir kez mahkemeye sunar. Vasilik kural olarak iki yıl içindir ve mahkeme bu süreyi uzatabilir.", "icon": "takvim"}], "where": [{"name": "Sulh Hukuk Mahkemesi (Adliye)", "url": "https://www.adalet.gov.tr/", "what": "Vesayet, kısıtlama, yasal danışman ve kayyım başvuruları burada yapılır; vasiyi denetleyen makam da burasıdır."}, {"name": "UYAP Vatandaş Portal (Adalet Bakanlığı)", "url": "https://vatandas.uyap.gov.tr/", "what": "e-Devlet şifresiyle giriş yapıp dava dosyanızı internetten takip edebilirsiniz (doğrulanacak)."}, {"name": "Aile ve Sosyal Hizmetler İl Müdürlüğü / Sosyal Hizmet Merkezi", "url": "https://www.aile.gov.tr/", "what": "Engelli bireye yönelik bakım, danışmanlık ve sosyal destekler hakkında bilgi alabilirsiniz."}], "tips": ["Çocuğunuz 17 yaşındayken süreci konuşmaya başlamak işlerinizi kolaylaştırır.", "Mahkemeye gitmeden önce tüm sağlık raporlarının fotokopisini bir dosyada toplayın.", "Maddi durumunuz dava masraflarını karşılamaya yetmiyorsa mahkemeden adli yardım isteyebilirsiniz.", "Vasi, önemli kararlardan önce mümkün olduğunca engelli bireyin görüşünü almalıdır; onun sesini dinlemeye devam edin.", "Banka, hastane veya diğer kurumlar mahkeme kararının bir örneğini isteyebilir; birkaç onaylı örnek alın (doğrulanacak)."], "careful": ["Bu yazı genel bilgi verir, hukuki tavsiye değildir. Kendi durumunuz için mahkemeye veya bir avukata danışın.", "Ev, arsa gibi taşınmazların alınıp satılması, borç alıp verme, dava açma gibi önemli işler için vasinin mahkemeden ayrıca izin alması gerekir.", "Vasi, vesayet altındaki kişi adına kefil olamaz, vakıf kuramaz ve önemli bağışlar yapamaz.", "Vesayet her zaman tek seçenek değildir. Kısıtlama için yeterli sebep yoksa mahkeme bazı önemli işlerde görüşü alınacak bir yasal danışman ya da belirli işler için kayyım atayabilir. Hangisinin uygun olduğunu mahkeme belirler.", "Durum değişirse vesayet kaldırılabilir. Akıl hastalığı veya akıl zayıflığına dayanan kararın kaldırılması için de resmî sağlık kurulu raporu gerekir."], "sources": [{"title": "4721 sayılı Türk Medeni Kanunu (Mevzuat Bilgi Sistemi) – md. 11, 397, 403, 405, 409-411, 414-415, 419-421, 426-429, 447-450, 454, 456-457, 462-463, 472, 474", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5"}, {"title": "4721 sayılı Türk Medeni Kanunu – PDF tam metin", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4721.pdf"}, {"title": "6100 sayılı Hukuk Muhakemeleri Kanunu – md. 334 (adli yardım), md. 382 (çekişmesiz yargı)", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5"}, {"title": "T.C. Adalet Bakanlığı", "url": "https://www.adalet.gov.tr/"}], "checked": "2026-11-28", "minutes": 5}, {"id": "engelli-kimlik-karti-ulasim", "cat": "gunluk", "title": "Engelli kimlik kartı, Engelsiz Mobil ve ulaşım hakları", "lead": "Engelli kimlik kartı, birçok hakkı tek bir kartla kullanmanızı sağlar ve e-Devlet'ten belge vermeden başvurulabilir. Bu yazıda kartı nasıl alacağınızı, Engelsiz Mobil uygulamasını ve toplu taşımadaki haklarınızı bulacaksınız.", "easy": ["Engelli kimlik kartı almak isteğe bağlıdır.", "e-Devlet'ten belge vermeden başvurabilirsiniz.", "Şehir içi otobüs, metro ve tramvay ücretsizdir.", "Devlet treninde de ücretsiz seyahat hakkı vardır.", "Raporda “ağır engelli” yazıyorsa bir refakatçi de ücretsiz gider."], "steps": [{"t": "Raporunuzu kontrol edin", "d": "Yetişkinler için en az %40 engel oranı gösteren engelli sağlık kurulu raporu gerekir. 18 yaşından küçük çocuklar için Çocuklar İçin Özel Gereksinim Raporu (ÇÖZGER) esas alınır.", "icon": "belge"}, {"t": "e-Devlet'ten başvurun", "d": "turkiye.gov.tr'de “Engelliler İçin Kimlik Kartı Başvurusu” hizmetine girin. Bu yolla başvuruda belge istenmez; kimlik, adres ve rapor bilgileri sistemlerden otomatik alınır ve kart adresinize gönderilir.", "icon": "kart"}, {"t": "İsterseniz yüz yüze başvurun", "d": "Aile ve Sosyal Hizmetler İl Müdürlüğüne veya Sosyal Hizmet Merkezine kimlik kartınız, fotoğraf ve sağlık raporunuzla gidebilirsiniz. Çocuk veya kısıtlı kişi adına anne, baba ya da vasi gibi yasal temsilci başvurabilir.", "icon": "aile"}, {"t": "Engelsiz Mobil uygulamasını tanıyın", "d": "Aile ve Sosyal Hizmetler Bakanlığının Engelsiz Mobil uygulaması dijital engelli kimlik kartı, ödeme bildirimleri, haklar ve destekler, erişilebilirlik sorunu bildirme haritası ve acil durum özellikleri sunar. Uygulamayı telefonunuzun uygulama mağazasında “Engelsiz Mobil” diye aratabilirsiniz (doğrulanacak).", "icon": "telefon"}, {"t": "Şehir içinde ücretsiz yolculuk", "d": "Kanuna göre en az %40 engelli olduğunu sağlık kurulu raporuyla belgeleyen Türk vatandaşları belediye otobüsü, metro, tramvay ve şehir hatları vapuru gibi şehir içi toplu taşımadan ücretsiz yararlanır. Kart basmak veya abonelik için kendi belediyenizin kurallarını öğrenin.", "icon": "otobüs"}, {"t": "Tren ve uçak yolculuğu", "d": "Devlet demiryollarının şehir içi ve şehirlerarası hatlarında engelli yolcular ücretsiz seyahat edebilir; bileti yine TCDD Taşımacılık'ın sitesinden veya gişeden alırsınız. Yurt içi ve yurt dışı uçuşlarda havayolu şirketlerine göre indirim olabilir; güncel oranı şirketten öğrenin.", "icon": "tren"}, {"t": "Refakatçi hakkını kullanın", "d": "Raporunuzda “ağır engelli” ibaresi varsa, sizinle birlikte yolculuk eden bir refakatçi de şehir içi toplu taşımadan ve devlet demiryollarından ücretsiz yararlanır. Kartınızda refakat hakkınız olup olmadığı yazılıdır.", "icon": "refakatçi"}], "where": [{"name": "e-Devlet Kapısı", "url": "https://www.turkiye.gov.tr/ashb-engelliler-icin-kimlik-karti-basvurusu", "what": "Engelli kimlik kartı başvurusunu belge vermeden internetten yaparsınız."}, {"name": "Aile ve Sosyal Hizmetler Bakanlığı (İl Müdürlüğü / Sosyal Hizmet Merkezi)", "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/engelliler-icin-kimlik-karti/", "what": "Yüz yüze kart başvurusu, kart yenileme ve kartla ilgili sorular."}, {"name": "TCDD Taşımacılık A.Ş.", "url": "https://ebilet.tcddtasimacilik.gov.tr/engelsiz-ulasim", "what": "Engelli yolcu ve refakatçi bileti, istasyonda yardım talebi."}, {"name": "Ulaştırma ve Altyapı Bakanlığı – Sivil Havacılık Genel Müdürlüğü", "url": "https://web.shgm.gov.tr/", "what": "Uçak yolculuğunda engelli yolcu hakları ve şikâyetler."}], "tips": ["Karta sahip olmak zorunlu değildir, ama tek kartla birçok kurumda işlem yapmayı kolaylaştırır.", "Kartı yenilemek gerekirse önce eski kartın iptal edilmesi gerekir; bunu İl Müdürlüğüne sorabilirsiniz.", "Trende yardıma (rampa, tekerlekli sandalye, binme-inme desteği) ihtiyacınız varsa bunu bilet alırken bildirin.", "Uçakta yardım istiyorsanız havayolu şirketine uçuştan en az 48 saat önce haber verin; refakatçiniz isterse yanınızda oturabilir.", "Kartla müze, ören yeri ve bazı belediye hizmetlerinde de kolaylıklar olabilir; belediyenizin sitesine bakın.", "TCDD'de hak sahipliğinin T.C. kimlik numarasıyla elektronik doğrulanmasına geçiliyor; trende kimlik kartınızı yanınızda bulundurun (doğrulanacak)."], "careful": ["Engelli kimlik kartı, T.C. kimlik kartının yerini tutmaz; ikisini birlikte taşıyın.", "Süreli raporlarda kartın geçerlilik süresi de sınırlıdır. Rapor süresi bitmeden yenileme için hazırlık yapın.", "TCDD'de refakatçi hakkı olmadan iki ücretsiz bilet almak gibi kötüye kullanımlar bilet hakkının kısıtlanmasına yol açabilir (doğrulanacak).", "İndirim oranları sık değişebilir. Uçak, otobüs ve telefon/internet indirimleri için güncel bilgiyi ilgili şirketten alın.", "Yurt dışından alınmış engelli kartı ile e-Devlet'ten başvuru yapılamaz; yüz yüze başvuru gerekir."], "sources": [{"title": "Aile ve Sosyal Hizmetler Bakanlığı – Engelliler İçin Kimlik Kartı (Sıkça Sorulan Sorular)", "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/engelliler-icin-kimlik-karti/"}, {"title": "Engelli Bireylere Kimlik Kartı Verilmesine ve Ulusal Engelli Veri Sistemi Oluşturulmasına Dair Yönetmelik (RG 12/05/2023, 32188)", "url": "https://www.aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/engelli-bireylere-kimlik-karti-verilmesine-ve-ulusal-engelli-veri-sistemi-olusturulmasina-dair-yonetmelik/"}, {"title": "e-Devlet – Engelliler İçin Kimlik Kartı Başvurusu", "url": "https://www.turkiye.gov.tr/ashb-engelliler-icin-kimlik-karti-basvurusu"}, {"title": "Aile ve Sosyal Hizmetler Bakanlığı – Bakanımız Göktaş, Engelsiz Mobil Uygulama Tanıtım Programı'nda konuştu (03.12.2025)", "url": "https://www.aile.gov.tr/haberler/bakanimiz-goktas-engelsiz-mobil-uygulama-tanitim-programinda-konustu/"}, {"title": "4736 sayılı Kamu Kurum ve Kuruluşlarının Ürettikleri Mal ve Hizmet Tarifeleri ile Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun – md. 1", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4736&MevzuatTur=1&MevzuatTertip=5"}, {"title": "TCDD Taşımacılık A.Ş. – Yolcu Tarifesi Ek-1 Yolcu Hakları", "url": "https://adminapi.tcddtasimacilik.gov.tr/files/pdfs/yolcu-haklari.pdf"}, {"title": "SHGM – Engelli veya Hareket Kabiliyeti Kısıtlı Hava Yolu Yolcuları Talimatı (SHT-ENGELSİZ)", "url": "https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/sektorel/talimatlar/SHT-ENGELSIZ.pdf"}], "checked": "2026-11-28", "minutes": 4}, {"id": "vergi-engellilik-indirimi-otv", "cat": "haklar", "title": "Vergi kolaylıkları: engellilik indirimi ve araç ÖTV'si", "lead": "Engelli bireyler ve onlara bakan çalışan aile üyeleri için vergide bazı kolaylıklar vardır. Bu yazıda gelir vergisindeki engellilik indirimini, araç alırken ÖTV istisnasını ve emlak vergisindeki kolaylığı sade bir dille anlatıyoruz.", "easy": ["Çalışan engelli kişi daha az gelir vergisi öder.", "Engelli çocuğuna bakan çalışan anne-baba da yararlanabilir.", "Başvuru vergi dairesine veya internetten yapılır.", "Ağır engelliler araç alırken ÖTV ödemeyebilir.", "Tek evi olan engelli emlak vergisi ödemeyebilir.", "Güncel tutarları GİB'den öğrenin."], "steps": [{"t": "Engellilik indirimini tanıyın", "d": "Gelir Vergisi Kanunu'na göre çalışma gücünün en az %40'ını kaybetmiş kişiler, kayıp oranına göre üç dereceden birine girer ve ücretlerinden daha az vergi kesilir. Engelli ücretliler, engelli serbest meslek sahipleri ve bakmakla yükümlü olduğu engelli bir yakını bulunan ücretli veya serbest meslek sahipleri yararlanabilir.", "icon": "vergi"}, {"t": "Belgelerinizi hazırlayın", "d": "Başvuru dilekçesi, işyerinden çalıştığınızı gösteren imzalı ve kaşeli yazı, kimlik fotokopisi ve engelli sağlık kurulu raporu (aslı ya da onaylı örneği) gerekir. Engelli bir yakın için başvuruyorsanız onun kimlik bilgisi ve bakmakla yükümlü olduğunuzu gösteren belge de eklenir.", "icon": "belge"}, {"t": "Başvurunuzu yapın", "d": "Dilekçeyi defterdarlığa, ilçenizdeki vergi dairesine veya vergi dairesi olmayan ilçelerde malmüdürlüğüne verebilirsiniz. Dijital Vergi Dairesi'nde “Dilekçelerim > Yeni Dilekçe Oluştur > Engellilik Vergi İndirim Dilekçesi” yoluyla internetten de başvurabilirsiniz.", "icon": "bilgisayar"}, {"t": "Sonucu bekleyin", "d": "Raporunuz Merkez Sağlık Kurulunca incelenir ve derece belirlenir. Sonuç Engelli Vergi İndirimi Sistemi (EVİS) üzerinden başvurduğunuz defterdarlığa gönderilir ve size SMS ile bilgi verilir. Ücretli çalışıyorsanız sonuç işvereninize de bildirilir ve indirim, maaşınızdan vergi kesilirken uygulanır.", "icon": "mesaj"}, {"t": "Araç alırken ÖTV istisnası", "d": "Engellilik derecesi %90 veya daha fazla olanlar, on yılda bir kez, belirli türdeki taşıtları ÖTV ödemeden alabilir; aracı kendisinin kullanması şartı aranmaz. 18 yaşından küçükler için ÇÖZGER'de “Özel koşul gereksinimi vardır (ÖKGV)” bilgisi gerekir. Daha düşük engel oranlarında, özel tertibat yaptırma gibi ek şartlarla başka istisnalar da vardır.", "icon": "araba"}, {"t": "Bayide işlemi tamamlayın", "d": "Sağlık kurulu raporunu veya ÇÖZGER'i aracı satan bayiye verirsiniz. Fatura ve araç tescili engelli kişinin adına yapılmalıdır. Rapor elektronik ortamda kontrol edilir ve istisnanın uygulandığını gösteren ÖTV ödeme belgesi düzenlenir.", "icon": "araba"}, {"t": "Emlak vergisinde kolaylık", "d": "Türkiye'de brüt 200 m²'yi geçmeyen tek evi (veya tek evde hissesi) olan engelliler emlak vergisi ödemeyebilir. Bunun için belediyeye engelli kimlik kartınız veya sağlık kurulu raporunuz ve ilgili form ile başvurursunuz.", "icon": "ev"}], "where": [{"name": "Gelir İdaresi Başkanlığı (GİB)", "url": "https://www.gib.gov.tr/", "what": "Engellilik indirimi, ÖTV ve diğer vergi kolaylıkları hakkında güncel bilgi ve tutarlar; VİMER 189 hattı."}, {"name": "Dijital Vergi Dairesi (GİB)", "url": "https://dijital.gib.gov.tr/", "what": "Engellilik vergi indirimi dilekçesini internetten verirsiniz."}, {"name": "Vergi Dairesi / Defterdarlık / Malmüdürlüğü", "url": "https://www.gib.gov.tr/", "what": "Engellilik indirimi başvurusunu dilekçeyle yüz yüze yaparsınız."}, {"name": "Belediye (emlak vergisi birimi)", "url": "https://www.turkiye.gov.tr/", "what": "Tek evi olan engellilerin emlak vergisi kolaylığı için form ile başvuru yapılır."}], "tips": ["Engelli çocuğunuz için anne veya babadan çalışan kişi başvurabilir; bu hakkı çoğu aile bilmiyor.", "İşe girmek veya engelli kartı almak için alınan raporlar, Merkez Sağlık Kurulu değerlendirmeden vergi indiriminde kullanılamaz; yine de başvuruda bu raporu sunabilirsiniz, kurul inceler.", "İş yerinizi değiştirirseniz yeniden rapor almanız gerekmez; daha önce başvurduğunuz birime yeni iş yerinizi bildirip yeni işvereniniz için yazı almanız yeterlidir.", "Emlak vergisi kolaylığı için engel oranı şartı yoktur ve her yıl yeniden belge vermeniz gerekmez (şartlar devam ettikçe).", "Güncel indirim tutarları her yıl değişir. Rakamlar için GİB'in “Engelliler İçin Vergi Rehberi”ne veya VİMER 189'a başvurun."], "careful": ["ÖTV istisnasıyla alınan aracı, alım tarihinden itibaren beş yıl geçmeden istisnadan yararlanamayan birine satarsanız ÖTV ödenmesi gerekir.", "ÖTV istisnasıyla alınan araç sonradan satılsa bile, ilk alımdan itibaren on yıl dolmadan yeni bir araç için bu istisna kullanılamaz.", "Süreli raporla araç alacaksanız, raporun bitmesine en az altı ay kalmış olmalıdır.", "Birden fazla eviniz varsa veya evinizin brüt alanı 200 m²'yi aşıyorsa emlak vergisi kolaylığından yararlanamazsınız. Şartlar değişirse belediyeye bildirmeniz gerekir; aksi hâlde vergi cezalı olarak istenebilir.", "Bu yazı genel bilgidir. Kesin bilgi için GİB, vergi dairesi veya bir mali müşavirle görüşün."], "sources": [{"title": "GİB – Engelliler İçin Vergi Rehberi (Eylül 2026, Yayın No: 619)", "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fonceki-dokumanlar%2F2026_Engelliler_Icin_Vergi_Rehberi.pdf"}, {"title": "193 sayılı Gelir Vergisi Kanunu – md. 31 (engellilik indirimi)", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4"}, {"title": "4760 sayılı Özel Tüketim Vergisi Kanunu – md. 7/2 ve md. 15/2", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4760&MevzuatTur=1&MevzuatTertip=5"}, {"title": "1319 sayılı Emlak Vergisi Kanunu – md. 8", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1319&MevzuatTur=1&MevzuatTertip=5"}, {"title": "GİB – Dijital Vergi Dairesi", "url": "https://dijital.gib.gov.tr/"}], "checked": "2026-11-28", "minutes": 5}, {"id": "bakim-veren-sgk-haklari", "cat": "haklar", "title": "Bakım veren anne-babalar için SGK hakları", "lead": "Engelli bir çocuğa bakmak büyük emek ister ve yasa bu emeği bazı durumlarda emeklilikte hesaba katar. Bu yazıda annelere tanınan ek prim günü hakkını, engelli bireyin kendi emekliliğini ve SGK'ya nasıl başvurulacağını sade bir dille anlatıyoruz.", "easy": ["SGK'da 4/a işçi, 4/b kendi işini yapan, 4/c memur demektir.", "Ağır engelli çocuğu olan sigortalı annelere ek prim günü eklenir.", "Bu ek gün, emeklilik yaşını da öne çeker.", "Engelli birey de bazı şartlarla yaş beklemeden emekli olabilir.", "Her şey sağlık kurulu raporuyla başlar. Sorularınız için ALO 170'i arayın."], "steps": [{"t": "Sigorta türünüzü öğrenin", "d": "5510 sayılı Kanun'a göre 4/a bir işverene bağlı çalışanları, 4/b esnaf, serbest meslek sahibi ve çiftçi gibi kendi adına çalışanları, 4/c ise kamuda kadrolu çalışan memurları kapsar. Hangi grupta olduğunuzu e-Devlet'teki SGK Tescil ve Hizmet Dökümü hizmetinden görebilirsiniz.", "icon": "sigorta"}, {"t": "Sağlık kurulu raporunu hazırlayın", "d": "Çocuğunuzun başkasının sürekli bakımına muhtaç derecede ağır engelli olduğu sağlık kurulu raporuyla belgelenir. Raporun hangi hastaneden ve hangi biçimde alınması gerektiğini başvurudan önce SGK'ya sorun (doğrulanacak).", "icon": "rapor"}, {"t": "Annelere tanınan ek gün hakkını öğrenin", "d": "Kanun, bakıma muhtaç ağır engelli çocuğu olan kadın sigortalılar için 1 Ekim 2008'den sonra ödenen prim günlerinin dörtte birinin toplam prim gününe eklenmesini öngörür. Eklenen bu süre emeklilik yaşından da düşülür. Kanun metni bu hakkı kadın sigortalılar için tanımlar.", "icon": "anne"}, {"t": "Engelli bireyin kendi emekliliğini anlayın", "d": "Çalışma gücü kaybı oranı SGK Kurum Sağlık Kurulunca belirlenir ve bu orana göre yaş şartı aranmadan, daha az prim günüyle emeklilik mümkün olabilir. Kanunda 1 Ekim 2008'den sonra ilk kez sigortalı olanlar için, kayıp oranı yüzde 50-59 ise en az 16 yıl sigortalılık ve 4320 gün, yüzde 40-49 ise en az 18 yıl sigortalılık ve 4680 gün şartı yazılıdır. Daha önce sigortalı olanlar için geçiş kuralları farklıdır; kendi durumunuzu SGK'dan öğrenin.", "icon": "emeklilik"}, {"t": "Malullük aylığını ayrı bir hak olarak düşünün", "d": "Çalışma gücünün büyük bölümünü kaybeden sigortalılar için malullük aylığı ayrı bir yoldur. Başvuru SGK il veya merkez müdürlüğüne yapılır; müdürlük sizi rapor için yetkili bir hastaneye yönlendirir ve dosya Kurum Sağlık Kurulunda incelenir.", "icon": "dosya"}, {"t": "Başvurunuzu yapın ve takip edin", "d": "Emeklilik için 4/a sigortalılar işten ayrıldıktan sonra, 4/b sigortalılar faaliyet durumunu beyan ettikten sonra yazılı başvuru yapar; 4/c sigortalılar için emekliye sevk onayı gerekir. Memur anneler için e-Devlet'te Malul Çocuğu Olan 4/C Sigortalısı Kadın Çalışanların 28/8nci Madde Başvurusu ve Takibi hizmeti bulunur. Başvurunuzu e-Devlet'teki Gelir, Aylık, Ödenek Talep Belgesinin Verilmesi hizmetinden izleyebilirsiniz.", "icon": "başvuru"}], "where": [{"name": "Sosyal Güvenlik Kurumu (SGK)", "url": "https://www.sgk.gov.tr/", "what": "Emeklilik, ek prim günü ve malullük başvurusu; il müdürlükleri ve sosyal güvenlik merkezleri"}, {"name": "e-Devlet SGK hizmetleri", "url": "https://www.turkiye.gov.tr/sosyal-guvenlik-kurumu", "what": "Hizmet dökümü görme, başvuru takibi, memur anneler için 28/8 başvurusu"}, {"name": "ALO 170 Çalışma Hayatı İletişim Merkezi", "url": "https://www.sgk.gov.tr/iletisim/alo170form", "what": "SGK ve çalışma hayatı sorularınız için danışma hattı"}], "tips": ["İşçi olarak çalışan anne ya da babaya, en az yüzde 70 engelli veya süreğen hastalığı olan çocuğun tedavisi için yılda on güne kadar ücretli izin hakkı tanınır (4857 sayılı Kanun Ek Madde 2). Bu izni ebeveynlerden yalnızca biri kullanabilir; memurlar için de benzer bir mazeret izni vardır (657 sayılı Kanun madde 104).", "Kanuna göre malul olduğu tespit edilen ve evli olmayan çocuklar, yaşına bakılmaksızın sigortalı anne-babanın bakmakla yükümlü olduğu kişi sayılabilir. Bu, genel sağlık sigortası açısından önemlidir.", "Tüm raporları, epikrizleri ve SGK yazılarını tek bir dosyada saklayın; birer fotokopi de alın.", "Hizmet dökümünüzü e-Devlet'ten düzenli kontrol edin; eksik gün görürseniz hemen SGK'ya bildirin.", "e-Devlet'teki Normal Şartlarda Ne Zaman Emekli Olabilirim? hizmeti genel bir hesap yapar; engellilik ve ek gün gibi özel durumları SGK'ya ayrıca sorun."], "careful": ["Annelere tanınan ek gün hakkı yalnızca 1 Ekim 2008'den sonra geçen prim günleri için uygulanır.", "Çocuğun vefatı ya da bakıma muhtaçlığın kalktığının raporla tespit edilmesi hâlinde ek gün, yalnızca o tarihe kadar geçen süreler için hesaplanır.", "4/b sigortalıların emekli aylığı alabilmesi için başvuru tarihinde prim ve prime ilişkin borcunun olmaması gerekir.", "Engelli emekliliğinde bazı durumlarda vergi dairesinden alınan engellilik indirimi belgesi istenebilir (doğrulanacak).", "Şartlar ilk sigortalı olduğunuz tarihe ve sigorta türünüze göre değişir. Bu yazı genel bilgidir, hukuki tavsiye değildir; kesin bilgi için SGK'ya veya ALO 170'e başvurun."], "sources": [{"title": "SGK - Başkasının Bakımına Muhtaç Derecede Ağır Engelli Çocuğu Bulunan Kadın Sigortalılar", "url": "https://sgk.gov.tr/Content/Post/1ccd7753-537b-4fd9-ab19-ad1bfb145d7d/Baskasinin-Bakimina-Muhtac-Derecede-Agir-Engelli-Cocugu-Bulunan-Kadin-Sigortalilar-2022-05-15-07-45-29"}, {"title": "SGK - Maluliyet Aylığı", "url": "https://sgk.gov.tr/Content/Post/098aa274-38ec-45d5-a7f4-16b0c45fe0db/Maluliyet-Ayligi-2022-05-15-04-59-24"}, {"title": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (madde 3, 4, 28) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf"}, {"title": "4857 sayılı İş Kanunu (Ek Madde 2) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf"}, {"title": "657 sayılı Devlet Memurları Kanunu (madde 104) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.657.pdf"}, {"title": "e-Devlet - Malul Çocuğu Olan 4/C Sigortalısı Kadın Çalışanların 28/8nci Madde Başvurusu ve Takibi", "url": "https://www.turkiye.gov.tr/sgk-malul-cocugu-olan-sigortali-kadin-calisan-4c-borclanma-basvurusu-ve-takibi"}, {"title": "e-Devlet - SGK Tescil ve Hizmet Dökümü", "url": "https://www.turkiye.gov.tr/sgk-tescil-ve-hizmet-dokumu"}, {"title": "e-Devlet - Gelir, Aylık, Ödenek Talep Belgesinin Verilmesi", "url": "https://www.turkiye.gov.tr/sgk-tahsis-talep-taahhut-beyan"}, {"title": "SGK - Alo 170", "url": "https://www.sgk.gov.tr/iletisim/alo170form"}], "checked": "2026-11-28", "minutes": 5}, {"id": "engelli-istihdam-ekpss-iskur", "cat": "is", "title": "İş hayatı: EKPSS, İŞKUR ve korumalı işyerleri", "lead": "Çalışmak, kendi ayaklarımız üzerinde durmanın ve topluma katılmanın güçlü bir yolu. Kamuda, özel sektörde ve korumalı işyerlerinde engelli bireyler için ayrılmış yollar var; hangi kapının nereye açıldığını adım adım anlatıyoruz.", "easy": ["Kamuda memur olmak için ÖSYM'nin EKPSS sınavına girilir.", "İlkokul veya ortaokul mezunları sınavsız kura ile başvurur.", "50 veya daha fazla işçisi olan özel işyerleri engelli çalıştırmak zorundadır.", "İŞKUR'a kayıt olunca size bir danışman atanır.", "İŞKUR kurslarıyla yeni bir meslek öğrenebilirsiniz."], "steps": [{"t": "Engelli sağlık kurulu raporunuzu hazırlayın", "d": "EKPSS, kura ve korumalı işyerlerinde çalışmak için en az yüzde 40 engellilik raporu aranır; çocuklar için ÇÖZGER'deki karşılığı geçerlidir. EKPSS kılavuzuna göre kamuda atanabilmek için çalışabilir durumda olduğunuzun da raporla belgelenmesi gerekir.", "icon": "rapor"}, {"t": "İŞKUR'a kayıt olun", "d": "İŞKUR'a e-Şube üzerinden, ALO 170'i arayarak ya da en yakın İŞKUR birimine giderek kayıt olabilirsiniz. Kayıttan sonra size bir iş ve meslek danışmanı atanır. Engelli kamu işçi ilanlarına başvurmak için İŞKUR'a engelli olarak kayıtlı olmanız gerekir.", "icon": "iş"}, {"t": "Kamuda memurluk için EKPSS veya kura", "d": "EKPSS, Engelli Kamu Personeli Seçme Sınavı'dır ve ÖSYM tarafından yapılır; ortaöğretim, ön lisans ve lisans mezunları girer. İlkokul, ortaokul veya özel eğitim iş uygulama merkezi mezunları sınava girmeden kura ile başvurur. Sorular engel grubuna ve öğrenim düzeyine göre hazırlanır ve gerekli durumlarda ek süre gibi düzenlemeler yapılır.", "icon": "sınav"}, {"t": "Kamunun engelli kadro yükümlülüğünü bilin", "d": "657 sayılı Devlet Memurları Kanunu'na göre kamu kurumları memur kadrolarının yüzde 3'ünde engelli çalıştırmak zorundadır. Engelli memur alımları ayrı ve merkezi bir sınavla yapılır; bu sınav EKPSS'dir.", "icon": "kamu"}, {"t": "Özel sektörde kota hakkınızı öğrenin", "d": "4857 sayılı İş Kanunu'na göre 50 veya daha fazla işçi çalıştıran özel sektör işyerleri yüzde 3, kamu işyerleri yüzde 4 oranında engelli işçi çalıştırmakla yükümlüdür. İşverenler bu işçileri İŞKUR aracılığıyla bulur; bu yüzden İŞKUR kaydınız önemlidir.", "icon": "şirket"}, {"t": "Korumalı işyerlerini tanıyın", "d": "Korumalı işyerleri, iş bulmakta zorlanan zihinsel veya ruhsal engelli bireyler için devlet desteğiyle özel olarak düzenlenmiş işyerleridir. Burada çalışmak için 15 yaşını doldurmuş olmak, İŞKUR'a kayıtlı olmak ve en az yüzde 40 engellilik raporu gerekir. İşyerlerine bu statüyü Aile ve Sosyal Hizmetler İl Müdürlükleri aracılığıyla valilik verir.", "icon": "atölye"}, {"t": "Kurs, iş koçluğu ve kendi işini kurma", "d": "İŞKUR, engelli bireyler için mesleki eğitim ve rehabilitasyon kursları ile kişiye özel plan hazırlayan iş koçluğu hizmeti sunar. Kendi işini kurmak isteyenler için İŞKUR'un dönem dönem duyurduğu engelli projelerinde hibe desteği de bulunur; başvuru dönemlerini İŞKUR duyurularından izleyin.", "icon": "kurs"}], "where": [{"name": "ÖSYM - EKPSS", "url": "https://www.osym.gov.tr/SinavGrubu/Index/4", "what": "EKPSS ve kura kılavuzları, sınav takvimi, başvuru bilgileri"}, {"name": "ÖSYM Aday İşlemleri Sistemi", "url": "https://ais.osym.gov.tr/", "what": "Sınav ve kura başvurusu, sonuç görme"}, {"name": "Engelsiz İŞKUR", "url": "https://engelsiz.iskur.gov.tr/", "what": "Engelli iş arayanlara yönelik hizmetler, iş koçluğu, sık sorulan sorular"}, {"name": "İŞKUR e-Şube", "url": "https://esube.iskur.gov.tr/", "what": "Kayıt olma, iş ilanlarına başvurma, danışmanınızı görme"}, {"name": "Aile ve Sosyal Hizmetler Bakanlığı - Korumalı İşyerleri", "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/korumali-isyerleri/", "what": "Korumalı işyerleri hakkında bilgi ve il müdürlükleri"}], "tips": ["ÖSYM, görme ve işitme engelli adaylar için ayrı hazırlanmış kılavuzlar yayımlar; size uygun olanı indirin.", "Birden fazla okul bitirdiyseniz EKPSS'ye mezun olduğunuz en üst öğrenim düzeyinden başvurmanız gerekir.", "EKPSS kılavuzuna göre sınav sonuçları dört yıl geçerlidir; bu sürede açılan alımları takip edin.", "Engelli Hakları Kanunu'na (5378) göre işverenler, engelli çalışanlar için iş yerinde makul düzenlemeleri yapmak zorundadır. İhtiyacınızı yazılı olarak iletmekten çekinmeyin.", "İŞKUR'daki özgeçmişinizi güncel tutun; yeni bir kurs ya da sertifika aldığınızda ekleyin."], "careful": ["Sınav tarihleri, başvuru süreleri ve ücretler her yıl değişir. Güncel takvim için ÖSYM'nin sitesine bakın.", "ÖSYM'ye göre sisteme bilgi girmek tek başına yeterli değildir; başvuru ücreti süresi içinde yatırılmazsa başvuru geçersiz olur.", "EKPSS ya da kura ile bir kadroya yerleşen aday, sonraki yerleştirmelerde aynı öğrenim düzeyindeki puanıyla yeniden tercih yapamaz.", "Kurs harçlığı ve proje destek tutarları sık değişir; güncel bilgi için İŞKUR veya ALO 170'e danışın.", "Bu yazı genel bilgidir. Kendi durumunuz için İŞKUR danışmanınıza ve ilgili kuruma başvurun."], "sources": [{"title": "ÖSYM - EKPSS: Engelli Kamu Personeli Seçme Sınavı", "url": "https://www.osym.gov.tr/SinavGrubu/Index/4"}, {"title": "ÖSYM - 2026 EKPSS ve Kura Başvuru Kılavuzu", "url": "https://dokuman.osym.gov.tr/pdfdokuman/2026/EKPSS/kilavuz_ekpd0402026.pdf"}, {"title": "Engelsiz İŞKUR - Sıkça Sorulan Sorular", "url": "https://engelsiz.iskur.gov.tr/sikca-sorulan-sorular/"}, {"title": "Aile ve Sosyal Hizmetler Bakanlığı - Korumalı İşyerleri", "url": "https://www.aile.gov.tr/sss/engelli-ve-yasli-hizmetleri-genel-mudurlugu/korumali-isyerleri/"}, {"title": "Resmî Gazete - Korumalı İşyerleri Hakkında Yönetmelik (27.01.2022)", "url": "https://www.resmigazete.gov.tr/eskiler/2022/01/20220127-1.htm"}, {"title": "4857 sayılı İş Kanunu (madde 5 ve 30) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf"}, {"title": "657 sayılı Devlet Memurları Kanunu (madde 53) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.657.pdf"}, {"title": "5378 sayılı Engelli Hakları Hakkında Kanun (madde 14) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5378.pdf"}], "checked": "2026-11-28", "minutes": 5}, {"id": "evde-yardimci-teknoloji-guvenli-ev", "cat": "gunluk", "title": "Evde günlük yaşam: yardımcı teknolojiler ve güvenli ev", "lead": "Doğru araçlar ve küçük ev düzenlemeleri, günlük yaşamı daha kolay ve daha güvenli hale getirebilir. Burada genel ipuçlarını bulacaksınız; size özel karar için mutlaka fizyoterapistinize veya ergoterapistinize danışın.", "easy": ["Tekerlekli sandalye kişiye göre seçilmeli ve ayarlanmalı.", "Konuşmakta zorlanan kişiler resimli kartlar veya uygulamalarla iletişim kurabilir.", "Banyoya tutunma barı ve kaymaz zemin koyun.", "Yerdeki halı, kablo ve eşyaları kaldırın.", "SGK, rapor ve reçeteyle bazı malzemelerin bedelini karşılar."], "steps": [{"t": "Önce uzman değerlendirmesi", "d": "Dünya Sağlık Örgütü'ne (DSÖ) göre tekerlekli sandalyede en iyi sonuç; kişiye özel değerlendirme, doğru ayarlama, kullanım eğitimi ve takip ile, eğitimli kişiler tarafından sağlanır. Hekiminiz, fizyoterapistiniz ve ergoterapistiniz bu süreçte size yol gösterir.", "icon": "uzman"}, {"t": "Tekerlekli veya akülü sandalye seçerken", "d": "Oturma genişliğine ve derinliğine, sırt ve ayak desteğine, sandalyenin ağırlığına ve katlanıp katlanmadığına bakın. Evdeki kapı ve koridorlardan rahat geçip geçmeyeceğini ölçün; uzun süre oturacaksanız bası azaltan minder ihtiyacını uzmanınıza sorun. Akülü sandalyede kullanıcının kumandayı güvenle kullanabilmesi ve şarj imkânı önemlidir.", "icon": "sandalye"}, {"t": "İletişim yardımcılarını (AAC) tanıyın", "d": "Destekleyici ve alternatif iletişim (AAC), konuşmayı destekleyen ya da onun yerine geçen yollardır: resimli kartlar, iletişim panoları ve defterleri, tablet uygulamaları veya sesli cihazlar. DSÖ'nün öncelikli yardımcı ürünler listesinde iletişim panoları, kartları ve iletişim yazılımları yer alır. Size uygun olanı bir dil ve konuşma terapistiyle birlikte seçin.", "icon": "iletişim"}, {"t": "Evin girişini ve geçişleri kolaylaştırın", "d": "Basamaklı girişlerde rampa, geniş geçişler ve alçaltılmış eşikler hareketi kolaylaştırır. Sık kullanılan eşyaları uzanılabilecek yüksekliğe koyun. Rampa eğimi gibi teknik ölçüler için Türk Standartları Enstitüsü'nün erişilebilirlik standartlarına uyulmasını isteyin.", "icon": "ev"}, {"t": "Banyo ve tuvaleti güvenli hale getirin", "d": "Duvara sağlam monte edilmiş tutunma barları, duş veya tuvalet sandalyesi ve kaymaz paspas banyoyu daha güvenli hale getirebilir; tutunma barları ve duş-tuvalet sandalyeleri DSÖ'nün öncelikli yardımcı ürünler listesinde de yer alır. Gece tuvalete gidişler için koridora küçük bir gece lambası koyun.", "icon": "banyo"}, {"t": "Düşmeleri önleyin", "d": "DSÖ'ye göre düşme riski yüksek kişilerde evdeki tehlikeleri değerlendirip düzeltmek fayda sağlar. Kayan halıları, yerdeki kabloları ve dağınıklığı kaldırın, odaları iyi aydınlatın ve uygun ayakkabı giyin. Baş dönmesi, görme sorunu veya ilaç değişikliği varsa hekiminizle konuşun.", "icon": "düşme"}, {"t": "SGK desteği için reçete ve rapor", "d": "5510 sayılı Kanun'a göre ortez, protez ve tıbbi araç-gereçler genel sağlık sigortası kapsamındadır; hangi ürünün ne kadar süreyle karşılanacağı Sağlık Uygulama Tebliği'nde (SUT) yazılıdır. Reçeteli malzemeler SGK ile sözleşmeli merkezlerden alınır. Akülü tekerlekli sandalye gibi bazı cihazlar için sağlık kurulu raporuyla SGK il müdürlüğüne başvurulur ve cihaz iade koşuluyla verilir.", "icon": "sigorta"}], "where": [{"name": "Sosyal Güvenlik Kurumu (SGK)", "url": "https://www.sgk.gov.tr/", "what": "Tıbbi malzeme, ortez-protez ve akülü sandalye ödemeleri; il müdürlükleri ve sosyal güvenlik merkezleri"}, {"name": "Sağlık Bakanlığı", "url": "https://www.saglik.gov.tr/", "what": "Hastaneler, fizik tedavi hizmetleri ve sağlık kurulu raporları"}, {"name": "Aile ve Sosyal Hizmetler Bakanlığı - Engelli ve Yaşlı Hizmetleri Genel Müdürlüğü", "url": "https://www.aile.gov.tr/eyhgm/", "what": "Engelli bireylere yönelik sosyal hizmetler ve bilgilendirme"}], "tips": ["Fizyoterapistinizin gösterdiği basit hareketleri günlük rutine katın. Ağrı, baş dönmesi veya nefes darlığı olursa durun ve uzmanınıza haber verin.", "Uzun süre aynı pozisyonda oturan ya da yatan kişilerde gün içinde pozisyon değiştirmek cilt sağlığı için önemlidir; ne sıklıkla yapılacağını uzmanınıza sorun (doğrulanacak).", "Telefonu, acil numaraları ve bir el fenerini kolay ulaşılan bir yerde tutun. DSÖ listesinde düşme algılayıcı ve kişisel acil çağrı cihazları da yer alır.", "Bir cihazı satın almadan önce SGK'nın karşılayıp karşılamadığını sorun ve kendiniz alırsanız fatura, reçete ve rapor asıllarını saklayın.", "Çocuklar büyüdükçe sandalye ve ortez ölçüleri değişir; düzenli kontrolleri aksatmayın."], "careful": ["Bu yazı tıbbi tavsiye değildir. Araç seçimi ve egzersizler için mutlaka hekiminize, fizyoterapistinize veya ergoterapistinize danışın.", "SGK'ya göre cihazlar SUT'ta belirlenen kullanım süresi dolmadan yenilenmez; erken yenileme ancak raporla belirtilen özel durumlarda mümkündür.", "İade koşuluyla verilen cihazlar (örneğin akülü tekerlekli sandalye) SGK'ya ait sayılır; ihtiyaç bitince geri verilir.", "Katılım payı ve fark ücreti gibi tutarlar değişebilir; güncel bilgi için SGK'ya veya ALO 170'e danışın.", "DSÖ, uzman desteği olmadan seçilen ve kişiye uymayan bir sandalyenin sorunlara yol açabileceğini belirtir; ölçü almadan internetten cihaz almayın."], "sources": [{"title": "WHO - WHO releases new Wheelchair provision guidelines", "url": "https://www.who.int/news/item/05-06-2023-who-releases-new-wheelchair-provision-guidelines"}, {"title": "WHO - Wheelchair provision guidelines", "url": "https://www.who.int/publications/b/63432"}, {"title": "WHO - Assistive technology (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/assistive-technology"}, {"title": "WHO - Priority Assistive Products List", "url": "https://apps.who.int/iris/handle/10665/207694"}, {"title": "WHO - Falls (fact sheet)", "url": "https://www.who.int/news-room/fact-sheets/detail/falls"}, {"title": "SGK - Tıbbi Cihaz Nedir, Nasıl Temin Edilir", "url": "https://www.sgk.gov.tr/Content/Post/27975768-7895-4236-8c5a-6b97abb17afb/Tibbi-Cihaz-Nedir-Nasil-Temin-Edilir-2025-03-12-02-22-22"}, {"title": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (madde 63) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf"}, {"title": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliği - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17229&MevzuatTur=9&MevzuatTertip=5"}, {"title": "5378 sayılı Engelli Hakları Hakkında Kanun (erişilebilirlik) - Mevzuat Bilgi Sistemi", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5378.pdf"}], "checked": "2026-11-28", "minutes": 5}];
+const ICONMAP={aile:2392,anne:2458,araba:2340,"atölye":37698,banyo:32426,"başvuru":9173,belge:21802,bilgisayar:2487,doktor:2467,dosya:3233,"düşme":4582,egitim:8098,emeklilik:21008,ev:2317,form:9173,hastane:3116,"iletişim":3345,itiraz:27471,"iş":37554,kamu:37554,kart:5987,kurs:23404,mahkeme:2957,mesaj:2688,okul:3082,"otobüs":2262,plan:3071,rapor:39927,"refakatçi":25762,sandalye:6212,sigorta:16021,"sınav":38462,takvim:3071,telefon:2791,tren:2603,uzman:2467,vergi:35449,"şirket":10191};
+const GCATS={
+  saglik:{l:"Sağlık ve rapor",bg:"#E0EEFF",fg:"#1D4ED8",p:[3116,2467,39927]},
+  bakim:{l:"Bakım ve aile",bg:"#FDEBF3",fg:"#BE185D",p:[2476,2392,2317]},
+  egitim:{l:"Eğitim",bg:"#FEF3C7",fg:"#B45309",p:[3082,23404,8098]},
+  haklar:{l:"Haklar ve hukuk",bg:"#EDE9FE",fg:"#6D28D9",p:[11247,2957,8612]},
+  is:{l:"İş hayatı",bg:"#DCFCE7",fg:"#15803D",p:[37554,38462,10191]},
+  gunluk:{l:"Günlük yaşam",bg:"#CCFBF1",fg:"#0F766E",p:[6212,2317,2262]}
+};
+const KURUM=[
+  {h:"aile.gov.tr",n:"Aile ve Sosyal Hizmetler Bakanlığı",s:"Engelli ve yaşlı hizmetleri, evde bakım yardımı, engelli kimlik kartı, Engelsiz Mobil",u:"https://www.aile.gov.tr/eyhgm/",ic:"https://www.aile.gov.tr/Contents/Favicon/favicon.ico",tel:"183",tl:"ALO 183"},
+  {h:"turkiye.gov.tr",n:"e-Devlet Kapısı",s:"Rapor, başvuru, ödeme ve belge sorgulama",u:"https://www.turkiye.gov.tr/",ic:"https://cdn.e-devlet.gov.tr/themes/izmir/images/favicons/favicon-196x196.1.8.0.png"},
+  {h:"enabiz.gov.tr",n:"e-Nabız",s:"Kişisel sağlık kayıtları: raporlar, tahliller, reçeteler, görüntüler",u:"https://enabiz.gov.tr/",ic:"https://enabiz.gov.tr/assets/favicon/apple-touch-icon.png"},
+  {h:"saglik.gov.tr",n:"Sağlık Bakanlığı",s:"Engelli sağlık kurulu raporu, ÇÖZGER, hastaneler",u:"https://www.saglik.gov.tr/",ic:"https://www.saglik.gov.tr/webfiles/favicon.svg"},
+  {h:"meb.gov.tr",n:"MEB Özel Eğitim ve Rehberlik",s:"RAM değerlendirmesi, BEP, özel eğitim ve destek eğitim",u:"https://orgm.meb.gov.tr/",ic:"https://orgm.meb.gov.tr/www/favicon-32x32.png"},
+  {h:"sgk.gov.tr",n:"Sosyal Güvenlik Kurumu (SGK)",s:"Emeklilik, prim günü, tıbbi cihaz ve malzeme",u:"https://www.sgk.gov.tr/",ic:"https://www.sgk.gov.tr/cdn/v3/img/favicon.svg",tel:"170",tl:"ALO 170"},
+  {h:"iskur.gov.tr",n:"İŞKUR",s:"Engelli istihdamı, iş danışmanlığı, kurslar",u:"https://engelsiz.iskur.gov.tr/",ic:"https://www.iskur.gov.tr/favicon.ico"},
+  {h:"gib.gov.tr",n:"Gelir İdaresi Başkanlığı",s:"Engellilik indirimi, araç ÖTV istisnası",u:"https://www.gib.gov.tr/",ic:"https://www.gib.gov.tr/favicon.ico"},
+  {h:"osym.gov.tr",n:"ÖSYM",s:"EKPSS sınavı ve kılavuzlar",u:"https://www.osym.gov.tr/",ic:"https://www.osym.gov.tr/img/icon/apple-icon-60x60.png"},
+  {h:"adalet.gov.tr",n:"Adalet Bakanlığı",s:"Vesayet davaları, UYAP Vatandaş",u:"https://www.adalet.gov.tr/",ic:"https://www.adalet.gov.tr/assets/ico/apple-icon-72x72.png"},
+  {h:"112.gov.tr",n:"112 Acil Çağrı",s:"Her türlü acil durum: sağlık, yangın, güvenlik",u:"https://www.112.gov.tr/",ic:"https://www.112.gov.tr/kurumlar/112.gov.tr/Tasarim/Logo/favicon_112.png",tel:"112",tl:"112"}
+];
+const kurumOf=url=>{try{const h=new URL(url).hostname.replace(/^www\./,"");return KURUM.find(k=>h===k.h||h.endsWith("."+k.h))||(h.endsWith("uyap.gov.tr")?KURUM.find(k=>k.h==="adalet.gov.tr"):null);}catch(e){return null;}};
+function logoFail(img){const b=document.createElement("b");b.textContent=img.dataset.l||"•";img.replaceWith(b);}
+function klogo(k,name){const l=((k&&k.n)||name||"?").trim()[0].toLocaleUpperCase("tr-TR");return `<span class="klogo">${k&&k.ic?`<img src="${k.ic}" alt="" loading="lazy" referrerpolicy="no-referrer" data-l="${esc(l)}" onerror="logoFail(this)">`:`<b>${esc(l)}</b>`}</span>`;}
+const tbd=s=>esc(s).replace(/\(doğrulanacak\)/g,'<span class="tbd" title="Henüz resmî kaynaktan kesinleşmedi">doğrulanacak</span>');
+function artCover(a,big){const c=GCATS[a.cat]||GCATS.gunluk;return `<div class="acov ${big?"big":""}" style="background:${c.bg}">${c.p.map(id=>`<img src="${ARA(id)}" alt="" loading="lazy">`).join("")}</div>`;}
+let GQ="",GC="all";
+function guideCards(child){
+  const q=trl(GQ).trim();
+  const list=ARTICLES.filter(a=>(GC==="all"||a.cat===GC)&&(!q||trl(a.title+" "+a.lead+" "+a.easy.join(" ")).includes(q)));
+  if(!list.length)return '<p class="empty">Bu aramada yazı bulunamadı.</p>';
+  return list.map(a=>{const c=GCATS[a.cat]||GCATS.gunluk;return `<button class="acard2" onclick="openArticle('${a.id}',${child?"true":"false"})" aria-label="${esc(a.title)}">${artCover(a)}<span class="ab2"><span class="tag" style="color:${c.fg};background:${c.bg}">${c.l}</span><b>${esc(a.title)}</b>${child?"":`<small>${esc(a.lead)}</small>`}<span class="meta2">${ic("clip")} ${a.minutes} dk · ${a.sources.length} resmî kaynak</span></span></button>`;}).join("");
+}
+function guideFilter(){const g=document.getElementById("gcards");if(g)g.innerHTML=guideCards(false);}
+function viewGuideTop(){
+  const chips=[["all","Tümü"],...Object.entries(GCATS).map(([k,v])=>[k,v.l])].map(([k,l])=>`<button class="chip" aria-pressed="${GC===k}" onclick="GC='${k}';renderParent()">${k==="all"?"":`<img class="cpic" src="${ARA(GCATS[k].p[0])}" alt="">`}${l}</button>`).join("");
+  const hot=[KURUM[0],KURUM[10],KURUM[1],KURUM[2]].map(k=>`<a class="hot" href="${k.tel?"tel:"+k.tel:k.u}" ${k.tel?"":'target="_blank" rel="noopener"'}>${klogo(k)}<b>${k.tl||k.n}</b><small>${k.tel?"Ara · "+(k.h==="112.gov.tr"?"acil":"7/24 ücretsiz"):"Siteye git"}</small></a>`).join("");
+  return `
+    <div class="ghero"><div class="gpics">${[2392,3116,3082,11247,6212].map(id=>`<img src="${ARA(id)}" alt="">`).join("")}</div>
+      <h2>Yol arkadaşınız</h2><p>Haklar, başvurular ve günlük yaşam için resimli, resmî kaynaklardan doğrulanmış rehber yazılar.</p>
+      <label class="gsearch">${ic("eye")}<input type="search" placeholder="Ara: rapor, evde bakım, vesayet, ÖTV…" value="${esc(GQ)}" oninput="GQ=this.value;guideFilter()" aria-label="Rehberde ara"></label></div>
+    <div class="sec-title">Hızlı yardım</div><div class="hots">${hot}</div>
+    <div class="sec-title">Rehber yazıları</div><div class="filters">${chips}</div>
+    <div class="acards2" id="gcards">${guideCards(false)}</div>
+    <div class="sec-title">Kurumlar</div>
+    <div class="kgrid">${KURUM.map(k=>`<div class="kcard">${klogo(k)}<div><b>${esc(k.n)}</b><small>${esc(k.s)}</small><div class="links">${k.tel?`<a href="tel:${k.tel}">${ic("phone")}${k.tl}</a>`:""}<a href="${k.u}" target="_blank" rel="noopener">Siteye git</a></div></div></div>`).join("")}</div>
+    <p class="hint">Logolar ve bağlantılar ilgili kurumların kendi sitelerinden gelir; Can bu kurumlarla bağlantılı değildir, yalnızca doğru kapıyı gösterir.</p>
+    ${card("users","Kullanıcının ekranında Bilgi bölümü","Okuma-yazma bilen kullanıcılar için",`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Açarsanız ${esc(S.userName||"kullanıcı")} ana ekranında <b>Bilgi ve haklarım</b> bölümünü görür: yazıların kolay okunur özetleri, büyük yazı ve sesli dinleme. Merak ettiği konuyu “Ailene sor” ile size iletebilir.</p>
+      <div class="toggle"><b>Ana ekranda göster<small>${S.settings.infoChild?"Açık":"Kapalı"}</small></b><button class="sw" aria-pressed="${!!S.settings.infoChild}" aria-label="Bilgi bölümünü kullanıcı ekranında göster" onclick="S.settings.infoChild=!S.settings.infoChild;save();renderParent();toast(S.settings.infoChild?'Bilgi bölümü ana ekranda':'Bilgi bölümü gizlendi')"></button></div>`)}`;
+}
+function openArticle(id,child){
+  const a=ARTICLES.find(x=>x.id===id);if(!a)return;const c=GCATS[a.cat]||GCATS.gunluk;
+  const easyTxt=a.easy.join(". ");
+  const steps=a.steps.map((s,i)=>`<li><span class="spic">${ICONMAP[s.icon]?`<img src="${ARA(ICONMAP[s.icon])}" alt="">`:`<b>${i+1}</b>`}</span><div><b><span class="sn">${i+1}</span>${esc(s.t)}</b><p>${tbd(s.d)}</p></div></li>`).join("");
+  const where=a.where.map(w=>{const k=kurumOf(w.url);return `<a class="kcard" href="${w.url}" target="_blank" rel="noopener">${klogo(k,w.name)}<div><b>${esc(w.name)}</b><small>${tbd(w.what)}</small></div></a>`;}).join("");
+  ov(`<div class="art ${child?"kid":""}" aria-label="${esc(a.title)}"><div class="artin">
+    <div class="arttop"><button class="backbtn" onclick="${child?"openInfo()":"closeOv()"}">${ic("back")}Geri</button><button class="backbtn" onclick="speakArticle('${a.id}')">${ic("speaker")}Dinle</button></div>
+    ${artCover(a,true)}
+    <span class="tag" style="color:${c.fg};background:${c.bg}">${c.l}</span>
+    <h2>${esc(a.title)}</h2>
+    <p class="meta2">${a.minutes} dk okuma · son kontrol ${new Date(a.checked).toLocaleDateString("tr-TR")} · ${a.sources.length} resmî kaynak</p>
+    <p class="alead">${tbd(a.lead)}</p>
+    <div class="easy"><h3>${ic("check")}Kısaca</h3><ul>${a.easy.map(e=>`<li>${tbd(e)}</li>`).join("")}</ul></div>
+    ${child?`<button class="btn" style="width:100%;padding:15px;font-size:16px" onclick="askFamily('${a.id}')">${ic("send")}Ailene sor</button><details class="more"><summary>Ayrıntılar (ailenle birlikte oku)</summary>`:""}
+    <h3 class="ah">Adım adım</h3><ol class="asteps">${steps}</ol>
+    <h3 class="ah">Nereye başvurulur?</h3><div class="kwhere">${where}</div>
+    ${a.tips&&a.tips.length?`<h3 class="ah">İpuçları</h3><ul class="alist">${a.tips.map(t=>`<li>${tbd(t)}</li>`).join("")}</ul>`:""}
+    ${a.careful&&a.careful.length?`<div class="note">${ic("alert")}<span>${a.careful.map(tbd).join("<br>")}</span></div>`:""}
+    <h3 class="ah">Kaynaklar</h3><ol class="asrc">${a.sources.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol>
+    <p class="hint">Bu yazı Kasım 2026'da resmî kaynaklardan derlendi; hukuki ya da tıbbi tavsiye değildir. <span class="tbd">doğrulanacak</span> işaretli bilgiler henüz kesinleşmedi. Tutar ve şartlar değişebilir; kesin bilgi için ilgili kuruma ya da ALO 183'e danışın.</p>
+    ${child?"</details>":""}
+  </div></div>`);
+  if(child)speak(a.title+". "+easyTxt);
+}
+function speakArticle(id){const a=ARTICLES.find(x=>x.id===id);if(a)speakNow(a.title+'. '+a.easy.join('. '));}
+function askFamily(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;notify("info",`Soru: ${a.title}`,`${S.userName} bu konuyu sizinle konuşmak istiyor.`);logAct("❓",`"${a.title}" hakkında ailesine sordu`);save();speakNow("Ailene haber verdim");toast("Ailene haber verdim");}
+function openInfo(){
+  speak("Bilgi ve haklarım");
+  ov(`<div class="art kid" aria-label="Bilgi ve haklarım"><div class="artin">
+    <div class="arttop"><button class="backbtn" onclick="closeOv()">${ic("back")}Geri</button></div>
+    <h2>Bilgi ve haklarım</h2><p class="alead">Bir konuya dokun; kısaca anlatayım. Merak ettiğini ailene sorabilirsin.</p>
+    <div class="acards2">${ARTICLES.map(a=>{const c=GCATS[a.cat]||GCATS.gunluk;return `<button class="acard2" onclick="openArticle('${a.id}',true)" aria-label="${esc(a.title)}">${artCover(a)}<span class="ab2"><span class="tag" style="color:${c.fg};background:${c.bg}">${c.l}</span><b>${esc(a.title)}</b><small>${esc(a.easy[0])}</small></span></button>`;}).join("")}</div>
+    <div class="hots">${[KURUM[0],KURUM[10]].map(k=>`<a class="hot" href="tel:${k.tel}">${klogo(k)}<b>${k.tl}</b><small>${k.h==="112.gov.tr"?"Acil durum":"Bilgi ve destek hattı"}</small></a>`).join("")}</div>
+  </div></div>`);
+}
+
 /* ---------- AYARLAR ---------- */
 function viewSettings(){
   const prof=PROFILES.map(p=>`<button class="pcard" aria-pressed="${has(p.id)}" onclick="toggleProfile('${p.id}')"><span class="pe">${p.e}</span><span><b>${p.t}</b><small>${p.d}</small></span><span class="tick">${ic("check")}</span></button>`).join("");
   const contactRows=S.contacts.map(c=>`<div class="row"><span class="av" style="background:${c.color}">${avatarInner(c)}</span><div class="meta"><b>${esc(c.name)}</b><small>${esc(c.rel||'—')} · ${c.call==='both'?'Sesli + görüntülü':c.call==='video'?'Görüntülü':'Sesli'}${c.photo?' · 📷':''}${c.phone?' · '+esc(c.phone):''}</small></div><div class="acts"><button class="mini" onclick="editContact('${c.id}')">Düzenle</button><button class="mini danger" onclick="delItem('contacts','${c.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz kişi yok.</p>';
   const aacRows=S.aacCustom.map(x=>`<div class="row"><span class="av" style="background:${x.a&&!x.photo?'#fff':'var(--surface)'};color:var(--ink);font-size:22px">${x.photo?`<img src="${x.photo}" alt="">`:(x.a&&useSym())?`<img src="${ARA(x.a)}" alt="" style="object-fit:contain">`:(x.e||"⭐")}</span><div class="meta"><b>${esc(x.w)}</b><small>"${esc(x.s)}" · ${esc((AAC_CATS.find(c=>c.id===x.cat)||{}).l||"Benim kartlarım")}</small></div><div class="acts"><button class="mini" onclick="editAac('${x.id}')">Düzenle</button><button class="mini danger" onclick="delItem('aacCustom','${x.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Hazır 36 kart var. Sevdiği yemek, oyuncak ya da kişiler için fotoğraflı kart ekleyin.</p>';
   const appRows=S.apps.map(a=>`<div class="row"><span class="av" style="background:${a.color}">${ICONS[a.icon]||ICONS.star}</span><div class="meta"><b>${esc(a.name)}</b><small>${a.url?esc(String(a.url).replace(/^https?:\/\//,"")):"örnek (bağlantısız)"}</small></div><div class="acts"><button class="sw" aria-pressed="${a.on}" onclick="toggleApp('${a.id}')" aria-label="${esc(a.name)} göster"></button><button class="mini" onclick="editApp('${a.id}')">Düzenle</button><button class="mini danger" onclick="delItem('apps','${a.id}')">Sil</button></div></div>`).join("");
-  const routineRows=S.routine.map(r=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:20px">${r.icon}</span><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}${r.done?" · tamamlandı":""}</small></div><div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
+  const routineRows=S.routine.map(r=>`<div class="row"><span class="av" style="background:var(--surface);color:var(--ink);font-size:20px">${visOf(r)}</span><div class="meta"><b>${esc(r.title)}</b><small>${esc(r.time)}${r.done?" · tamamlandı":""}</small></div><div class="acts"><button class="mini" onclick="editStep('${r.id}')">Düzenle</button><button class="mini danger" onclick="delItem('routine','${r.id}')">Sil</button></div></div>`).join("")||'<p class="hint">Henüz rutin yok.</p>';
   const helpChips=S.contacts.map(c=>`<button class="chip" aria-pressed="${S.helpTo.includes(c.id)}" onclick="toggleHelp('${c.id}')">${esc(c.name)}</button>`).join("")||'<p class="hint">Önce kişi ekleyin.</p>';
   const sz=S.settings.size,filled=ABOUT_F.filter(([k])=>(S.about[k]||"").trim()).length;
   return `
     ${viewAccount()}
     ${card("user","Profil","Can bu seçimlere göre ayarlanır",`<div class="plist">${prof}</div><p class="hint">Profil değişince erişilebilirlik ayarları önerilen değerlere döner; aşağıdan tek tek değiştirebilirsiniz.</p><button class="btn ghost" onclick="lockParent();S.onboarded=false;save();renderHome()">Kurulum sihirbazını yeniden aç</button>`)}
-    ${card("user","Kullanıcı","Ekranda görünen ad",`<div class="field"><label for="un">Ad</label><input id="un" type="text" value="${esc(S.userName)}" oninput="S.userName=this.value;save()"></div>`)}
+    ${card("user","Kullanıcı","Ekranda görünen ad ve fotoğraf",`<div class="photopick"><span class="pp-prev" style="background:linear-gradient(140deg,#16A34A,#0EA5A0)">${meAvatar()}</span><label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickMyPhoto(this,true)">Fotoğraf seç</label>${S.userPhoto?`<button class="mini danger" onclick="S.userPhoto='';save();renderParent()">Kaldır</button>`:""}</div><p class="hint">Kullanıcı kendi fotoğrafını ana ekranda adının yanındaki daireye dokunarak da ekleyebilir.</p><div class="field"><label for="un">Ad</label><input id="un" type="text" value="${esc(S.userName)}" oninput="S.userName=this.value;save()"></div>`)}
     ${card("id","Beni tanı kartı",`${filled}/${ABOUT_F.length} alan dolu · SOS ekranından da açılır`,`<p class="hint" style="font-size:13.5px;color:var(--ink-2)">Neyin sakinleştirdiği, neyin zorladığı, ilaçlar ve sağlık notu tek kartta. Okul, bakıcı ve hastaneyle tek dokunuşla paylaşın.</p><div class="btnrow"><button class="btn" onclick="editAbout()">Düzenle</button><button class="btn ghost" onclick="showAbout(false)">Görüntüle ve paylaş</button></div>`)}
     ${card("phone","Güvenli kişiler","Fotoğraf ekleyin — resimden tanınır",contactRows,`<button class="btn add" onclick="editContact()">${ic("plus")}Ekle</button>`)}
     ${card("talk","Konuş kartları","Kendi fotoğraflı kartlarınız",aacRows,`<button class="btn add" onclick="editAac()">${ic("plus")}Ekle</button>`)}
@@ -1631,6 +2100,7 @@ async function araSearch(){
     if(r.status===404){box.innerHTML='<p class="hint">Sonuç yok. Başka bir kelime deneyin.</p>';return;}if(!r.ok)throw new Error(r.status);
     const ids=(await r.json()).slice(0,12).map(x=>x._id);
     box.innerHTML=ids.length?ids.map(id=>`<button type="button" data-id="${id}" aria-pressed="${id===MAA}" aria-label="Sembol ${id}" onclick="pickAra(${id})"><img src="${ARA(id)}" alt="" loading="lazy"></button>`).join(""):'<p class="hint">Sonuç yok. Başka bir kelime deneyin.</p>';
+    box.scrollIntoView({block:"nearest"});
   }catch(e){box.innerHTML='<p class="hint">Arama yapılamadı. İnternet bağlantısını kontrol edin.</p>';}
 }
 function pickAra(id){MAA=MAA===id?0:id;document.querySelectorAll("#m_ar button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.id===MAA)));const w=document.getElementById("m_w"),q=document.getElementById("m_aq");if(MAA&&w&&!w.value.trim()&&q)w.value=q.value.trim().replace(/^./,c=>c.toLocaleUpperCase("tr-TR"));const pv=document.getElementById("m_pv");if(pv)pv.innerHTML=aacPrev();}
@@ -1670,13 +2140,18 @@ function editContact(id){
 }
 function pickPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;resizeImg(f,320,d=>{MP=d||"";const pv=document.getElementById("m_pv");if(pv){pv.innerHTML=MP?`<img src="${MP}" alt="">`:esc(initials(modalName()));pv.style.background=MP?"transparent":MC;}});}
 function clearPhoto(){MP="";const pv=document.getElementById("m_pv");if(pv){pv.innerHTML=esc(initials(modalName()));pv.style.background=MC;}}
+function picChooser(label){return `<div class="field"><label>${label}</label><div class="photopick"><span class="pp-prev" id="m_pv" style="background:#fff;color:var(--ink);border-radius:16px">${aacPrev()}</span>
+      <label class="btn ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="pickAacPhoto(this)">Fotoğraf seç</label><button type="button" class="mini danger" onclick="MP='';document.getElementById('m_pv').innerHTML=aacPrev()">Fotoğrafı kaldır</button></div></div>
+    <div class="field"><label>Hazır semboller</label><div class="picgrid" id="m_ar">${ROUTINE_PICS.map(([a,l])=>`<button type="button" data-id="${a}" aria-pressed="${a===MAA}" aria-label="${l}" onclick="pickAra(${a})"><img src="${ARA(a)}" alt="" loading="lazy">${l}</button>`).join("")}</div></div>
+    <div class="field"><label for="m_aq">Başka sembol ara (ARASAAC)</label><div class="arasearch"><input id="m_aq" type="text" placeholder="Örn. fizik tedavi, otobüs, kek" onkeydown="if(event.key==='Enter'){event.preventDefault();araSearch()}"><button type="button" class="btn ghost" onclick="araSearch()">Ara</button></div></div>`;}
 function editStep(id){
-  const r=id?S.routine.find(x=>x.id===id):{time:"12:00",title:"",icon:EMOJIS[0]};ME=r.icon;
+  const r=id?S.routine.find(x=>x.id===id):{time:"12:00",title:"",icon:"🍽️",a:4611,photo:""};
+  MP=r.photo||"";MAE=r.icon||"•";MAA=+(r.a||EMO2ARA[r.icon]||0);
   openModal(id?"Adımı düzenle":"Adım ekle",`
     <div class="field"><label for="m_t">Başlık</label><input id="m_t" type="text" value="${esc(r.title)}" placeholder="Öğle yemeği"></div>
     <div class="field"><label for="m_tm">Saat</label><input id="m_tm" type="time" value="${esc(r.time)}"></div>
-    <div class="field"><label>Resim</label><div class="emojis" id="m_em">${EMOJIS.map(e=>`<button type="button" data-em="${e}" aria-pressed="${e===r.icon}" onclick="ME='${e}';document.querySelectorAll('#m_em button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.em==='${e}')))">${e}</button>`).join("")}</div></div>`,
-    ()=>{const t=document.getElementById("m_t").value.trim();if(!t)return false;const data={time:document.getElementById("m_tm").value.trim()||"—",title:t,icon:ME};if(id)Object.assign(r,data);else S.routine.push({id:uid(),done:false,...data});S.routine.sort((a,b)=>toMin(a.time)-toMin(b.time));save();renderParent();return true;});
+    ${picChooser("Resim — tanıdık bir fotoğraf (ör. kendi tabağı, okul servisi) en iyisidir")}`,
+    ()=>{const t=document.getElementById("m_t").value.trim();if(!t)return false;const data={time:document.getElementById("m_tm").value.trim()||"—",title:t,icon:MAE,a:MAA||0,photo:MP};if(id)Object.assign(r,data);else S.routine.push({id:uid(),done:false,...data});S.routine.sort((a,b)=>toMin(a.time)-toMin(b.time));save();renderParent();return true;});
 }
 
 /* Modal */
@@ -1687,8 +2162,8 @@ function saveModal(){if(onSave&&onSave()===false)return;closeModal();}
 
 
 /* ================= AİLE HESABI VE EŞİTLEME (Faz C) ================= */
-const SYNC_KEYS=["onboarded","profiles","userName","voice","settings","contacts","apps","routine","helpTo","aacCustom","about","guide","limits","bonus","pending","paused","pendingReminder","childMsg","usage","opens","week","stats","prefs","activity","notifs","meds","medLog","medMiss","seizures","seizurePlan","feedback","consent"];
-const HEALTH_KEYS=["meds","medLog","medMiss","seizures","seizurePlan","about"];
+const SYNC_KEYS=["onboarded","profiles","userName","userPhoto","voice","settings","contacts","apps","routine","helpTo","aacCustom","about","guide","limits","bonus","pending","paused","pendingReminder","childMsg","usage","opens","week","stats","prefs","activity","notifs","meds","medLog","medMiss","seizures","seizurePlan","feedback","consent","records","hp","htimeline"];
+const HEALTH_KEYS=["meds","medLog","medMiss","seizures","seizurePlan","about","records","hp","htimeline"];
 const ALERT_TYPES=["sos","need","medmiss","request","seizure"];
 const MERGE={
   notifs:(a,b)=>{const m=new Map();[...(b||[]),...(a||[])].forEach(n=>{const o=m.get(n.id);if(!o)m.set(n.id,Object.assign({},n));else{o.read=!!(o.read||n.read);if(n.req&&(!o.req||o.req.status==="pending"))o.req=n.req;}});return [...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,60);},

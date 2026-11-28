@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Can · Sağlık paylaşımı</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600;700&display=swap">
+<script type="module" src="paylas.js"></script>
+<style>
+  :root{--bg:#EDF4F5;--surface:#fff;--ink:#10232A;--ink-2:#33505A;--muted:#5D737C;--line:#DDE8EB;--primary:#0F766E;--soft:#DCF2EE;--warn:#B76E0E;--warn-soft:#FCF0DC;--sos:#C81E3A;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1719;--surface:#132226;--ink:#E7F4F2;--ink-2:#BDD5D4;--muted:#8EA9AC;--line:#21383C;--primary:#2DD4BF;--soft:#11312E;--warn:#F0A63A;--warn-soft:#3A2C14;--sos:#F2556A;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+  h1,h2,h3{font-family:Nunito,system-ui,sans-serif;margin:0}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#16A34A,#0EA5A0);display:grid;place-items:center}
+  .mark svg{width:66%;height:66%}
+  .brand b{font:900 20px Nunito,sans-serif;display:block}
+  .brand small{color:var(--muted);font-weight:600}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .pin{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .pin input{font:900 30px Nunito,sans-serif;letter-spacing:.4em;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  button,.btn{font:800 15px Inter,sans-serif;border:0;border-radius:12px;padding:13px 16px;background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button,:root:not([data-theme="light"]) .btn{color:#052824}}
+  .ghost{background:transparent;color:var(--primary);border:1px solid var(--line)}
+  .err{color:var(--sos);font-weight:700;min-height:1.4em;margin:0}
+  .note{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink-2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .f{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .f h3{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .f p{margin:4px 0 0;white-space:pre-line}
+  .doc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .doc .t{flex:1;min-width:0}
+  .doc b{display:block;overflow-wrap:anywhere}
+  .doc small{color:var(--muted)}
+  .tl{display:flex;flex-direction:column;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+  .tl li{display:flex;gap:10px}
+  .tl time{flex:0 0 92px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .foot{color:var(--muted);font-size:12.5px;text-align:center}
+  @media print{.noprint{display:none!important}body{background:#fff;color:#000}.card,.f,.doc{border-color:#ccc}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 60 L52 86 L94 40" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="46" r="10.5" fill="#fff"/></svg></span><div><b>Can · Sağlık paylaşımı</b><small>Aile tarafından süreli olarak paylaşıldı</small></div></div>
+  <section class="card pin noprint" id="pinBox">
+    <h2>PIN girin</h2>
+    <p style="margin:0;color:var(--ink-2)">Bu bağlantıyı size gönderen aileden 4 haneli PIN'i isteyin. Bilgiler kişisel sağlık verisidir; yalnızca tedavi amacıyla görüntüleyin.</p>
+    <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="4 haneli PIN">
+    <button id="go">Görüntüle</button>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+  <div id="out" hidden></div>
+  <p class="foot">Can — ücretsiz, şeffaf aile uygulaması. Bu sayfa arama motorlarında listelenmez; erişimler aileye bildirilir.</p>
+</main>
+<script>
+"use strict";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const token=(location.hash.match(/t=([A-Za-z0-9_-]+)/)||[])[1]||"";
+const $=id=>document.getElementById(id);
+if(!token){$("err").textContent="Bağlantı eksik. Aileden bağlantıyı yeniden isteyin.";$("go").disabled=true;}
+function field(t,v){v=(v==null?"":String(v)).trim();return v?`<div class="f"><h3>${esc(t)}</h3><p>${esc(v)}</p></div>`:"";}
+function render(r){
+  const s=r.summary||{};const d=r.docs||[];
+  const meds=(s.meds||[]).map(m=>`${m.name} — ${m.dose}${m.time?" ("+m.time+")":""}`).join("\n");
+  const tl=(s.timeline||[]).map(e=>`<li><time>${esc(e.date)}</time><span><b>${esc(e.title)}</b>${e.note?" — "+esc(e.note):""}</span></li>`).join("");
+  $("out").innerHTML=`
+    <section class="card"><h2 style="font-size:24px">${esc(s.name||"Sağlık özeti")}</h2>
+      <p style="margin:4px 0 0;color:var(--muted)">${r.label?esc(r.label)+" · ":""}${new Date(r.expiresAt).toLocaleString("tr-TR")} tarihine kadar geçerli</p></section>
+    ${s.name!==undefined?`<section class="card"><div class="grid">
+      ${field("Doğum yılı",s.birth)}${field("Kan grubu",s.blood)}${field("Tanılar",s.diagnoses)}${field("Alerjiler",s.allergy)}
+      ${field("Engel durumu",s.disability)}${field("Kullandığı ilaçlar",meds)}${field("Cihazlar / yardımcı araçlar",s.devices)}
+      ${field("Ameliyatlar / yatışlar",s.surgeries)}${field("Aşılar",s.vaccines)}${field("İletişim şekli",s.comm)}
+      ${field("Sakinleştirenler",s.calm)}${field("Zorlayanlar",s.triggers)}${field("Nöbetler",s.seizures)}${field("Doktorları",s.doctors)}${field("Not",s.health)}
+    </div>${tl?`<h3 style="margin-top:14px">Zaman çizelgesi</h3><ul class="tl">${tl}</ul>`:""}</section>`:""}
+    ${d.length?`<section class="card"><h2 style="font-size:18px;margin-bottom:10px">Belgeler (${d.length})</h2><div style="display:flex;flex-direction:column;gap:8px">
+      ${d.map(x=>`<div class="doc"><div class="t"><b>${esc(x.name)}</b><small>${esc(x.cat||"Belge")}${x.date?" · "+esc(x.date):""}</small></div><a class="btn ghost noprint" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Aç</a></div>`).join("")}
+    </div><p class="note noprint" style="margin-top:10px">Belge bağlantıları güvenlik için 15 dakika açık kalır. Süre dolarsa sayfayı yenileyip PIN'i tekrar girin.</p></section>`:""}
+    <div class="noprint" style="display:flex;gap:8px;justify-content:center"><button class="ghost" onclick="print()">Yazdır / PDF</button></div>`;
+  $("out").hidden=false;$("pinBox").hidden=true;
+}
+async function go(){
+  const pin=$("pin").value.replace(/\D/g,"");if(pin.length!==4){$("err").textContent="4 haneli PIN'i yazın.";return;}
+  if(!window.CanShare){$("err").textContent="Sayfa yükleniyor, birkaç saniye sonra tekrar deneyin.";return;}
+  $("go").disabled=true;$("go").textContent="Açılıyor…";$("err").textContent="";
+  try{render(await CanShare.open(token,pin));}catch(e){$("err").textContent=e.message;}
+  $("go").disabled=false;$("go").textContent="Görüntüle";
+}
+$("go").onclick=go;$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+</script>
+</body>
+</html>

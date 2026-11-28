@@ -38,6 +38,21 @@ const schema = a.schema({
     .identifier(['code'])
     .authorization((allow) => [allow.group('CanSystem')]),
 
+  // Doktor paylaşımları (süreli bağlantı + PIN) — yalnızca "family" fonksiyonu kullanır.
+  Share: a
+    .model({
+      token: a.string().required(),
+      familyId: a.id().required(),
+      data: a.json(),
+      expiresAt: a.integer().required(),
+      pinHash: a.string(),
+      fails: a.integer(),
+      views: a.json(),
+      createdBy: a.string(),
+    })
+    .identifier(['token'])
+    .authorization((allow) => [allow.group('CanSystem')]),
+
   startPairing: a
     .mutation()
     .arguments({ familyId: a.id().required() })
@@ -66,6 +81,57 @@ const schema = a.schema({
     .returns(a.json())
     .handler(a.handler.function(family))
     .authorization((allow) => [allow.authenticated()]),
+
+  // ---- Sağlık kasası ----
+  healthDocUpload: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), name: a.string().required(), contentType: a.string().required(), size: a.integer().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  healthDocUrl: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), key: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  healthDocDelete: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), key: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  shareCreate: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), docs: a.json().required(), summary: a.json(), hours: a.integer().required(), label: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  shareList: a
+    .mutation()
+    .arguments({ familyId: a.id().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  shareRevoke: a
+    .mutation()
+    .arguments({ familyId: a.id().required(), token: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.authenticated()]),
+
+  // Doktor (oturumsuz): bağlantıdaki belirteç + PIN ile paylaşılan özet ve belgeleri açar.
+  shareOpen: a
+    .mutation()
+    .arguments({ token: a.string().required(), pin: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(family))
+    .authorization((allow) => [allow.guest()]),
 
   deleteFamily: a
     .mutation()

@@ -4,8 +4,8 @@
  * - ARASAAC sembolleri, yazı tipleri, kamera modelleri: ilk indirmeden sonra önbellekten.
  * - AWS (giriş, veri) istekleri önbelleğe ALINMAZ.
  */
-const V = 'can-v3';
-const SHELL = ['./', 'index.html', 'sync.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg'];
+const V = 'can-v4';
+const SHELL = ['./', 'index.html', 'sync.js', 'clip-tr.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg'];
 const RUNTIME = 'can-rt-v1';
 const RUNTIME_HOSTS = ['static.arasaac.org', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'storage.googleapis.com', 'tessdata.projectnaptha.com'];
 

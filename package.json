@@ -4,7 +4,8 @@
   "main": "index.html",
   "scripts": {
     "build:sync": "esbuild src/sync.ts --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=sync.js",
-    "sandbox": "ampx sandbox --once --identifier canpilot"
+    "sandbox": "ampx sandbox --once --identifier canpilot",
+    "build:share": "esbuild src/share.ts --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=paylas.js"
   },
   "repository": {
     "type": "git",
@@ -23,7 +24,10 @@
     "@aws-amplify/backend-cli": "^1.10.1",
     "@aws-sdk/client-cognito-identity-provider": "^3.1179.0",
     "@aws-sdk/client-dynamodb": "^3.1179.0",
+    "@aws-sdk/client-s3": "^3.1179.0",
     "@aws-sdk/lib-dynamodb": "^3.1179.0",
+    "@aws-sdk/s3-presigned-post": "^3.1179.0",
+    "@aws-sdk/s3-request-presigner": "^3.1179.0",
     "@types/aws-lambda": "^8.10.164",
     "aws-cdk-lib": "^2.268.0",
     "constructs": "^10.8.1",

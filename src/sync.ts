@@ -614,6 +614,52 @@ const CanSync = {
 
   reconcile,
 
+  /* ---- Sağlık kasası ---- */
+  /** Belgeyi doğrudan S3'e yükler (imzalı form); dönen anahtar kayıtta saklanır. */
+  async healthUpload(file: File, onProgress?: (p: number) => void): Promise<string> {
+    if (!cfg.familyId) throw new Error('Önce aile hesabı açın.');
+    const type = file.type || 'application/octet-stream';
+    const r = await client.mutations.healthDocUpload({ familyId: cfg.familyId, name: file.name, contentType: type, size: file.size });
+    const res = parse(check(r));
+    const fd = new FormData();
+    Object.entries(res.fields || {}).forEach(([k, v]) => fd.append(k, String(v)));
+    fd.append('file', file);
+    await new Promise<void>((ok, bad) => {
+      const x = new XMLHttpRequest();
+      x.open('POST', res.url);
+      x.upload.onprogress = (e) => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
+      x.onload = () => (x.status >= 200 && x.status < 300 ? ok() : bad(new Error('Yükleme başarısız (' + x.status + ').')));
+      x.onerror = () => bad(new Error('İnternet bağlantısı yok.'));
+      x.send(fd);
+    });
+    return res.key;
+  },
+  async healthUrl(key: string): Promise<string> {
+    return parse(check(await client.mutations.healthDocUrl({ familyId: cfg.familyId, key }))).url;
+  },
+  async healthDelete(key: string) {
+    check(await client.mutations.healthDocDelete({ familyId: cfg.familyId, key }));
+  },
+  async shareCreate(docs: any[], summary: any, hours: number, label: string) {
+    return parse(
+      check(
+        await client.mutations.shareCreate({
+          familyId: cfg.familyId,
+          docs: JSON.stringify(docs),
+          summary: summary ? JSON.stringify(summary) : null,
+          hours,
+          label,
+        }),
+      ),
+    );
+  },
+  async shareList() {
+    return parse(check(await client.mutations.shareList({ familyId: cfg.familyId }))) || [];
+  },
+  async shareRevoke(token: string) {
+    check(await client.mutations.shareRevoke({ familyId: cfg.familyId, token }));
+  },
+
   async logout() {
     closing = true;
     unsubscribe();
