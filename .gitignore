@@ -1,0 +1,9 @@
+# bağımlılıklar (OneDrive dışında: ~/Library/Caches/can-dev/node_modules)
+node_modules
+# Amplify üretimleri
+.amplify/
+amplify_outputs.json
+# yerel
+.DS_Store
+*.log
+.npm/
